@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nba-front-office-2026-27-v9';
-const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg'];
+const CACHE_NAME = 'nba-front-office-2026-27-v10';
+const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './nba_schedule_2026_27.js'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
