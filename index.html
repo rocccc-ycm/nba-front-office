@@ -317,17 +317,223 @@ body[data-franchise]::before{content:"";position:fixed;right:2vw;top:125px;width
 #welcomeStep .welcome-foot{grid-column:1/-1;border-top:1px solid #ffffff28;padding-top:16px;display:flex;gap:24px;flex-wrap:wrap;color:#aab5a8;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:1.4px}
 @media(max-width:760px){#welcomeStep{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;gap:18px;padding:24px 20px;min-height:calc(100vh - 16px)}#welcomeStep .welcome-copy{grid-column:1;margin:20px 0}#welcomeStep .welcome-foot{gap:12px}#welcomeStep:after{right:4%;top:25%;font-size:190px}#welcomeStep:before{right:-15%;top:22%;width:300px;height:300px}}
 
+
+/* FRONT OFFICE 5.0 — broadcast arena identity */
+:root{--bg:#0b0f12;--panel:#151b20;--panel2:#1b232a;--panel3:#202a31;--line:#303b43;--muted:#a0a9ad;--text:#f1f3ef;--blue:#e17c37;--cyan:#e5a15e;--green:#73bd87;--red:#df6b64;--gold:#e5b15e;--shadow:0 12px 30px rgba(0,0,0,.24);--star-on:#f1ae4e;--star-off:#45515a}
+html,body{background:#0b0f12;color:#f1f3ef}
+body{background:radial-gradient(ellipse at 50% -20%,#3a2a1c 0,transparent 42%),#0b0f12}
+#mobileNav{background:rgba(8,12,15,.97);border-bottom:1px solid #29343a;box-shadow:0 8px 26px #0007}
+#mobileNav .nav-brand{border-color:#39434a}
+#mobileNav .nav-brand strong{font:800 17px 'Barlow Condensed',sans-serif;letter-spacing:1.6px}
+#mobileNav button{font:700 11px 'DM Sans',sans-serif;letter-spacing:.25px;border-radius:4px}
+#mobileNav button.active{background:var(--team-accent,#bd5e2c);box-shadow:inset 0 -3px rgba(255,255,255,.55)}
+.main{max-width:1840px;padding-top:26px}
+.page-heading h1{font:900 clamp(30px,4vw,45px) 'Barlow Condensed',sans-serif;letter-spacing:.7px;text-transform:uppercase}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1.7px;color:var(--team-accent,#e17c37)}
+.panel{background:linear-gradient(145deg,#192127,#131a1f);border:1px solid #303a41;border-radius:7px;box-shadow:var(--shadow)}
+.panel.pad{padding:20px}
+.panel-head h2,.panel-head h3{font:800 20px 'Barlow Condensed',sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#f4f3ed}
+.panel-head p,.muted{color:#a7b0b0}
+.stat-card{background:linear-gradient(145deg,#1d272d,#141b20);border:1px solid #303a41;border-radius:5px}
+.stat-top{color:#98a3a4;font-family:'Barlow Condensed',sans-serif;letter-spacing:1.4px}
+.stat-value{font:800 38px 'Barlow Condensed',sans-serif;letter-spacing:.4px}
+.hero{background:linear-gradient(110deg,#202a2d 0,#171e21 68%,#25231d);border:1px solid #3c4548;border-left:5px solid var(--team-accent,#d97732);border-radius:7px;box-shadow:0 16px 34px #0005;padding:25px}
+.hero h2{font:900 36px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.hero p{color:#c1c8c3}
+.hero:after{font:900 150px 'Barlow Condensed',sans-serif;color:#fff;opacity:.035;letter-spacing:0}
+.primary{background:var(--team-accent,#c56b36);border:1px solid var(--team-accent,#c56b36);border-radius:4px;box-shadow:0 6px 18px #0003;color:white;letter-spacing:.3px}
+.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.secondary{background:#28343a;border:1px solid #435058;border-radius:4px;color:#e6ece8}
+.ghost{background:transparent;border:1px solid #455159;border-radius:4px;color:#c5cfca}
+.danger{border-radius:4px}
+.tag,.subtab,.top-chip{border-radius:4px}
+.tag{background:#27353a;border:1px solid #3a4a4e;color:#d4dfd9}
+.tag.green{background:#1d3b2c;border-color:#376348;color:#9be0aa}
+.tag.gold{background:#41311e;border-color:#7e6030;color:#f4cd84}
+.top-chip{background:#151e22;border:1px solid #354148;color:#cbd5cf}
+.top-chip b{color:#fff}
+.form-control{background:#0e1519;border:1px solid #39454c;border-radius:4px;color:#f0f3ef}
+.form-control:focus{border-color:var(--team-accent,#df803e);box-shadow:0 0 0 2px color-mix(in srgb,var(--team-accent,#df803e) 22%,transparent)}
+th{background:#20282d;border-color:#364148;color:#abb8b4;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1.2px}
+td{color:#d8dfdb;border-color:#2a343a}
+tbody tr:hover{background:#ffffff08}
+.table-wrap table{border:1px solid #303b41}
+.ovr{font:800 16px 'Barlow Condensed',sans-serif;background:#26353a;border:1px solid #43565b;border-radius:3px;color:#f5f5ee}
+.ovr.elite{background:#4b371f;border-color:#8f6930;color:#ffd48b}
+.ovr.high{background:#1e3d2c;border-color:#3e7250;color:#a0e6b0}
+.progress{background:#303a3e;border-radius:2px}.progress span{background:var(--team-accent,#d97938);border-radius:2px}
+.team-badge{background:#f9f8f2!important;border:1px solid #ffffff36;border-radius:6px;box-shadow:none}
+.team-badge img{width:88%;height:88%;filter:none}
+.player-card{background:linear-gradient(150deg,#1d292e,#11191e);border:1px solid #35444a;border-radius:6px}
+.player-card:hover{border-color:var(--team-accent,#dc7839);box-shadow:0 14px 28px #0007}
+.player-card.gold-card,.player-card.green-card{background:linear-gradient(150deg,#252b28,#11191d);border-color:#8a6939}
+.card-top{background:#253137;border-bottom:1px solid #3b484c}
+.card-team,.player-card-rank{color:#c1cbc5}
+.card-ovr{background:#0b1216;color:#fff;border-radius:3px;padding:3px 8px}
+.card-player-name{font:800 24px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.35px;color:#f2f3ed}
+.card-meta{color:#a9b5b1}
+.card-attrs{background:#10171b;border-color:#344147}
+.card-attrs span{color:#9eaaa5;font-family:'Barlow Condensed',sans-serif;letter-spacing:.6px}
+.card-attrs b{color:#fff;font:800 17px 'Barlow Condensed',sans-serif}
+.subtab{background:#192328;border:1px solid #3b494e;color:#c1cbc5;border-radius:4px}
+.subtab.active{background:var(--team-accent,#b76534);border-color:var(--team-accent,#b76534);color:#fff}
+.modal{background:#11191e;border:1px solid #3b494d;border-radius:7px;color:#f1f3ef}
+.modal-head{border-color:#303b41}.modal-head h2{font:800 26px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.modal-body{color:#dce4df}.modal .panel{background:#192329}
+.toast{background:#1e292d;border:1px solid #495a5e;border-radius:5px;color:#fff}
+.onboard{background:#080d10;background-image:radial-gradient(ellipse at 50% 0,#3f2a1a 0,transparent 55%),linear-gradient(180deg,#0b1115,#070b0d);padding:22px}
+.onboard-shell{width:min(1240px,100%);background:#121a1e;border:1px solid #384449;border-radius:8px;box-shadow:0 28px 100px #000c;overflow:hidden}
+.onboard-top{background:#182227;border-bottom:1px solid #344147;padding:24px 30px}
+.onboard-top h1{font:900 34px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.4px;color:#fff}
+.onboard-top p{color:#b4c1bd}
+.onboard-top .eyebrow{color:#d9a06d}
+.onboard-body{padding:22px 28px 27px}
+.wizard-header{background:#0d1418;color:#dce4df;border-bottom:1px solid #2e393e;padding:12px 18px}
+.wizard-header .eyebrow{color:#dca071}
+.wizard-header .tag{background:#293337;color:#e5ece8;border-color:#49565a}
+.team-picker{max-height:460px;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.pick-team{position:relative;min-height:128px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;padding:12px 8px;background:#1a2529;border:1px solid #3a474c;border-radius:6px;color:#f0f2ec;transition:.15s}
+.pick-team .team-badge{width:46px;height:46px;margin:0 0 2px}
+.pick-team b{font:800 15px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;line-height:1.1}
+.pick-team .star-rating{margin-top:0}
+.pick-team .star-rating .star{font-size:13px}
+.pick-team .star-rating b{font:800 12px 'Barlow Condensed',sans-serif;color:#f6d29a}
+.pick-team .star-rating small{color:#aab8b2}
+.pick-team.selected{background:#243238;border:2px solid var(--team-accent,#d67a3c);box-shadow:inset 0 -4px var(--team-accent,#d67a3c),0 0 0 1px #ffffff18}
+.pick-team:hover{background:#243137;border-color:var(--team-accent,#d67a3c);transform:translateY(-1px)}
+.selected-team-preview{display:flex;align-items:center;gap:10px}
+.selected-team-preview strong{font:800 22px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}
+.selected-team-preview small{color:#c0cbc5}
+.setup-option{background:#172126;border:1px solid #36434a;border-radius:5px}
+.setup-option label{color:#cad3ce}
+.setup-option small{color:#9aa8a3}
+.career-custom-grid{margin-top:18px;padding-top:17px;border-top:1px solid #344046}
+.career-custom-grid .custom-title{font:900 24px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#f1f3ed;letter-spacing:.5px}
+.career-custom-grid .custom-sub{font-size:10px;color:#9daaa4;margin:4px 0 12px}
+.wizard-actions{padding-top:17px;margin-top:12px;border-top:1px solid #344047}
+.board-letter{margin-top:18px;background:linear-gradient(110deg,#20292b,#151d20);border:1px solid #43504e;border-left:5px solid #c17a3d;border-radius:5px;padding:17px 19px;color:#eef1e8}
+.board-letter .letter-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff20;padding-bottom:10px;margin-bottom:12px}
+.board-letter .letter-stamp{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1.7px;color:#dca46f}
+.board-letter h3{font:800 24px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
+.board-letter p{font-size:11px;line-height:1.65;color:#c5cec7;margin:8px 0}
+.board-letter ul{margin:8px 0 0;padding-left:17px;color:#e0e5dc;font-size:10px;line-height:1.8}
+.star-rating .star{font-size:14px;color:var(--star-off)}
+.star-rating .star.on{color:var(--star-on)}
+.star-rating .star.partial{background:linear-gradient(90deg,var(--star-on) var(--star-fill),var(--star-off) var(--star-fill));background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.star-rating b{font:800 12px 'Barlow Condensed',sans-serif;color:#f5cf95}
+.star-rating small{color:#aab5af}
+.franchise-preview{display:flex;align-items:center;gap:14px;background:#192327;border:1px solid #3d494d;border-left:5px solid var(--team-accent,#cd773d);padding:12px 15px;margin-top:11px}
+.franchise-preview strong{font:800 22px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#f5f4ed}
+.franchise-preview small{color:#a7b3ae}
+.next-game-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;background:linear-gradient(110deg,#222d31,#151e22);border:1px solid #4b585b;border-left:5px solid var(--team-accent);border-radius:6px;padding:17px 20px;margin-bottom:14px}
+.next-game-card .next-label{font:800 11px 'Barlow Condensed',sans-serif;color:#dba477;letter-spacing:1.5px}
+.next-game-card h2{font:900 26px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:3px 0;color:#fff}
+.next-game-card p{color:#b9c5be;font-size:10px;margin:0}
+.next-game-card .next-versus{display:flex;align-items:center;gap:10px}
+.next-game-card .next-versus .team-badge{width:42px;height:42px}
+.cup-dashboard-card{margin-bottom:14px;background:linear-gradient(100deg,#191f26,#211b18);border:1px solid #544437;border-left:5px solid #c28a4c;border-radius:6px;padding:14px 17px}
+.cup-dashboard-card h3{font:800 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
+.cup-dashboard-card p{font-size:10px;color:#c3b9ab;margin:4px 0 0}
+.player-attribute-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.player-attribute{background:#1d292d;border:1px solid #39474a;border-radius:4px;padding:9px}
+.player-attribute span{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1px;color:#aab6b0;display:block}
+.player-attribute b{font:800 23px 'Barlow Condensed',sans-serif;color:#fff;display:block;margin:2px 0}
+.player-attribute .progress{height:4px}
+.player-profile-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px;background:#202a2f;border:1px solid #445056;border-left:5px solid var(--team-accent);border-radius:5px;padding:17px}
+.player-profile-hero .team-badge{width:58px;height:58px}
+.player-profile-hero h2{font:900 31px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
+.player-profile-hero .profile-meta{font-size:10px;color:#c0cbc4;margin-top:5px}
+.player-profile-hero .profile-overall{font:900 34px 'Barlow Condensed',sans-serif;text-align:right}
+.player-profile-hero .profile-overall small{display:block;font:700 9px 'DM Sans',sans-serif;color:#aab7b0}
+.rotation-stepper{display:flex;align-items:center;justify-content:center;gap:6px}
+.rotation-stepper button{width:28px;height:28px;border-radius:4px;background:#2b383e;border:1px solid #49575b;color:#fff;font-weight:900}
+.rotation-stepper b{min-width:28px;text-align:center;font:800 17px 'Barlow Condensed',sans-serif;color:#fff}
+.rotation-player-row{grid-template-columns:minmax(150px,1.5fr) 108px minmax(140px,1fr) 85px;gap:10px}
+.rotation-player-row .rotation-range{width:100%;accent-color:var(--team-accent);cursor:pointer}
+.rotation-validation-bar{height:8px;background:#2a363a;border-radius:8px;overflow:hidden;margin-top:7px}
+.rotation-validation-bar span{display:block;height:100%;background:#76bd82}
+#section-gamecenter.game-experience-screen{display:none!important;position:fixed;inset:0;z-index:250;overflow-y:auto;background:#080e11;padding:18px clamp(12px,3vw,34px) 36px}
+body.in-game #section-gamecenter.game-experience-screen{display:block!important;animation:fade .18s ease}
+body.in-game{overflow:hidden}
+#section-gamecenter .game-sim-toolbar{background:#111a1e;border:1px solid #39464a;border-radius:5px;padding:12px 15px}
+#section-gamecenter .game-sim-panel{background:#131c20;border-color:#354146;border-radius:5px}
+#section-gamecenter .court-wrap{background:#7d5634;border-color:#d6ad7c}
+#section-gamecenter .game-center-actions{margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.arena-topline{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.arena-brand{display:flex;align-items:center;gap:12px}
+.arena-mark{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#df8a3f,#96501e);border:2px solid #f1c18b;color:#fff;font:900 17px 'Barlow Condensed',sans-serif;box-shadow:0 0 35px #d17a3d55}
+.arena-brand strong{display:block;font:900 21px 'Barlow Condensed',sans-serif;letter-spacing:1.6px;color:#fff}
+.arena-brand small{display:block;color:#aebcb4;font-size:9px;letter-spacing:1.4px;margin-top:2px}
+.arena-season{font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;color:#bac4bd}
+.arena-season span{color:#e08b43;margin-left:8px}
+#welcomeStep{min-height:min(740px,calc(100vh - 44px));padding:36px clamp(24px,5vw,70px);display:flex;flex-direction:column;justify-content:space-between;background:#10171a;position:relative;overflow:hidden;color:#f4f3ed}
+#welcomeStep:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 45%,#8d512c44 0,transparent 37%),linear-gradient(90deg,#10171a 0,#10171a 39%,#10171a44 100%),repeating-linear-gradient(90deg,transparent 0 64px,#ffffff05 65px 66px);pointer-events:none}
+#welcomeStep:after{content:"";position:absolute;left:0;right:0;bottom:-6%;height:34%;background:repeating-linear-gradient(0deg,#d58d4e14 0 2px,transparent 2px 22px);transform:perspective(450px) rotateX(42deg);transform-origin:bottom;opacity:.55;pointer-events:none}
+#welcomeStep>*{position:relative;z-index:1}
+.arena-main{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;min-height:450px}
+.arena-copy{max-width:590px;position:relative;z-index:2}
+.arena-copy h1{font:900 clamp(66px,8vw,112px)/.82 'Barlow Condensed',sans-serif;letter-spacing:-1px;margin:19px 0 21px;text-transform:uppercase;color:#fff}
+.arena-copy h1 span{color:#dc8546;text-shadow:0 8px 24px #d1793d45}
+.arena-copy p{font-size:13px;line-height:1.75;color:#bdc7c0;max-width:420px;margin:0 0 24px}
+#welcomeStep .welcome-actions{display:flex;flex-wrap:wrap;gap:9px}
+#welcomeStep .welcome-actions .primary{padding:14px 19px;font-size:11px;letter-spacing:1px}
+#welcomeStep .welcome-actions .secondary,#welcomeStep .welcome-actions .ghost{background:#202c30;border:1px solid #48565a;color:#ecf0e9}
+.arena-scene{position:relative;min-height:390px;display:grid;place-items:center;isolation:isolate}
+.arena-court{position:absolute;width:100%;max-width:660px;bottom:15px;opacity:.78;filter:drop-shadow(0 20px 20px #0008);transform:perspective(800px) rotateX(47deg) rotateZ(-8deg) scale(1.12)}
+.arena-light{position:absolute;top:3%;width:35%;height:35%;background:radial-gradient(ellipse,#f8d49b33,transparent 70%);filter:blur(8px)}
+.arena-light-left{left:8%}.arena-light-right{right:8%}
+.arena-scoreboard{position:absolute;top:3%;right:5%;display:flex;flex-direction:column;gap:4px;text-align:right;padding:10px 14px;background:#11191dcf;border:1px solid #ffffff26;box-shadow:0 10px 26px #0006}
+.arena-scoreboard small{font:800 9px 'Barlow Condensed',sans-serif;letter-spacing:1.5px;color:#c3cabe}
+.arena-scoreboard b{font:900 29px 'Barlow Condensed',sans-serif;color:#fff}
+.arena-scoreboard span{font-size:8px;letter-spacing:1.5px;color:#dca06d}
+.arena-ball{position:absolute;right:22%;top:23%;width:clamp(100px,17vw,190px);filter:drop-shadow(0 22px 23px #0009);transform:rotate(-19deg)}
+.arena-ball svg{width:100%;height:auto}
+.arena-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff2a;padding-top:14px;color:#aab6ae;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1.4px}
+@media(max-width:900px){.arena-main{grid-template-columns:1fr;gap:5px}.arena-scene{min-height:260px}.arena-ball{width:105px;right:22%;top:8%}.arena-scoreboard{top:0;right:1%}}
+@media(max-width:760px){.team-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.arena-topline{align-items:flex-start}.arena-season{display:none}.arena-main{min-height:0}.arena-copy h1{font-size:65px}.arena-scene{min-height:240px}.arena-footer{font-size:9px}.player-attribute-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rotation-player-row{grid-template-columns:minmax(100px,1.2fr) 100px minmax(70px,1fr)}.rotation-player-row .r-role{display:none}.next-game-card{grid-template-columns:1fr}.next-game-card .next-versus{justify-content:flex-start}.player-profile-hero{grid-template-columns:auto 1fr}.player-profile-hero .profile-overall{grid-column:1/-1;text-align:left}}
+@media(max-width:480px){.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-topline{gap:7px}.arena-brand strong{font-size:17px}.arena-mark{width:43px;height:43px}.arena-copy h1{font-size:57px}.arena-scene{min-height:200px}.next-game-card{padding:14px}.rotation-player-row{grid-template-columns:1fr 98px}.rotation-player-row .r-bar{grid-column:1/-1}.rotation-player-row .r-role{display:none}}
+
 </style>
 </head>
 <body>
 <div class="onboard" id="onboard">
  <div class="onboard-shell">
   <div class="welcome-stage" id="welcomeStep">
-   <div class="welcome-mark"><div class="welcome-ball">GM</div><div class="eyebrow">THE FRONT OFFICE EXPERIENCE · 2026/27</div></div>
-   <div class="welcome-copy"><div class="eyebrow">NBA FRANCHISE SIMULATOR</div><h1>Run the league.<br><span>Build your legacy.</span></h1><p>Take charge of a real NBA franchise. Shape the roster, set the game plan, negotiate with 29 rival front offices and chase a championship.</p></div>
-   <div class="welcome-actions"><button class="primary welcome-start" id="welcomeNewBtn">Start a new career <span>→</span></button><button class="secondary hidden" id="welcomeContinueBtn">Continue saved career</button><button class="ghost hidden" id="welcomeInstallBtn">Install app</button></div>
-   <div class="welcome-foot"><span>30 NBA FRANCHISES</span><span>82-GAME SEASON</span><span>FULL FRONT OFFICE CONTROL</span></div>
+  <div class="arena-topline">
+    <div class="arena-brand"><div class="arena-mark">NBA</div><div><strong>FRONT OFFICE</strong><small>FRANCHISE MODE · 2026/27</small></div></div>
+    <div class="arena-season">THE NEW SEASON STARTS HERE <span>●</span></div>
   </div>
+  <div class="arena-main">
+    <div class="arena-copy">
+      <div class="eyebrow">30 TEAMS. 82 GAMES. ONE LEGACY.</div>
+      <h1>TAKE THE<br><span>COURT.</span></h1>
+      <p>Build your roster. Make the calls. Set the rotation. Bring a championship back to your city.</p>
+      <div class="welcome-actions">
+        <button class="primary welcome-start" id="welcomeNewBtn">START YOUR FRANCHISE <span>→</span></button>
+        <button class="secondary hidden" id="welcomeContinueBtn">CONTINUE CAREER</button>
+        <button class="ghost hidden" id="welcomeInstallBtn">INSTALL APP</button>
+      </div>
+    </div>
+    <div class="arena-scene" aria-hidden="true">
+      <div class="arena-light arena-light-left"></div><div class="arena-light arena-light-right"></div>
+      <div class="arena-scoreboard"><small>FRONT OFFICE LEAGUE</small><b>2026 / 27</b><span>OPENING NIGHT</span></div>
+      <svg class="arena-court" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="woodFloor" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#b47b42"/><stop offset="1" stop-color="#68472d"/></linearGradient>
+          <pattern id="woodLines" width="62" height="62" patternUnits="userSpaceOnUse"><path d="M0 13H62M0 44H62" stroke="#e4b780" stroke-opacity=".23" stroke-width="2"/></pattern>
+        </defs>
+        <path d="M35 42H605V378H35z" fill="url(#woodFloor)" stroke="#f4d5a5" stroke-width="5"/>
+        <path d="M35 42H605V378H35z" fill="url(#woodLines)"/>
+        <path d="M320 42V378M320 156a54 54 0 1 0 0 108a54 54 0 1 0 0-108" stroke="#f4d5a5" stroke-width="3"/>
+        <path d="M35 118H155V302H35M605 118H485V302H605" stroke="#f4d5a5" stroke-width="3"/>
+        <path d="M155 92a135 135 0 0 1 0 236M485 92a135 135 0 0 0 0 236" stroke="#f4d5a5" stroke-width="3"/>
+        <circle cx="320" cy="210" r="27" stroke="#f4d5a5" stroke-width="3"/>
+      </svg>
+      <div class="arena-ball"><svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="90" r="83" fill="#d9782f" stroke="#f7c18a" stroke-width="4"/><path d="M7 90h166M90 7v166M30 30c39 30 81 90 120 120M150 30C111 60 51 120 30 150" fill="none" stroke="#442b20" stroke-width="6" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+  <div class="arena-footer"><span>FRANCHISE BUILDING</span><span>SCOUTING & TRADES</span><span>THE ROAD TO THE FINALS</span><span>NO SHORTCUTS. JUST BASKETBALL.</span></div>
+</div>
   <div class="wizard-stage hidden" id="teamStep">
    <div class="wizard-header"><button class="ghost" onclick="showWizardStep('welcome')">← Back</button><div class="eyebrow">STEP 01 / 02</div><span class="tag">CHOOSE YOUR FRANCHISE</span></div>
    <div class="onboard-top"><div><div class="eyebrow">YOUR ORGANIZATION</div><h1>Select your franchise.</h1><p>Every NBA team has a different roster, timeline, identity and challenge.</p></div><div class="brandmark">NBA</div></div>
@@ -351,18 +557,19 @@ body[data-franchise]::before{content:"";position:fixed;right:2vw;top:125px;width
     </div>
     
 <div class="career-custom-grid">
- <div class="custom-title">MAKE THE FRANCHISE YOURS</div>
- <div class="custom-sub">Set your front-office identity, team philosophy and owner expectations before opening night.</div>
- <div class="setup-options">
-  <div class="setup-option"><label for="gmNamePicker">General manager name</label><input class="form-control" id="gmNamePicker" maxlength="28" value="General Manager" placeholder="Your name in the front office"><small>This name appears in your franchise dashboard.</small></div>
-  <div class="setup-option"><label for="coachNamePicker">Head coach name</label><input class="form-control" id="coachNamePicker" maxlength="28" value="Head Coach" placeholder="Choose your coach"><small>Give your coaching staff its own identity.</small></div>
-  <div class="setup-option"><label for="teamVisionPicker">Franchise direction</label><select class="form-control" id="teamVisionPicker"><option value="win-now">Win now — compete immediately</option><option value="balanced" selected>Balanced — build and compete</option><option value="rebuild">Rebuild — develop the future</option></select><small>Your long-term plan for the roster.</small></div>
-  <div class="setup-option"><label for="ownerExpectationPicker">Owner expectation</label><select class="form-control" id="ownerExpectationPicker"><option value="championship">Championship or bust</option><option value="playoffs" selected>Make the playoffs</option><option value="development">Show player development</option></select><small>The target that defines a successful season.</small></div>
-  <div class="setup-option"><label for="tradeDifficultyPicker">Trade negotiation style</label><select class="form-control" id="tradeDifficultyPicker"><option value="lenient">Flexible — easier negotiations</option><option value="normal" selected>Realistic — balanced market</option><option value="strict">Strict — tough front offices</option></select><small>Changes how demanding AI teams are when evaluating your offers.</small></div>
-  <div class="setup-option"><label for="teamStylePicker">Starting basketball identity</label><select class="form-control" id="teamStylePicker"><option value="balanced" selected>Balanced basketball</option><option value="perimeter">Perimeter pressure — pace and threes</option><option value="paint">Attack the paint — inside scoring</option><option value="defense">Defensive identity — stops first</option></select><small>Sets your initial coaching settings. You can change them later.</small></div>
-  <div class="setup-option"><label for="brandColorPicker">Custom franchise accent</label><input class="form-control" id="brandColorPicker" type="color" value="#315b43"><small>Choose the colour used across your franchise interface.</small></div>
- </div>
-</div>
+     <div class="custom-title">FRONT OFFICE & GAME NIGHT SETTINGS</div>
+     <div class="custom-sub">Set up the people, basketball style and rules. Your board will decide what success looks like.</div>
+     <div class="setup-options">
+      <div class="setup-option"><label for="gmNamePicker">General manager</label><input class="form-control" id="gmNamePicker" maxlength="28" value="General Manager"><small>Your name on the front-office reports.</small></div>
+      <div class="setup-option"><label for="coachNamePicker">Head coach</label><input class="form-control" id="coachNamePicker" maxlength="28" value="Head Coach"><small>The coach leading your team on the floor.</small></div>
+      <div class="setup-option"><label for="teamStylePicker">Basketball identity</label><select class="form-control" id="teamStylePicker"><option value="balanced" selected>Balanced basketball</option><option value="perimeter">Perimeter pressure — pace & threes</option><option value="paint">Attack the paint — inside scoring</option><option value="defense">Defensive identity — stops first</option></select><small>Your starting tactical style. You can change it later.</small></div>
+      <div class="setup-option"><label for="gamePacePicker">Game tempo</label><select class="form-control" id="gamePacePicker"><option value="slow">Slow — half-court basketball</option><option value="balanced" selected>Balanced — NBA tempo</option><option value="fast">Fast — run the floor</option></select><small>Sets your team's opening-night pace.</small></div>
+      <div class="setup-option"><label for="injurySeverityPicker">Injury recovery length</label><select class="form-control" id="injurySeverityPicker"><option value="short">Short — quicker recovery</option><option value="normal" selected>Realistic — mixed recovery</option><option value="long">Long — extended recovery</option></select><small>Only applies when the injury system is enabled.</small></div>
+      <div class="setup-option"><label for="tradeDifficultyPicker">Trade negotiation style</label><select class="form-control" id="tradeDifficultyPicker"><option value="lenient">Flexible — easier negotiations</option><option value="normal" selected>Realistic — balanced market</option><option value="strict">Strict — tough front offices</option></select><small>Changes how demanding rival GMs are.</small></div>
+      <div class="setup-option"><label for="brandColorPicker">Franchise accent colour</label><input class="form-control" id="brandColorPicker" type="color" value="#315b43"><small>Personalise the interface while keeping your team's identity.</small></div>
+     </div>
+    </div>
+    <div id="boardMandatePreview"></div>
 <div class="wizard-actions"><button class="ghost" id="backToTeamsBottom">Back</button><button class="primary" id="startCareer">Start 2026/27 season →</button></div>
     <div class="footer-note">Independent fan-made simulator. Team marks are loaded from the public NBA CDN and require an internet connection. Player ratings are simulation data and are not an official NBA 2K feed.</div>
    </div>
@@ -408,6 +615,391 @@ body[data-franchise]::before{content:"";position:fixed;right:2vw;top:125px;width
 </div>
 <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" id="modal"><div class="modal-head"><h2 id="modalTitle">Player Profile</h2><button class="close" id="modalClose">✕</button></div><div class="modal-body" id="modalBody"></div></div></div>
 <div id="toastRoot"></div>
+<script src="nba_schedule_2026_27.js">
+/* ================= FRONT OFFICE 5.0: REAL SEASON, CUP & CAREER FLOW ================= */
+const FO5_ESPN_CODES={ATL:'atl',BOS:'bos',BKN:'bkn',CHA:'cha',CHI:'chi',CLE:'cle',DAL:'dal',DEN:'den',DET:'det',GSW:'gs',HOU:'hou',IND:'ind',LAC:'lac',LAL:'lal',MEM:'mem',MIA:'mia',MIL:'mil',MIN:'min',NOP:'no',NYK:'ny',OKC:'okc',ORL:'orl',PHI:'phi',PHX:'phx',POR:'por',SAC:'sac',SAS:'sa',TOR:'tor',UTA:'utah',WAS:'wsh'};
+const FO5_GROUPS={WA:['DEN','HOU','PHX','DAL','UTA'],WB:['OKC','MIN','LAC','NOP','MEM'],WC:['SAS','LAL','POR','GSW','SAC'],EA:['DET','TOR','ORL','MIL','BKN'],EB:['NYK','CLE','PHI','MIA','IND'],EC:['BOS','ATL','CHA','CHI','WAS']};
+const FO5_GROUP_CONF={WA:'West',WB:'West',WC:'West',EA:'East',EB:'East',EC:'East'};
+const FO5_SCHEDULE=window.NBA_2026_27_SCHEDULE||[];
+const oldBadgeFO5=badge;
+badge=function(t,size){
+ const code=FO5_ESPN_CODES[t.id]||String(t.id||'').toLowerCase();
+ const nba='https://cdn.nba.com/logos/nba/'+t.logo+'/primary/L/logo.svg';
+ const src='https://a.espncdn.com/i/teamlogos/nba/500/'+code+'.png';
+ const alt=String(t.name||t.id).replace(/"/g,'');
+ return '<div class="team-badge '+(size||'')+'" title="'+alt+'" style="background:#fff"><img loading="lazy" referrerpolicy="no-referrer" src="'+src+'" alt="'+alt+' logo" onerror="if(this.dataset.fallback===undefined){this.dataset.fallback=1;this.src=\''+nba+'\'}else{this.remove();this.parentElement.textContent=\''+t.id+'\'}}"></div>';
+};
+function fo5SetLogo(el,t){
+ if(!el||!t)return;
+ const code=FO5_ESPN_CODES[t.id]||String(t.id||'').toLowerCase();
+ const url='https://a.espncdn.com/i/teamlogos/nba/500/'+code+'.png';
+ el.innerHTML='<img src="'+url+'" alt="'+t.id+'" style="width:82%;height:82%;object-fit:contain" onerror="this.parentElement.textContent=\''+t.id+'\'">';
+}
+applyTeamTheme=function(){
+ if(!state)return;
+ const t=me();if(!t)return;
+ const accent=state.customSettings?.brandColor||t.color||'#c46a34';
+ document.documentElement.style.setProperty('--team-accent',accent);
+ document.documentElement.style.setProperty('--team-accent-soft',shade(accent,-35));
+ document.body.dataset.franchise=t.id;
+ const nav=document.querySelector('#mobileNav .nav-brand .brandmark');
+ fo5SetLogo(nav,t);
+ const side=document.querySelector('.sidebar .brandmark');
+ fo5SetLogo(side,t);
+ if(D('topTeam'))D('topTeam').textContent=t.id+' · '+t.name;
+};
+function fo5TeamCards(){
+ const root=D('teamPicker');if(!root)return;
+ root.innerHTML=TEAMS.map(t=>'<button type="button" class="pick-team '+(t.id===selectedStart?'selected':'')+'" data-team="'+t.id+'">'+badge(t)+'<b>'+t.name+'</b>'+ratingStars(franchiseStarValue(t))+'</button>').join('');
+ root.querySelectorAll('.pick-team').forEach(b=>b.onclick=()=>{
+  selectedStart=b.dataset.team;
+  root.querySelectorAll('.pick-team').forEach(x=>x.classList.toggle('selected',x.dataset.team===selectedStart));
+  fo5UpdateBoardLetter();
+  if(D('selectedTeamPreview')){const t=TEAMS.find(x=>x.id===selectedStart);D('selectedTeamPreview').innerHTML=badge(t)+'<div><strong>'+t.name+'</strong><small>'+t.conf+'ern Conference · '+t.div+' Division</small><div style="margin-top:5px">'+ratingStars(franchiseStarValue(t))+'</div></div>';}
+ });
+ fo5UpdateBoardLetter();
+}
+function fo5BoardMandate(t){
+ const power=teamPowerBeforeCareer(t),stars=franchiseStarValue(t);
+ if(power>=91)return {level:'Championship standard',thisYear:'Reach the NBA Finals',year2:'Remain a title contender',year3:'Sustain a championship window',tone:'TITLE EXPECTATION',letter:'This roster has the talent to compete for the Larry O’Brien Trophy. The ownership group expects a serious run at the championship and smart decisions that protect the core.'};
+ if(power>=87)return {level:'Deep playoff run',thisYear:'Win a playoff series',year2:'Reach the Conference Finals',year3:'Build a genuine title challenge',tone:'CONTENDER EXPECTATION',letter:'The board sees a team with a strong foundation. We expect a convincing playoff campaign this year, followed by progress toward the Conference Finals.'};
+ if(power>=83)return {level:'Playoff qualification',thisYear:'Qualify for the playoffs',year2:'Become a top-four seed',year3:'Challenge for a Conference Finals place',tone:'PLAYOFF EXPECTATION',letter:'The organisation expects progress and a return to the postseason. Manage the roster carefully, improve the rotation and establish a team identity that can grow.'};
+ if(power>=79)return {level:'Competitive growth',thisYear:'Stay in the playoff race',year2:'Qualify for the playoffs',year3:'Become a regular contender',tone:'PROGRESS EXPECTATION',letter:'The roster has useful pieces, but more work is needed. The board wants competitive basketball, clear player development and a stronger team by next season.'};
+ return {level:'Long-term build',thisYear:'Develop young players',year2:'Show a clear improvement',year3:'Return to the playoffs',tone:'DEVELOPMENT EXPECTATION',letter:'This is a project that needs patience and smart asset management. Prioritise player development, use the draft well and build a team the city can believe in.'};
+}
+function fo5UpdateBoardLetter(){
+ const t=TEAMS.find(x=>x.id===selectedStart)||TEAMS[0],root=D('boardMandatePreview');
+ if(!root)return;
+ const m=fo5BoardMandate(t);
+ root.innerHTML='<div class="board-letter"><div class="letter-head"><div><div class="letter-stamp">CONFIDENTIAL · OWNERSHIP GROUP</div><h3>Letter from the Board</h3></div><div class="letter-stamp">'+m.tone+'</div></div><p>To the incoming General Manager of the <strong>'+t.name+'</strong>,</p><p>'+m.letter+'</p><ul><li><strong>2026/27:</strong> '+m.thisYear+'</li><li><strong>2027/28:</strong> '+m.year2+'</li><li><strong>2028/29:</strong> '+m.year3+'</li></ul><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px"><span class="tag gold">'+m.level+'</span>'+ratingStars(franchiseStarValue(t))+'</div></div>';
+}
+const oldShowWizardFO5=showWizardStep;
+showWizardStep=function(step){oldShowWizardFO5(step);if(step==='team')fo5TeamCards();if(step==='settings'){fo5UpdateBoardLetter();const t=TEAMS.find(x=>x.id===selectedStart);if(D('brandColorPicker')&&!D('brandColorPicker').dataset.userEdited)D('brandColorPicker').value=t.color;}};
+const oldStartUIFO5=startUI;
+startUI=function(){oldStartUIFO5();fo5TeamCards();D('mobileNav')?.querySelector('[data-section="gamecenter"]')?.remove();};
+const FO5_PREVIEWS={
+  Slow:'slow',Balanced:'balanced',Fast:'fast'
+};
+const oldGenerateCalendarFO5=generateCalendar;
+generateCalendar=function(){
+ if(state&&Number(state.season)===2026&&FO5_SCHEDULE.length===1200){
+  state.games=FO5_SCHEDULE.map(x=>({...x,played:false,homeScore:null,awayScore:null,box:null,regularSeason:true,type:x.cupGroup?'cup-group':'regular'}));
+  state.scheduleBuilt=true;state.scheduleVersion='official-2026-27-v1';
+  state.cup={stage:'groups',groupGames:60,qualifiers:[],quarterfinals:[],semifinals:[],finalId:null,champion:null,flexScheduled:false,bracket:[]};
+ }else oldGenerateCalendarFO5();
+};
+function fo5EnsureCupState(){
+ if(!state)return;
+ if(!state.cup)state.cup={stage:'groups',groupGames:60,qualifiers:[],quarterfinals:[],semifinals:[],finalId:null,champion:null,flexScheduled:false,bracket:[]};
+}
+function fo5CupGroupTable(groupId){
+ const ids=FO5_GROUPS[groupId]||[],rows=ids.map(id=>({team:id,w:0,l:0,pf:0,pa:0,diff:0}));
+ state.games.filter(g=>g.cupGroup&&g.played).forEach(g=>{
+  const home=rows.find(x=>x.team===g.home),away=rows.find(x=>x.team===g.away);
+  if(!home||!away)return;
+  home.pf+=g.homeScore;home.pa+=g.awayScore;away.pf+=g.awayScore;away.pa+=g.homeScore;
+  if(g.homeScore>g.awayScore){home.w++;away.l++;}else{away.w++;home.l++;}
+ });
+ rows.forEach(x=>x.diff=x.pf-x.pa);
+ return rows.sort((a,b)=>b.w-a.w||b.diff-a.diff||b.pf-a.pf);
+}
+function fo5CupAllGroupGamesPlayed(){return state.games.filter(g=>g.cupGroup).length===60&&state.games.filter(g=>g.cupGroup).every(g=>g.played);}
+function fo5AddCupGame(id,date,home,away,type){
+ if(state.games.some(g=>g.id===id))return;
+ state.games.push({id,date,home,away,played:false,homeScore:null,awayScore:null,box:null,type,cupGame:true,regularSeason:type!=='cup-final',countsForStandings:type!=='cup-final'});
+ state.games.sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
+}
+function fo5BuildCupQuarterfinals(){
+ fo5EnsureCupState();if(state.cup.quarterfinals.length||!fo5CupAllGroupGamesPlayed())return;
+ const groupRows=Object.keys(FO5_GROUPS).map(id=>({id,conf:FO5_GROUP_CONF[id],table:fo5CupGroupTable(id)}));
+ const winners=groupRows.map(g=>({...g,entry:g.table[0]}));
+ const qualifiers=[];
+ ['East','West'].forEach(conf=>{
+  const confGroups=winners.filter(x=>x.conf===conf);
+  const runners=groupRows.filter(x=>x.conf===conf).map(g=>({...g,entry:g.table[1]})).sort((a,b)=>b.entry.w-a.entry.w||b.entry.diff-a.entry.diff||b.entry.pf-a.entry.pf);
+  const selected=confGroups.concat(runners.slice(0,1)).sort((a,b)=>b.entry.w-a.entry.w||b.entry.diff-a.entry.diff||b.entry.pf-a.entry.pf);
+  selected.forEach((x,i)=>qualifiers.push({team:x.entry.team,conf,seed:i+1,w:x.entry.w,l:x.entry.l,diff:x.entry.diff,group:x.id}));
+  const q=qualifiers.filter(x=>x.conf===conf);
+  [[q[0],q[3]],[q[1],q[2]]].forEach((pair,i)=>{
+   const date=conf==='East'?'2026-12-04':'2026-12-05',high=pair[0],low=pair[1];
+   const home=high.seed<low.seed?high:low,away=home===high?low:high;
+   const id='cup-qf-'+conf.toLowerCase()+'-'+(i+1);
+   fo5AddCupGame(id,date,home.team,away.team,'cup-quarterfinal');
+   state.cup.quarterfinals.push(id);state.cup.bracket.push({id,round:'quarterfinal',conf,home:home.team,away:away.team,highSeed:home.seed});
+  });
+ });
+ state.cup.qualifiers=qualifiers;state.cup.stage='quarterfinals';
+}
+function fo5PlayedOpponentSet(teamId){
+ return new Set(state.games.filter(g=>g.played&&(g.home===teamId||g.away===teamId)).map(g=>g.home===teamId?g.away:g.home));
+}
+function fo5PairTeams(teamIds,tag){
+ const pool=teamIds.slice(),pairs=[];
+ while(pool.length>=2){
+  const first=pool.shift(),seen=fo5PlayedOpponentSet(first);
+  let index=pool.findIndex(id=>!seen.has(id));
+  if(index<0)index=0;
+  const second=pool.splice(index,1)[0];pairs.push([first,second]);
+ }
+ pairs.forEach((p,i)=>{const home=p[0],away=p[1],id='flex-'+tag+'-'+(i+1);fo5AddCupGame(id,tag==='early'?'2026-12-06':tag==='qflosers'?'2026-12-07':'2026-12-10',home,away,'regular-flex');});
+}
+function fo5ScheduleFlexAndSemis(){
+ const cup=state.cup;if(cup.flexScheduled)return;
+ const qfs=cup.quarterfinals.map(id=>state.games.find(g=>g.id===id)).filter(Boolean);
+ if(qfs.length!==4||!qfs.every(g=>g.played))return;
+ const qfTeams=new Set(qfs.flatMap(g=>[g.home,g.away]));
+ const losers=qfs.map(g=>g.homeScore<g.awayScore?g.home:g.away);
+ const nonQF=TEAMS.map(t=>t.id).filter(id=>!qfTeams.has(id));
+ fo5PairTeams(nonQF,'early');
+ fo5PairTeams(losers,'qflosers');
+ fo5PairTeams(nonQF,'late');
+ cup.flexScheduled=true;
+ const east= qfs.filter(g=>TEAMS.find(t=>t.id===g.home)?.conf==='East');
+ const west= qfs.filter(g=>TEAMS.find(t=>t.id===g.home)?.conf==='West');
+ const winners=arr=>arr.map(g=>({team:g.homeScore>g.awayScore?g.home:g.away,seed:(cup.qualifiers.find(x=>x.team===(g.homeScore>g.awayScore?g.home:g.away))||{}).seed||9}));
+ const ew=winners(east).sort((a,b)=>a.seed-b.seed),ww=winners(west).sort((a,b)=>a.seed-b.seed);
+ const pairings=[[ew[0],ww[1]],[ww[0],ew[1]]];
+ pairings.forEach((pair,i)=>{
+  const home=pair[0].seed<=pair[1].seed?pair[0]:pair[1],away=home===pair[0]?pair[1]:pair[0];
+  const id='cup-sf-'+(i+1);fo5AddCupGame(id,'2026-12-08',home.team,away.team,'cup-semifinal');cup.semifinals.push(id);
+ });
+ cup.stage='semifinals';
+}
+function fo5CreateCupFinal(){
+ const cup=state.cup;if(cup.finalId)return;
+ const sf=cup.semifinals.map(id=>state.games.find(g=>g.id===id)).filter(Boolean);
+ if(sf.length!==2||!sf.every(g=>g.played))return;
+ const winners=sf.map(g=>g.homeScore>g.awayScore?g.home:g.away);
+ const id='cup-final-2026';
+ fo5AddCupGame(id,'2026-12-11',winners[0],winners[1],'cup-final');
+ cup.finalId=id;cup.stage='final';
+}
+function fo5AdvanceCup(){
+ if(!state||Number(state.season)!==2026)return;
+ fo5EnsureCupState();
+ if(state.cup.stage==='groups'&&fo5CupAllGroupGamesPlayed())fo5BuildCupQuarterfinals();
+ if(state.cup.stage==='quarterfinals')fo5ScheduleFlexAndSemis();
+ if(state.cup.stage==='semifinals')fo5CreateCupFinal();
+ if(state.cup.finalId){
+  const final=state.games.find(g=>g.id===state.cup.finalId);
+  if(final&&final.played)state.cup.stage='complete';
+ }
+}
+function fo5SimCupFinal(g){
+ const home=teamBy(g.home),away=teamBy(g.away);
+ const base=108+(teamStrength(home)-teamStrength(away))*.55;
+ g.homeScore=Math.max(79,Math.round(base+drawNormal()+2));
+ g.awayScore=Math.max(79,Math.round(108+(teamStrength(away)-teamStrength(home))*.55+drawNormal()));
+ if(g.homeScore===g.awayScore)g.homeScore+=2;
+ const homeStats=home.players.map(p=>({p,stats:JSON.parse(JSON.stringify(p.stats||{}))}));
+ const awayStats=away.players.map(p=>({p,stats:JSON.parse(JSON.stringify(p.stats||{}))}));
+ g.box={home:makeBox(home,g.homeScore),away:makeBox(away,g.awayScore)};
+ homeStats.concat(awayStats).forEach(x=>x.p.stats=x.stats);
+ g.played=true;state.cup.champion=g.homeScore>g.awayScore?home.id:away.id;
+ state.cup.stage='complete';state.lastResult=g;state.gameLog.push({date:g.date,home:g.home,away:g.away,homeScore:g.homeScore,awayScore:g.awayScore,box:g.box,cupFinal:true});
+}
+const oldSimGameFO5=simGame;
+simGame=function(g){
+ if(g.type==='cup-final'){fo5SimCupFinal(g);return;}
+ oldSimGameFO5(g);
+ if(g.cupGroup||g.cupGame)fo5AdvanceCup();
+};
+const oldInitGameFO5=initGame;
+initGame=function(team,difficulty){
+ oldInitGameFO5(team,difficulty);
+ const selected=TEAMS.find(t=>t.id===team)||TEAMS[0];
+ state.customSettings={...(state.customSettings||{}),gmName:(D('gmNamePicker')?.value||'General Manager').trim()||'General Manager',coachName:(D('coachNamePicker')?.value||'Head Coach').trim()||'Head Coach',teamStyle:D('teamStylePicker')?.value||'balanced',gamePace:D('gamePacePicker')?.value||'balanced',injurySeverity:D('injurySeverityPicker')?.value||'normal',tradeDifficulty:D('tradeDifficultyPicker')?.value||'normal',brandColor:D('brandColorPicker')?.value||selected.color};
+ state.coach.pace=state.customSettings.gamePace==='fast'?'Fast':state.customSettings.gamePace==='slow'?'Slow':'Balanced';
+ state.customSettings.boardMandate=fo5BoardMandate(selected);
+ state.cup=state.cup||{stage:'groups',groupGames:60,qualifiers:[],quarterfinals:[],semifinals:[],finalId:null,champion:null,flexScheduled:false,bracket:[]};
+ state.currentGameId=null;fo5EnsureCupState();applyTeamTheme();saveState();renderAll();
+};
+const oldLoadStateFO5=loadState;
+loadState=function(){
+ const loaded=oldLoadStateFO5();
+ if(!loaded)return false;
+ state.customSettings={salaryCap:true,development:'realistic',injuryRate:'normal',injurySeverity:'normal',gamePace:'balanced',tradeDifficulty:'normal',gmName:'General Manager',coachName:'Head Coach',...(state.customSettings||{})};
+ if(!state.games.some(g=>g.played)&&Number(state.season)===2026&&FO5_SCHEDULE.length===1200&&state.scheduleVersion!=='official-2026-27-v1'){generateCalendar();saveState();}
+ fo5EnsureCupState();state.boardMandate=state.boardMandate||fo5BoardMandate(me());
+ allPlayers().forEach(p=>{if(typeof hydratePlayer==='function')hydratePlayer(p);});
+ return true;
+};
+const oldSimInjuryFO5=simGame;
+simGame=function(g){
+ const before={};[teamBy(g.home),teamBy(g.away)].forEach(t=>t?.players.forEach(p=>before[p.id]=p.injury||0));
+ oldSimInjuryFO5(g);
+ if(state?.injuryMode==='random'&&g.type!=='cup-final'){
+  const factor=state.customSettings?.injurySeverity==='short'?.7:state.customSettings?.injurySeverity==='long'?1.5:1;
+  [teamBy(g.home),teamBy(g.away)].forEach(t=>t?.players.forEach(p=>{if((p.injury||0)>0&&(before[p.id]||0)===0)p.injury=Math.max(1,Math.round(p.injury*factor));}));
+ }
+};
+const oldNextUserGameFO5=nextUserGame;
+nextUserGame=function(){
+ return state.games.filter(g=>!g.played&&(g.home===state.userTeam||g.away===state.userTeam)).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)))[0]||null;
+};
+simulateNext=function(){
+ if(state.phase!=='regular'){toast('The regular season is complete.');return;}
+ const target=nextUserGame();
+ if(!target){finishRegularSeason();saveState();renderAll();return;}
+ const targetDate=target.date;let shown=null,guard=0;
+ while(!shown&&guard++<300){
+  const due=state.games.filter(g=>!g.played&&g.date<=targetDate).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
+  if(!due.length)break;
+  const day=due[0].date,thatDay=due.filter(g=>g.date===day);
+  thatDay.forEach(g=>{if(!g.played)simGame(g);});
+  fo5AdvanceCup();
+  if(target.played)shown=target;
+ }
+ if(!shown&&target.played)shown=target;
+ state.date=targetDate;
+ if(!shown&& !nextUserGame()){finishRegularSeason();}
+ saveState();renderAll();
+ if(shown)showResult(shown);
+};
+const oldGameCenterShellFO5=gameCenterShell;
+gameCenterShell=function(game){
+ return oldGameCenterShellFO5(game).replace('onclick="navTo(\\\'dashboard\\\')">Back to dashboard','onclick="exitGameExperienceFO5()">Return to Dashboard').replace('Back to dashboard','Return to Dashboard');
+};
+function exitGameExperienceFO5(){
+ liveRunning=false;if(liveTimer)clearTimeout(liveTimer);
+ document.body.classList.remove('in-game');
+ D('section-gamecenter')?.classList.remove('game-experience-screen');
+ state.currentGameId=null;saveState();navTo('dashboard');renderDashboard();
+}
+showResult=function(game){
+ if(!game)return;
+ state.currentGameId=game.id;saveState();
+ D('section-gamecenter')?.classList.add('game-experience-screen','active');
+ document.body.classList.add('in-game');
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='section-gamecenter'));
+ renderGameCenter(game,true);
+};
+const oldRenderDashboardFO5=renderDashboard;
+renderDashboard=function(){
+ oldRenderDashboardFO5();
+ if(!state)return;
+ const t=me(),next=nextUserGame();
+ const host=D('section-dashboard');if(!host)return;
+ const old=host.querySelector('.next-game-card');if(old)old.remove();
+ let nextCard='';
+ if(next){
+  const opp=teamBy(next.home===t.id?next.away:next.home);
+  const cupLabel=next.type==='cup-group'?'NBA CUP · GROUP STAGE':next.type==='cup-quarterfinal'?'NBA CUP · QUARTER-FINAL':next.type==='cup-semifinal'?'NBA CUP · SEMI-FINAL':'NEXT GAME';
+  nextCard='<div class="next-game-card"><div><div class="next-label">'+cupLabel+' · '+dateLabel(next.date,{month:'long',day:'numeric'})+'</div><h2>Game night is coming.</h2><p>'+t.name+' vs '+opp.name+' · '+(next.home===t.id?'HOME':'AWAY')+'</p></div><div class="next-versus">'+badge(t)+'<span style="font:800 14px Barlow Condensed;color:#dca06d">VS</span>'+badge(opp)+'</div><button class="primary" onclick="simulateNext()">PLAY NEXT GAME →</button></div>';
+ }else{
+  nextCard='<div class="next-game-card"><div><div class="next-label">SEASON COMPLETE</div><h2>All games are in.</h2><p>Check the standings and postseason report.</p></div><button class="primary" onclick="navTo(\\\'awards\\\')">VIEW POSTSEASON →</button></div>';
+ }
+ host.insertAdjacentHTML('afterbegin',nextCard);
+ if(state.cup){
+  const cup=state.cup,qual=cup.qualifiers?.length||0;
+  const text=cup.champion?'NBA Cup Champion: '+teamBy(cup.champion)?.name:cup.stage==='groups'?'Group games are being played. The six group winners and two wild cards advance.':cup.stage==='quarterfinals'?'The eight qualified teams are playing for a place in the semifinals.':cup.stage==='semifinals'?'Four teams remain. Two will reach Cup Final night.':'NBA Cup: '+cup.stage;
+  host.insertAdjacentHTML('afterbegin','<div class="cup-dashboard-card"><div style="display:flex;align-items:center;gap:10px"><span style="font:900 24px Barlow Condensed;color:#e2af6c">NBA</span><div><h3>EMIRATES NBA CUP</h3><p>'+text+'</p></div></div></div>');
+ }
+};
+const oldRenderGameCenterFO5=renderGameCenter;
+renderGameCenter=function(game,animate){
+ D('section-gamecenter')?.classList.add('game-experience-screen');
+ return oldRenderGameCenterFO5(game,animate);
+};
+const oldNavToFO5=navTo;
+navTo=function(section){
+ if(section==='gamecenter'){toast('The game opens from the Dashboard when you play your next fixture.');return;}
+ if(document.body.classList.contains('in-game'))exitGameExperienceFO5();
+ oldNavToFO5(section);
+};
+function fo5ExtendedAttributes(p){
+ hydratePlayer(p);const a=p.attributes,big=['C','PF'].includes(p.pos),guard=['PG','SG'].includes(p.pos);
+ const clampAttr=x=>Math.round(clamp(x,30,99));
+ return [
+  ['Layup',clampAttr(a.finishing*.96),'FINISHING'],['Driving dunk',clampAttr(a.dunk),'ATHLETIC'],['Post moves',clampAttr((a.finishing*.52+a.rebound*.27+(big?16:0))),'INSIDE'],
+  ['Mid-range',a.mid,'SHOOTING'],['3PT',a.three,'SHOOTING'],['Free throw',clampAttr(a.mid*.48+a.three*.52),'SHOOTING'],
+  ['Passing',a.pass,'PLAYMAKING'],['Ball handle',a.handle,'PLAYMAKING'],['Court vision',clampAttr(a.pass*.65+a.handle*.35),'PLAYMAKING'],
+  ['Perimeter defence',clampAttr(a.defense+(guard?4:-5)),'DEFENCE'],['Interior defence',clampAttr(a.defense+(big?13:-9)),'DEFENCE'],['Steals',clampAttr(a.defense*.62+a.handle*.22),'DEFENCE'],
+  ['Blocks',clampAttr(a.defense*.58+a.rebound*.18+(big?20:-10)),'DEFENCE'],['Rebounding',a.rebound,'PHYSICAL'],['Speed',clampAttr((a.handle*.42+a.dunk*.22+(guard?17:big?-7:4))),'PHYSICAL'],['Strength',clampAttr(a.rebound*.4+a.defense*.24+(big?25:0)),'PHYSICAL'],['Stamina',clampAttr(p.ovr*.7+24),'PHYSICAL']
+ ];
+}
+showPlayer=function(id){
+ const p=playerBy(id)||state.freeAgents.find(x=>x.id===id)||state.draftProspects?.find(x=>x.id===id);if(!p)return;
+ hydratePlayer(p);
+ const t=p.team?teamBy(p.team):null,a=p.attributes,skills=fo5ExtendedAttributes(p);
+ const teamMark=t?badge(t):'<div class="team-badge">FA</div>';
+ const hero='<div class="player-profile-hero">'+teamMark+'<div><h2>'+p.name+'</h2><div class="profile-meta">'+(t?t.name:'Unattached')+' · '+p.pos+' · '+p.height+' · '+p.age+' years'+(p.rookie?' · ROOKIE':'')+'</div><div style="margin-top:6px">'+ratingStars(playerStarValue(p))+' <span class="player-archetype">'+p.archetype+'</span></div></div><div class="profile-overall">'+p.ovr+'<small>OVERALL</small></div></div>';
+ const categories=['SHOOTING','FINISHING','PLAYMAKING','DEFENCE','PHYSICAL'];
+ const grids=categories.map(cat=>'<div class="panel pad"><div class="panel-head"><h3>'+cat+'</h3></div><div class="player-attribute-grid">'+skills.filter(x=>x[2]===cat).map(x=>'<div class="player-attribute"><span>'+x[0]+'</span><b>'+x[1]+'</b><div class="progress"><span style="width:'+x[1]+'%"></span></div></div>').join('')+'</div></div>').join('');
+ const stat='<div class="grid grid-4" style="margin:14px 0"><div class="panel stat-card"><div class="stat-top">PPG</div><div class="stat-value">'+avg(p,'pts').toFixed(1)+'</div></div><div class="panel stat-card"><div class="stat-top">RPG</div><div class="stat-value">'+avg(p,'reb').toFixed(1)+'</div></div><div class="panel stat-card"><div class="stat-top">APG</div><div class="stat-value">'+avg(p,'ast').toFixed(1)+'</div></div><div class="panel stat-card"><div class="stat-top">SPG</div><div class="stat-value">'+avg(p,'stl').toFixed(1)+'</div></div></div>';
+ const contract='<div class="panel pad"><div class="panel-head"><h3>Player information</h3></div><div class="grid grid-3"><div><div class="tiny muted">POSITION</div><b>'+p.pos+'</b></div><div><div class="tiny muted">HEIGHT</div><b>'+p.height+'</b></div><div><div class="tiny muted">AGE</div><b>'+p.age+'</b></div><div><div class="tiny muted">TEAM</div><b>'+(t?t.name:'Free Agent')+'</b></div><div><div class="tiny muted">POTENTIAL</div><b>'+p.pot+'</b></div><div><div class="tiny muted">CONTRACT</div><b>'+p.years+' years · '+money(p.salary)+'/yr</b></div></div></div>';
+ openModal(p.name,hero+stat+'<div class="grid grid-2">'+grids+'</div>'+contract,'wide');
+};
+function setRotationMinuteFO5(id,value){
+ if(!state.rotationMinutes)state.rotationMinutes=suggestedRotationMap(me());
+ state.rotationMinutes[id]=Math.round(clamp(Number(value)||0,0,48));
+ const total=Object.values(state.rotationMinutes).reduce((s,x)=>s+(Number(x)||0),0);
+ const totalEl=D('rotationTotal'),valEl=D('rotationValidation'),bar=D('rotationBalanceBar');
+ if(totalEl)totalEl.textContent=total+':00 / 240:00';
+ if(bar)bar.style.width=clamp(total/240*100,0,100)+'%';
+ if(valEl){valEl.className=total===240?'rotation-ok':'rotation-warning';valEl.textContent=total===240?'Rotation is balanced and ready.':'Your rotation must total exactly 240 minutes. Current: '+total+'.';}
+ const row=document.querySelector('[data-rotation-player="'+id+'"]');
+ if(row){const range=row.querySelector('input[type="range"]'),label=row.querySelector('.rotation-minutes-label'),fill=row.querySelector('.r-bar span');if(range)range.value=state.rotationMinutes[id];if(label)label.textContent=state.rotationMinutes[id]+'m';if(fill)fill.style.width=(state.rotationMinutes[id]/48*100)+'%';}
+}
+setRotationMinute=setRotationMinuteFO5;
+function adjustRotationMinuteFO5(id,delta){setRotationMinuteFO5(id,(Number(state.rotationMinutes?.[id])||0)+delta);}
+rotationPane=function(){
+ const t=me();if(!state.rotationMinutes)state.rotationMinutes=suggestedRotationMap(t);
+ const players=t.players.slice().sort((a,b)=>(state.rotationMinutes[b.id]||0)-(state.rotationMinutes[a.id]||0)||b.ovr-a.ovr);
+ const total=players.reduce((s,p)=>s+(Number(state.rotationMinutes[p.id])||0),0);
+ return '<div class="panel pad"><div class="panel-head"><div><h2>Rotation planner</h2><p>Move each slider or use + / −. A regulation game has 240 player-minutes.</p></div><span class="tag">240:00 TOTAL</span></div><div class="rotation-summary"><div><div class="eyebrow">ALLOCATED PLAYING TIME</div><div class="rotation-total" id="rotationTotal">'+total+':00 / 240:00</div><div class="rotation-validation-bar"><span id="rotationBalanceBar" style="width:'+clamp(total/240*100,0,100)+'%"></span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="resetSuggestedRotation()">Use AI recommendation</button><button class="primary" onclick="saveRotation()">Save rotation</button></div></div><div id="rotationValidation" class="'+(total===240?'rotation-ok':'rotation-warning')+'">'+(total===240?'Rotation is balanced and ready.':'Your rotation must total exactly 240 minutes. Current: '+total+'.')+'</div><div style="margin-top:13px"><div class="rotation-player-row" style="background:#10181c;border-radius:5px;padding:9px;font-size:10px;color:#aab8b2;font-weight:700"><span>PLAYER / ROLE</span><span>MINUTES</span><span>TIME SHARE</span><span class="r-role">STATUS</span></div>'+players.map(p=>{const mins=Number(state.rotationMinutes[p.id])||0,starter=state.lineup?.includes(p.id);return '<div class="rotation-player-row" data-rotation-player="'+p.id+'"><div><div class="r-name">'+p.name+'</div><div class="r-meta">'+p.pos+' · '+p.ovr+' OVR · '+p.height+(starter?' · STARTER':'')+(p.injury>0?' · INJURED':'')+'</div></div><div class="rotation-stepper"><button type="button" aria-label="Reduce minutes" '+(p.injury>0?'disabled':'')+' onclick="adjustRotationMinuteFO5(\\''+p.id+'\\',-1)">−</button><b class="rotation-minutes-label">'+mins+'m</b><button type="button" aria-label="Add minutes" '+(p.injury>0?'disabled':'')+' onclick="adjustRotationMinuteFO5(\\''+p.id+'\\',1)">+</button></div><div><input class="rotation-range" type="range" min="0" max="48" step="1" value="'+mins+'" '+(p.injury>0?'disabled':'')+' aria-label="Minutes for '+p.name+'" oninput="setRotationMinute(\\''+p.id+'\\',this.value)"><div class="r-bar"><span style="width:'+(mins/48*100)+'%"></span></div></div><div class="r-role">'+(p.injury>0?'INJURED':mins===0?'DNP':starter?'STARTER':'BENCH')+'</div></div>';}).join('')+'</div><div class="notice" style="margin-top:13px">Every player can receive 0–48 minutes. Injured players are unavailable and their time is redistributed by the simulator.</div></div>';
+};
+const oldRenderTradesFO5=renderTrades;
+renderTrades=function(){
+ oldRenderTradesFO5();
+ const section=D('section-trades');if(!section)return;
+ section.querySelectorAll('.player-line').forEach(row=>{
+  const name=row.querySelector('strong')?.textContent?.trim();if(!name)return;
+  const p=allPlayers().find(x=>x.name===name);if(!p)return;
+  hydratePlayer(p);
+  const small=row.querySelector('small');
+  if(small&&!small.dataset.scouted){small.dataset.scouted='1';small.textContent=(small.textContent||'')+' · '+p.archetype+' · '+playerStarValue(p).toFixed(1)+'★';}
+ });
+};
+function fo5TranslateDOM(){
+ const lang=state?.language||'en';const es={
+ 'Start a new career':'Comenzar una nueva carrera','Start your franchise':'Comenzar franquicia','Continue saved career':'Continuar carrera','Choose one of the 30 teams':'Elige uno de los 30 equipos','Choose a franchise':'Elige una franquicia','Select your franchise.':'Selecciona tu franquicia.','Your organization':'Tu organización','Front office difficulty':'Dificultad de la directiva','Easy':'Fácil','Normal':'Normal','Hard':'Difícil','Impossible':'Imposible','CAREER SETTINGS':'AJUSTES DE CARRERA','Set up your league.':'Configura tu liga.','Game language':'Idioma del juego','English (default)':'Inglés (predeterminado)','Español':'Español','Injury system':'Sistema de lesiones','Off — no injuries':'Desactivado — sin lesiones','On — injuries during the season':'Activado — lesiones durante la temporada','Current injuries — select manually':'Lesiones actuales — selección manual','Draft control':'Control del draft','Manual — make your franchise\\'s picks':'Manual — elige tus selecciones','Automatic — simulate all picks':'Automático — simular selecciones','Salary cap rules':'Reglas del límite salarial','NBA-style salary cap':'Límite salarial NBA','No salary cap limits':'Sin límite salarial','Player development':'Desarrollo de jugadores','Realistic progression':'Progresión realista','Faster development':'Desarrollo rápido','Injury frequency':'Frecuencia de lesiones','Low':'Baja','High':'Alta','General manager':'Director general','Head coach':'Entrenador principal','Game tempo':'Ritmo de juego','Slow — half-court basketball':'Lento — juego en estático','Balanced — NBA tempo':'Equilibrado — ritmo NBA','Fast — run the floor':'Rápido — correr la pista','Injury recovery length':'Duración de recuperación','Short — quicker recovery':'Corta — recuperación rápida','Realistic — mixed recovery':'Realista — recuperación variable','Long — extended recovery':'Larga — recuperación prolongada','Basketball identity':'Identidad de juego','Balanced basketball':'Baloncesto equilibrado','Perimeter pressure — pace & threes':'Juego exterior — ritmo y triples','Attack the paint — inside scoring':'Atacar la pintura — juego interior','Defensive identity — stops first':'Identidad defensiva — priorizar stops','Trade negotiation style':'Negociaciones de traspasos','Flexible — easier negotiations':'Flexible — negociaciones fáciles','Realistic — balanced market':'Realista — mercado equilibrado','Strict — tough front offices':'Estricto — directivas exigentes','Franchise accent colour':'Color de la franquicia','Start 2026/27 season →':'Comenzar temporada 2026/27 →','Back to teams':'Volver a los equipos','Back':'Volver','Dashboard':'Panel principal','Roster & Rotation':'Plantilla y rotación','Coaching Strategy':'Estrategia de entrenador','Schedule & Results':'Calendario y resultados','League Standings':'Clasificación de la liga','Trade Center':'Mercado de traspasos','Free Agency':'Agencia libre','NBA Draft':'Draft NBA','Draft Picks':'Elecciones del draft','Statistics & Leaders':'Estadísticas y líderes','Awards & Playoffs':'Premios y playoffs','Play next game':'Jugar siguiente partido','PLAY NEXT GAME →':'JUGAR SIGUIENTE PARTIDO →','Return to Dashboard':'Volver al panel principal','Use AI recommendation':'Usar recomendación IA','Save rotation':'Guardar rotación','Rotation planner':'Planificador de rotación','Allocated playing time':'Minutos asignados','Player information':'Información del jugador','Player profile':'Perfil del jugador','Overall':'Media','Potential':'Potencial','Height':'Altura','Age':'Edad','Position':'Posición','Contract':'Contrato','Player search & free-agent market':'Búsqueda de jugadores y mercado de agentes libres','Offers from other front offices':'Ofertas de otras directivas','You send':'Tú envías','You receive':'Tú recibes','Incoming offers':'Ofertas recibidas','Create a trade':'Crear un traspaso','Player finder':'Buscador de jugadores','Accept trade':'Aceptar traspaso','Reject':'Rechazar','The board expects':'La directiva espera','Letter from the Board':'Carta de la directiva'
+ };
+ if(lang!=='es')return;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;while((node=walker.nextNode())){const original=node.__fo5Original??node.nodeValue.trim();if(node.__fo5Original===undefined)node.__fo5Original=original;if(es[original]&&node.nodeValue.trim()===original)node.nodeValue=node.nodeValue.replace(original,es[original]);}
+ document.querySelectorAll('input[placeholder],button[title],select[aria-label]').forEach(el=>{const attr=el.hasAttribute('placeholder')?'placeholder':el.hasAttribute('title')?'title':'aria-label';const original=el.dataset.fo5OriginalAttr??el.getAttribute(attr);if(el.dataset.fo5OriginalAttr===undefined)el.dataset.fo5OriginalAttr=original;if(es[original])el.setAttribute(attr,es[original]);});
+}
+const oldApplyLanguageFO5=applyLanguage;
+applyLanguage=function(){oldApplyLanguageFO5();fo5TranslateDOM();};
+const oldOpenModalFO5=openModal;
+openModal=function(title,body,wide){oldOpenModalFO5(title,body,wide);fo5TranslateDOM();};
+const oldRenderAllFO5=renderAll;
+renderAll=function(){
+ if(state){fo5EnsureCupState();state.customSettings={gmName:'General Manager',coachName:'Head Coach',gamePace:'balanced',injurySeverity:'normal',...(state.customSettings||{})};}
+ oldRenderAllFO5();
+ if(state){applyTeamTheme();fo5TranslateDOM();D('mobileNav')?.querySelector('[data-section="gamecenter"]')?.remove();}
+};
+const oldNavToFO5B=navTo;
+navTo=function(section){
+ if(section==='gamecenter'){toast('Start the next fixture from the Dashboard.');return;}
+ if(document.body.classList.contains('in-game')){document.body.classList.remove('in-game');D('section-gamecenter')?.classList.remove('game-experience-screen');}
+ oldNavToFO5B(section);fo5TranslateDOM();
+};
+D('startCareer')?.addEventListener('click',function(){
+ if(!state)return;
+ const pace=D('gamePacePicker')?.value||'balanced';
+ state.customSettings={...(state.customSettings||{}),gmName:(D('gmNamePicker')?.value||'General Manager').trim(),coachName:(D('coachNamePicker')?.value||'Head Coach').trim(),teamStyle:D('teamStylePicker')?.value||'balanced',gamePace:pace,injurySeverity:D('injurySeverityPicker')?.value||'normal',tradeDifficulty:D('tradeDifficultyPicker')?.value||'normal',brandColor:D('brandColorPicker')?.value||me().color};
+ state.coach.pace=pace==='fast'?'Fast':pace==='slow'?'Slow':'Balanced';
+ state.boardMandate=fo5BoardMandate(me());saveState();applyTeamTheme();renderAll();
+});
+if(D('brandColorPicker'))D('brandColorPicker').addEventListener('input',e=>e.target.dataset.userEdited='1');
+fo5TeamCards();
+document.body.classList.remove('in-game');
+D('section-gamecenter')?.classList.remove('game-experience-screen');
+D('mobileNav')?.querySelector('[data-section="gamecenter"]')?.remove();
+
+</script>
 <script>
 'use strict';
 const TEAMS=[
