@@ -1045,11 +1045,12 @@ function showCupHubFO5(){
  if(!state)return;fo5EnsureCupState();
  const groupCards=Object.keys(FO5_GROUPS).map(id=>{
   const table=fo5CupGroupTable(id);
-  return '<div class="panel pad"><div class="panel-head"><div><h3>'+id.replace('W','WEST ').replace('E','EAST ')+' GROUP</h3><p>'+FO5_GROUPS[id].join(' · ')+'</p></div><span class="tag gold">'+FO5_GROUP_CONF[id].toUpperCase()+'</span></div><table><thead><tr><th>TEAM</th><th>W</th><th>L</th><th>DIFF</th></tr></thead><tbody>'+table.map((x,i)=>'<tr><td>'+(i===0?'<b>★ </b>':'')+x.team+'</td><td>'+x.w+'</td><td>'+x.l+'</td><td>'+(x.diff>0?'+':'')+x.diff+'</td></tr>').join('')+'</tbody></table></div>';
+  return '<div class="panel pad"><div class="panel-head"><div><h3>'+(id[0]==='W'?'WEST ':'EAST ')+id[1]+' GROUP</h3><p>'+FO5_GROUPS[id].join(' · ')+'</p></div><span class="tag gold">'+FO5_GROUP_CONF[id].toUpperCase()+'</span></div><table><thead><tr><th>TEAM</th><th>W</th><th>L</th><th>DIFF</th></tr></thead><tbody>'+table.map((x,i)=>'<tr><td>'+(i===0?'<b>★ </b>':'')+x.team+'</td><td>'+x.w+'</td><td>'+x.l+'</td><td>'+(x.diff>0?'+':'')+x.diff+'</td></tr>').join('')+'</tbody></table></div>';
  }).join('');
  const matches=state.games.filter(g=>g.cupGame&&g.type!=='cup-final').sort((a,b)=>a.date.localeCompare(b.date));
  const bracket=matches.map(g=>'<div class="mini-result"><div class="result-team"><div><b>'+g.type.replace('cup-','NBA CUP · ').toUpperCase()+'</b><small>'+g.date+' · '+g.home+' vs '+g.away+'</small></div></div><span class="record">'+(g.played?g.homeScore+'–'+g.awayScore:'—')+'</span></div>').join('')||'<div class="empty">The knockout bracket will be created after the group stage.</div>';
- const final=state.cup.champion?'<div class="notice" style="margin-top:12px"><strong>NBA CUP CHAMPION:</strong> '+teamBy(state.cup.champion).name+'</div>':'';
+ const cupFinalGame=state.cup.finalId?state.games.find(g=>g.id===state.cup.finalId):null;
+ const final=cupFinalGame?'<div class="mini-result"><div class="result-team"><b>NBA CUP FINAL · '+cupFinalGame.home+' vs '+cupFinalGame.away+'</b></div><span class="record">'+(cupFinalGame.played?cupFinalGame.homeScore+'–'+cupFinalGame.awayScore:'DEC 11')+'</span></div>':''+(state.cup.champion?'<div class="notice" style="margin-top:12px"><strong>NBA CUP CHAMPION:</strong> '+teamBy(state.cup.champion).name+'</div>':'');
  openModal('Emirates NBA Cup','<div class="notice">Six group winners and two conference wild cards qualify for the quarter-finals. Quarter-finals and semi-finals count toward the regular-season record; the final is a separate Cup game.</div><div class="grid grid-2" style="margin-top:13px">'+groupCards+'</div><div class="panel pad" style="margin-top:14px"><div class="panel-head"><div><h3>Knockout bracket</h3><p>Quarter-finals · semi-finals · final</p></div><span class="tag gold">'+String(state.cup.stage||'groups').toUpperCase()+'</span></div>'+bracket+final+'</div>','wide');
 }
 const oldRenderScheduleFO51=renderSchedule;
@@ -1094,6 +1095,12 @@ initGame=function(team,difficulty){
 
 const oldRenderGameCenterFO52=renderGameCenter;
 renderGameCenter=function(game,animate){D('section-gamecenter')?.classList.add('game-experience-screen');const result=oldRenderGameCenterFO52(game,animate);fo5TranslateDOM();return result;};
+
+
+const oldGameCenterShellFO52=gameCenterShell;
+gameCenterShell=function(game){
+ return oldGameCenterShellFO52(game).replace(/onclick="navTo\('dashboard'\)"/g,'onclick="exitGameExperienceFO5()"');
+};
 
 </script>
 <script>
