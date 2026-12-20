@@ -1009,6 +1009,69 @@ document.body.classList.remove('in-game');
 D('section-gamecenter')?.classList.remove('game-experience-screen');
 D('mobileNav')?.querySelector('[data-section="gamecenter"]')?.remove();
 
+
+/* FO5.1 — keep dynamic Cup fixtures in bulk simulation and expose the Cup hub. */
+function fo5ProcessUntilDate(endDate){
+ let guard=0;
+ while(guard++<3000){
+  const due=state.games.filter(g=>!g.played&&g.date<=endDate).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
+  if(!due.length)break;
+  const day=due[0].date;
+  due.filter(g=>g.date===day).forEach(g=>{if(!g.played)simGame(g);});
+  fo5AdvanceCup();
+ }
+}
+simulateWeek=function(){
+ if(state.phase!=='regular'){toast('The regular season is complete.');return;}
+ const next=nextUserGame();if(!next){finishRegularSeason();saveState();renderAll();return;}
+ const end=addDays(next.date,7);fo5ProcessUntilDate(end);state.date=end;saveState();renderAll();toast('Next seven days simulated.');
+};
+simulateRest=function(){
+ if(state.phase!=='regular')return;
+ fo5ProcessUntilDate('2027-05-01');
+ if(!nextUserGame())finishRegularSeason();
+ state.date=state.games.map(g=>g.date).sort().slice(-1)[0]||state.date;
+ saveState();renderAll();toast('Regular season simulated through its finish.');
+};
+function showCupHubFO5(){
+ if(!state)return;fo5EnsureCupState();
+ const groupCards=Object.keys(FO5_GROUPS).map(id=>{
+  const table=fo5CupGroupTable(id);
+  return '<div class="panel pad"><div class="panel-head"><div><h3>'+id.replace('W','WEST ').replace('E','EAST ')+' GROUP</h3><p>'+FO5_GROUPS[id].join(' · ')+'</p></div><span class="tag gold">'+FO5_GROUP_CONF[id].toUpperCase()+'</span></div><table><thead><tr><th>TEAM</th><th>W</th><th>L</th><th>DIFF</th></tr></thead><tbody>'+table.map((x,i)=>'<tr><td>'+(i===0?'<b>★ </b>':'')+x.team+'</td><td>'+x.w+'</td><td>'+x.l+'</td><td>'+(x.diff>0?'+':'')+x.diff+'</td></tr>').join('')+'</tbody></table></div>';
+ }).join('');
+ const matches=state.games.filter(g=>g.cupGame&&g.type!=='cup-final').sort((a,b)=>a.date.localeCompare(b.date));
+ const bracket=matches.map(g=>'<div class="mini-result"><div class="result-team"><div><b>'+g.type.replace('cup-','NBA CUP · ').toUpperCase()+'</b><small>'+g.date+' · '+g.home+' vs '+g.away+'</small></div></div><span class="record">'+(g.played?g.homeScore+'–'+g.awayScore:'—')+'</span></div>').join('')||'<div class="empty">The knockout bracket will be created after the group stage.</div>';
+ const final=state.cup.champion?'<div class="notice" style="margin-top:12px"><strong>NBA CUP CHAMPION:</strong> '+teamBy(state.cup.champion).name+'</div>':'';
+ openModal('Emirates NBA Cup','<div class="notice">Six group winners and two conference wild cards qualify for the quarter-finals. Quarter-finals and semi-finals count toward the regular-season record; the final is a separate Cup game.</div><div class="grid grid-2" style="margin-top:13px">'+groupCards+'</div><div class="panel pad" style="margin-top:14px"><div class="panel-head"><div><h3>Knockout bracket</h3><p>Quarter-finals · semi-finals · final</p></div><span class="tag gold">'+String(state.cup.stage||'groups').toUpperCase()+'</span></div>'+bracket+final+'</div>','wide');
+}
+const oldRenderDashboardFO51=renderDashboard;
+renderDashboard=function(){
+ oldRenderDashboardFO51();
+ const host=D('section-dashboard');if(!host||!state)return;
+ const cupCard=host.querySelector('.cup-dashboard-card');
+ if(cupCard){
+  cupCard.insertAdjacentHTML('beforeend','<button class="ghost" style="margin-top:10px" onclick="showCupHubFO5()">VIEW NBA CUP GROUPS & BRACKET →</button>');
+  const text=cupCard.querySelector('p');
+  if(text&&state.cup?.stage==='complete'&&state.cup.champion)text.textContent='NBA Cup Champion: '+teamBy(state.cup.champion).name+'. Group stage and knockout bracket completed.';
+ }
+};
+const oldGameCenterShellFO51=gameCenterShell;
+gameCenterShell=function(game){
+ return oldGameCenterShellFO51(game)
+  .replace(/onclick="navTo\('dashboard'\)">Back to dashboard/g,'onclick="exitGameExperienceFO5()">Return to Dashboard')
+  .replace(/Back to dashboard/g,'Return to Dashboard');
+};
+const oldInitGameFO51=initGame;
+initGame=function(team,difficulty){
+ oldInitGameFO51(team,difficulty);
+ if(state?.customSettings){
+  delete state.customSettings.teamVision;
+  delete state.customSettings.ownerGoal;
+  state.customSettings.boardMandate=fo5BoardMandate(TEAMS.find(t=>t.id===team)||TEAMS[0]);
+ }
+ saveState();
+};
+
 </script>
 <script>
 'use strict';
