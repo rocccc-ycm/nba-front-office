@@ -1,0 +1,19 @@
+{
+  "name": "NBA Front Office 2026/27",
+  "short_name": "NBA Front Office",
+  "description": "NBA franchise management simulator for the 2026/27 season.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
