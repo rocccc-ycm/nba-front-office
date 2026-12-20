@@ -39,7 +39,7 @@ jobs:
             throw new Error('Front Office career setup module is incomplete.');
           }
           const scheduleSource = fs.readFileSync('nba_schedule_2026_27.js', 'utf8');
-          const match = scheduleSource.match(/window\\.NBA_2026_27_SCHEDULE\\s*=\\s*(\\[[\\s\\S]*\\]);/);
+          const match = scheduleSource.match(/window\.NBA_2026_27_SCHEDULE\s*=\s*(\[[\s\S]*\]);/);
           if (!match) throw new Error('Official 2026/27 schedule data is missing.');
           const schedule = JSON.parse(match[1]);
           const teamGames = new Map();
