@@ -20,6 +20,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate embedded application JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+            .map(match => match[1]).filter(source => source.trim());
+          if (!scripts.length) throw new Error('No application script found.');
+          scripts.forEach((source, index) => {
+            try { new Function(source); }
+            catch (error) { throw new Error('JavaScript block ' + (index + 1) + ': ' + error.message); }
+          });
+          for (const path of ['manifest.webmanifest', 'sw.js', 'icons/icon.svg']) {
+            if (!fs.existsSync(path)) throw new Error('Missing PWA asset: ' + path);
+          }
+          if (!html.includes('FRONT OFFICE 4.0') || !html.includes('gmNamePicker')) {
+            throw new Error('Front Office 4.0 customization module is missing.');
+          }
+          console.log('Application JavaScript and PWA assets validated.');
+          NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
