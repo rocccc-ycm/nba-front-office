@@ -658,6 +658,7 @@ function fo5TeamCards(){
   document.documentElement.style.setProperty('--team-accent',t.color||'#c46a34');
   if(D('brandColorPicker')&&!D('brandColorPicker').dataset.userEdited)D('brandColorPicker').value=t.color;
   fo5UpdateBoardLetter();
+  if(typeof fo5TranslateDOM==='function')fo5TranslateDOM();
  };
  root.querySelectorAll('.pick-team').forEach(b=>b.onclick=()=>{
   selectedStart=b.dataset.team;
@@ -673,7 +674,7 @@ function fo5UpdateBoardLetter(){
  root.innerHTML='<div class="board-letter"><div class="letter-head"><div><div class="letter-stamp">CONFIDENTIAL · OWNERSHIP GROUP</div><h3>Letter from the Board</h3></div><div class="letter-stamp">'+m.tone+'</div></div><p>To the incoming General Manager of the <strong>'+t.name+'</strong>,</p><p>'+m.letter+'</p><ul><li><strong>2026/27:</strong> '+m.thisYear+'</li><li><strong>2027/28:</strong> '+m.year2+'</li><li><strong>2028/29:</strong> '+m.year3+'</li></ul><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px"><span class="tag gold">'+m.level+'</span>'+ratingStars(franchiseStarValue(t))+'</div></div>';
 }
 const oldShowWizardFO5=showWizardStep;
-showWizardStep=function(step){oldShowWizardFO5(step);if(step==='team')fo5TeamCards();if(step==='settings'){fo5UpdateBoardLetter();const t=TEAMS.find(x=>x.id===selectedStart);if(D('brandColorPicker')&&!D('brandColorPicker').dataset.userEdited)D('brandColorPicker').value=t.color;}};
+showWizardStep=function(step){oldShowWizardFO5(step);if(step==='team')fo5TeamCards();if(step==='settings'){fo5UpdateBoardLetter();const t=TEAMS.find(x=>x.id===selectedStart);if(D('brandColorPicker')&&!D('brandColorPicker').dataset.userEdited)D('brandColorPicker').value=t.color;}if(typeof fo5TranslateDOM==='function')fo5TranslateDOM();};
 const oldStartUIFO5=startUI;
 startUI=function(){oldStartUIFO5();fo5TeamCards();D('mobileNav')?.querySelector('[data-section="gamecenter"]')?.remove();};
 const FO5_PREVIEWS={
