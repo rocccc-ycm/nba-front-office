@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nba-front-office-2026-27-v7';
+const CACHE_NAME = 'nba-front-office-2026-27-v8';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', event => {
