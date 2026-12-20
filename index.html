@@ -651,21 +651,20 @@ applyTeamTheme=function(){
 function fo5TeamCards(){
  const root=D('teamPicker');if(!root)return;
  root.innerHTML=TEAMS.map(t=>'<button type="button" class="pick-team '+(t.id===selectedStart?'selected':'')+'" data-team="'+t.id+'">'+badge(t)+'<b>'+t.name+'</b>'+ratingStars(franchiseStarValue(t))+'</button>').join('');
+ const update=()=>{
+  const t=TEAMS.find(x=>x.id===selectedStart)||TEAMS[0];
+  const preview=D('teamPickPreview');
+  if(preview)preview.innerHTML='<div class="franchise-preview">'+badge(t)+'<div><strong>'+t.name+'</strong><small>'+t.conf.toUpperCase()+' · '+t.div.toUpperCase()+' · FRANCHISE RATING</small></div><div style="margin-left:auto">'+ratingStars(franchiseStarValue(t))+'</div></div>';
+  document.documentElement.style.setProperty('--team-accent',t.color||'#c46a34');
+  if(D('brandColorPicker')&&!D('brandColorPicker').dataset.userEdited)D('brandColorPicker').value=t.color;
+  fo5UpdateBoardLetter();
+ };
  root.querySelectorAll('.pick-team').forEach(b=>b.onclick=()=>{
   selectedStart=b.dataset.team;
   root.querySelectorAll('.pick-team').forEach(x=>x.classList.toggle('selected',x.dataset.team===selectedStart));
-  fo5UpdateBoardLetter();
-  if(D('selectedTeamPreview')){const t=TEAMS.find(x=>x.id===selectedStart);D('selectedTeamPreview').innerHTML=badge(t)+'<div><strong>'+t.name+'</strong><small>'+t.conf+'ern Conference · '+t.div+' Division</small><div style="margin-top:5px">'+ratingStars(franchiseStarValue(t))+'</div></div>';}
+  update();
  });
- fo5UpdateBoardLetter();
-}
-function fo5BoardMandate(t){
- const power=teamPowerBeforeCareer(t),stars=franchiseStarValue(t);
- if(power>=91)return {level:'Championship standard',thisYear:'Reach the NBA Finals',year2:'Remain a title contender',year3:'Sustain a championship window',tone:'TITLE EXPECTATION',letter:'This roster has the talent to compete for the Larry O’Brien Trophy. The ownership group expects a serious run at the championship and smart decisions that protect the core.'};
- if(power>=87)return {level:'Deep playoff run',thisYear:'Win a playoff series',year2:'Reach the Conference Finals',year3:'Build a genuine title challenge',tone:'CONTENDER EXPECTATION',letter:'The board sees a team with a strong foundation. We expect a convincing playoff campaign this year, followed by progress toward the Conference Finals.'};
- if(power>=83)return {level:'Playoff qualification',thisYear:'Qualify for the playoffs',year2:'Become a top-four seed',year3:'Challenge for a Conference Finals place',tone:'PLAYOFF EXPECTATION',letter:'The organisation expects progress and a return to the postseason. Manage the roster carefully, improve the rotation and establish a team identity that can grow.'};
- if(power>=79)return {level:'Competitive growth',thisYear:'Stay in the playoff race',year2:'Qualify for the playoffs',year3:'Become a regular contender',tone:'PROGRESS EXPECTATION',letter:'The roster has useful pieces, but more work is needed. The board wants competitive basketball, clear player development and a stronger team by next season.'};
- return {level:'Long-term build',thisYear:'Develop young players',year2:'Show a clear improvement',year3:'Return to the playoffs',tone:'DEVELOPMENT EXPECTATION',letter:'This is a project that needs patience and smart asset management. Prioritise player development, use the draft well and build a team the city can believe in.'};
+ update();
 }
 function fo5UpdateBoardLetter(){
  const t=TEAMS.find(x=>x.id===selectedStart)||TEAMS[0],root=D('boardMandatePreview');
@@ -772,6 +771,7 @@ function fo5CreateCupFinal(){
  const winners=sf.map(g=>g.homeScore>g.awayScore?g.home:g.away);
  const id='cup-final-2026';
  fo5AddCupGame(id,'2026-12-11',winners[0],winners[1],'cup-final');
+ const finalGame=state.games.find(g=>g.id===id);if(finalGame)finalGame.neutral=true;
  cup.finalId=id;cup.stage='final';
 }
 function fo5AdvanceCup(){
@@ -788,7 +788,7 @@ function fo5AdvanceCup(){
 function fo5SimCupFinal(g){
  const home=teamBy(g.home),away=teamBy(g.away);
  const base=108+(teamStrength(home)-teamStrength(away))*.55;
- g.homeScore=Math.max(79,Math.round(base+drawNormal()+2));
+ g.homeScore=Math.max(79,Math.round(base+drawNormal()));
  g.awayScore=Math.max(79,Math.round(108+(teamStrength(away)-teamStrength(home))*.55+drawNormal()));
  if(g.homeScore===g.awayScore)g.homeScore+=2;
  const homeStats=home.players.map(p=>({p,stats:JSON.parse(JSON.stringify(p.stats||{}))}));
@@ -884,7 +884,7 @@ renderDashboard=function(){
  let nextCard='';
  if(next){
   const opp=teamBy(next.home===t.id?next.away:next.home);
-  const cupLabel=next.type==='cup-group'?'NBA CUP · GROUP STAGE':next.type==='cup-quarterfinal'?'NBA CUP · QUARTER-FINAL':next.type==='cup-semifinal'?'NBA CUP · SEMI-FINAL':'NEXT GAME';
+  const cupLabel=next.type==='cup-group'?'NBA CUP · GROUP STAGE':next.type==='cup-quarterfinal'?'NBA CUP · QUARTER-FINAL':next.type==='cup-semifinal'?'NBA CUP · SEMI-FINAL':next.type==='cup-final'?'NBA CUP · FINAL':'NEXT GAME';
   nextCard='<div class="next-game-card"><div><div class="next-label">'+cupLabel+' · '+dateLabel(next.date,{month:'long',day:'numeric'})+'</div><h2>Game night is coming.</h2><p>'+t.name+' vs '+opp.name+' · '+(next.home===t.id?'HOME':'AWAY')+'</p></div><div class="next-versus">'+badge(t)+'<span style="font:800 14px Barlow Condensed;color:#dca06d">VS</span>'+badge(opp)+'</div><button class="primary" onclick="simulateNext()">PLAY NEXT GAME →</button></div>';
  }else{
   nextCard='<div class="next-game-card"><div><div class="next-label">SEASON COMPLETE</div><h2>All games are in.</h2><p>Check the standings and postseason report.</p></div><button class="primary" onclick="navTo(\\\'awards\\\')">VIEW POSTSEASON →</button></div>';
@@ -947,7 +947,7 @@ rotationPane=function(){
  const t=me();if(!state.rotationMinutes)state.rotationMinutes=suggestedRotationMap(t);
  const players=t.players.slice().sort((a,b)=>(state.rotationMinutes[b.id]||0)-(state.rotationMinutes[a.id]||0)||b.ovr-a.ovr);
  const total=players.reduce((s,p)=>s+(Number(state.rotationMinutes[p.id])||0),0);
- return '<div class="panel pad"><div class="panel-head"><div><h2>Rotation planner</h2><p>Move each slider or use + / −. A regulation game has 240 player-minutes.</p></div><span class="tag">240:00 TOTAL</span></div><div class="rotation-summary"><div><div class="eyebrow">ALLOCATED PLAYING TIME</div><div class="rotation-total" id="rotationTotal">'+total+':00 / 240:00</div><div class="rotation-validation-bar"><span id="rotationBalanceBar" style="width:'+clamp(total/240*100,0,100)+'%"></span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="resetSuggestedRotation()">Use AI recommendation</button><button class="primary" onclick="saveRotation()">Save rotation</button></div></div><div id="rotationValidation" class="'+(total===240?'rotation-ok':'rotation-warning')+'">'+(total===240?'Rotation is balanced and ready.':'Your rotation must total exactly 240 minutes. Current: '+total+'.')+'</div><div style="margin-top:13px"><div class="rotation-player-row" style="background:#10181c;border-radius:5px;padding:9px;font-size:10px;color:#aab8b2;font-weight:700"><span>PLAYER / ROLE</span><span>MINUTES</span><span>TIME SHARE</span><span class="r-role">STATUS</span></div>'+players.map(p=>{const mins=Number(state.rotationMinutes[p.id])||0,starter=state.lineup?.includes(p.id);return '<div class="rotation-player-row" data-rotation-player="'+p.id+'"><div><div class="r-name">'+p.name+'</div><div class="r-meta">'+p.pos+' · '+p.ovr+' OVR · '+p.height+(starter?' · STARTER':'')+(p.injury>0?' · INJURED':'')+'</div></div><div class="rotation-stepper"><button type="button" aria-label="Reduce minutes" '+(p.injury>0?'disabled':'')+' onclick="adjustRotationMinuteFO5(\\''+p.id+'\\',-1)">−</button><b class="rotation-minutes-label">'+mins+'m</b><button type="button" aria-label="Add minutes" '+(p.injury>0?'disabled':'')+' onclick="adjustRotationMinuteFO5(\\''+p.id+'\\',1)">+</button></div><div><input class="rotation-range" type="range" min="0" max="48" step="1" value="'+mins+'" '+(p.injury>0?'disabled':'')+' aria-label="Minutes for '+p.name+'" oninput="setRotationMinute(\\''+p.id+'\\',this.value)"><div class="r-bar"><span style="width:'+(mins/48*100)+'%"></span></div></div><div class="r-role">'+(p.injury>0?'INJURED':mins===0?'DNP':starter?'STARTER':'BENCH')+'</div></div>';}).join('')+'</div><div class="notice" style="margin-top:13px">Every player can receive 0–48 minutes. Injured players are unavailable and their time is redistributed by the simulator.</div></div>';
+ return '<div class="panel pad"><div class="panel-head"><div><h2>Rotation planner</h2><p>Move each slider or use + / −. A regulation game has 240 player-minutes.</p></div><span class="tag">240:00 TOTAL</span></div><div class="rotation-summary"><div><div class="eyebrow">ALLOCATED PLAYING TIME</div><div class="rotation-total" id="rotationTotal">'+total+':00 / 240:00</div><div class="rotation-validation-bar"><span id="rotationBalanceBar" style="width:'+clamp(total/240*100,0,100)+'%"></span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="resetSuggestedRotation()">Use AI recommendation</button><button class="primary" onclick="saveRotation()">Save rotation</button></div></div><div id="rotationValidation" class="'+(total===240?'rotation-ok':'rotation-warning')+'">'+(total===240?'Rotation is balanced and ready.':'Your rotation must total exactly 240 minutes. Current: '+total+'.')+'</div><div style="margin-top:13px"><div class="rotation-player-row" style="background:#10181c;border-radius:5px;padding:9px;font-size:10px;color:#aab8b2;font-weight:700"><span>PLAYER / ROLE</span><span>MINUTES</span><span>TIME SHARE</span><span class="r-role">STATUS</span></div>'+players.map(p=>{const mins=Number(state.rotationMinutes[p.id])||0,starter=state.lineup?.includes(p.id);return '<div class="rotation-player-row" data-rotation-player="'+p.id+'"><div><div class="r-name">'+p.name+'</div><div class="r-meta">'+p.pos+' · '+p.ovr+' OVR · '+p.height+(starter?' · STARTER':'')+(p.injury>0?' · INJURED':'')+'</div></div><div class="rotation-stepper"><button type="button" aria-label="Reduce minutes" '+(p.injury>0?'disabled':'')+' onclick="adjustRotationMinuteFO5(&quot;'+p.id+'&quot;,-1)">−</button><b class="rotation-minutes-label">'+mins+'m</b><button type="button" aria-label="Add minutes" '+(p.injury>0?'disabled':'')+' onclick="adjustRotationMinuteFO5(&quot;'+p.id+'&quot;,1)">+</button></div><div><input class="rotation-range" type="range" min="0" max="48" step="1" value="'+mins+'" '+(p.injury>0?'disabled':'')+' aria-label="Minutes for '+p.name+'" oninput="setRotationMinute(&quot;'+p.id+'&quot;,this.value)"><div class="r-bar"><span style="width:'+(mins/48*100)+'%"></span></div></div><div class="r-role">'+(p.injury>0?'INJURED':mins===0?'DNP':starter?'STARTER':'BENCH')+'</div></div>';}).join('')+'</div><div class="notice" style="margin-top:13px">Every player can receive 0–48 minutes. Injured players are unavailable and their time is redistributed by the simulator.</div></div>';
 };
 const oldRenderTradesFO5=renderTrades;
 renderTrades=function(){
