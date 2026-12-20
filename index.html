@@ -296,6 +296,27 @@ tbody tr:hover{background:#f6f5ef}
 @media(max-width:760px){.main{padding:18px 12px 45px}.team-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.onboard{padding:8px}.onboard-body{padding:15px}.onboard-top{padding:18px}.onboard-top h1{font-size:28px}.player-attribute-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.roster-grid{grid-template-columns:1fr}}
 @media(max-width:460px){#mobileNav .nav-brand{min-width:160px}.pick-team{min-height:104px}.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.onboard{padding:4px}.onboard-shell{border-radius:3px}}
 
+
+/* Franchise-specific court-mark watermark and redesigned opening screen */
+body[data-franchise]::before{content:"";position:fixed;right:2vw;top:125px;width:min(30vw,370px);height:min(30vw,370px);background-image:var(--team-logo-image);background-position:center;background-repeat:no-repeat;background-size:contain;opacity:.035;filter:grayscale(1);pointer-events:none;z-index:0}
+#mobileNav,.main{position:relative;z-index:1}
+#welcomeStep{min-height:min(700px,calc(100vh - 48px));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(230px,.8fr);grid-template-rows:auto 1fr auto;align-content:space-between;gap:22px 36px;padding:48px clamp(26px,6vw,76px);background:#171f19;color:#f5f4ed;position:relative;overflow:hidden}
+#welcomeStep:before{content:"";position:absolute;width:420px;height:420px;right:9%;top:13%;border:1px solid #ffffff1b;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 65px #ffffff06,0 0 0 115px #ffffff04}
+#welcomeStep:after{content:"GM";position:absolute;right:10%;top:19%;font:900 clamp(180px,24vw,310px)/.8 'Barlow Condensed',sans-serif;letter-spacing:-8px;color:var(--team-accent);opacity:.2;transform:rotate(-8deg);pointer-events:none}
+#welcomeStep>*{position:relative;z-index:1}
+#welcomeStep .welcome-mark{grid-column:1/-1;display:flex;align-items:center;gap:15px}
+#welcomeStep .welcome-ball{width:53px;height:53px;background:var(--team-accent);border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 19px 'Barlow Condensed',sans-serif;box-shadow:none}
+#welcomeStep .eyebrow{color:#bdcbb7}
+#welcomeStep .welcome-copy{grid-column:1;align-self:center;max-width:640px;margin:18px 0}
+#welcomeStep .welcome-copy h1{font:900 clamp(54px,7vw,88px)/.88 'Barlow Condensed',sans-serif;letter-spacing:-.7px;text-transform:uppercase;color:#fff;margin:14px 0 19px}
+#welcomeStep .welcome-copy h1 span{color:var(--team-accent)}
+#welcomeStep .welcome-copy p{font-size:13px;line-height:1.75;color:#bdc6bb;max-width:500px}
+#welcomeStep .welcome-actions{grid-column:1;display:flex;flex-wrap:wrap;gap:9px}
+#welcomeStep .welcome-actions .primary{padding:14px 20px;font-size:12px}
+#welcomeStep .welcome-actions .secondary,#welcomeStep .welcome-actions .ghost{background:#242d25;color:#edf1e9;border-color:#485448}
+#welcomeStep .welcome-foot{grid-column:1/-1;border-top:1px solid #ffffff28;padding-top:16px;display:flex;gap:24px;flex-wrap:wrap;color:#aab5a8;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:1.4px}
+@media(max-width:760px){#welcomeStep{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;gap:18px;padding:24px 20px;min-height:calc(100vh - 16px)}#welcomeStep .welcome-copy{grid-column:1;margin:20px 0}#welcomeStep .welcome-foot{gap:12px}#welcomeStep:after{right:4%;top:25%;font-size:190px}#welcomeStep:before{right:-15%;top:22%;width:300px;height:300px}}
+
 </style>
 </head>
 <body>
@@ -1206,9 +1227,9 @@ makeBox=function(t,score){
   const threeShare=clamp(.19+(a.three-55)*.0032+(p.pos==='SG'?.035:0)+(p.pos==='PG'?.02:0)-(p.pos==='C'?.08:0),.08,.52);
   const threePct=clamp(.245+(a.three-50)*.0041,.22,.49);
   const fga=Math.max(1,Math.round(pts/(1.02+threeShare*.18)));
-  const fgm=Math.min(fga,Math.max(0,Math.round(fga*clamp(.345+(a.finishing+a.mid-110)*.00105,.34,.61))));
   const tpa=Math.max(0,Math.round(fga*threeShare));
   const tpm=Math.min(tpa,Math.max(0,Math.round(tpa*threePct)));
+  const fgm=Math.min(fga,Math.max(tpm,Math.round(fga*clamp(.345+(a.finishing+a.mid-110)*.00105,.34,.61))));
   const rec={playerId:p.id,pts,reb,ast,stl,blk,fgm,fga,tpm,tpa,min,minSec};
   p.stats=p.stats||{gp:0,pts:0,reb:0,ast:0,stl:0,blk:0,fgm:0,fga:0,tpm:0,tpa:0,min:0,minSec:0};
   if(p.stats.minSec===undefined)p.stats.minSec=Math.round((p.stats.min||0)*60);
