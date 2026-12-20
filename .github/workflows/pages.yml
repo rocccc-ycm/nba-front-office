@@ -31,13 +31,28 @@ jobs:
           const source = html.slice(start + '<script>'.length, end);
           try { new Function(source); }
           catch (error) { throw new Error('Application JavaScript: ' + error.message); }
-          for (const path of ['manifest.webmanifest', 'sw.js', 'icons/icon.svg']) {
+          for (const path of ['manifest.webmanifest', 'sw.js', 'icons/icon.svg', 'nba_schedule_2026_27.js']) {
             if (!fs.existsSync(path)) throw new Error('Missing PWA asset: ' + path);
           }
-          if (!html.includes('FRONT OFFICE 4.0') || !html.includes('gmNamePicker')) {
-            throw new Error('Front Office 4.0 customization module is missing.');
+          if (!html.includes('FRONT OFFICE 4.0') || !html.includes('gmNamePicker') ||
+              !html.includes('gamePacePicker') || !html.includes('boardMandatePreview')) {
+            throw new Error('Front Office career setup module is incomplete.');
           }
-          console.log('Application JavaScript and PWA assets validated.');
+          const scheduleSource = fs.readFileSync('nba_schedule_2026_27.js', 'utf8');
+          const match = scheduleSource.match(/window\\.NBA_2026_27_SCHEDULE\\s*=\\s*(\\[[\\s\\S]*\\]);/);
+          if (!match) throw new Error('Official 2026/27 schedule data is missing.');
+          const schedule = JSON.parse(match[1]);
+          const teamGames = new Map();
+          for (const game of schedule) {
+            teamGames.set(game.home, (teamGames.get(game.home) || 0) + 1);
+            teamGames.set(game.away, (teamGames.get(game.away) || 0) + 1);
+          }
+          if (schedule.length !== 1200 || teamGames.size !== 30 ||
+              [...teamGames.values()].some(count => count !== 80) ||
+              schedule.filter(game => game.cupGroup).length !== 60) {
+            throw new Error('2026/27 schedule integrity check failed.');
+          }
+          console.log('Application JS, PWA assets and NBA schedule validated.');
           NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
