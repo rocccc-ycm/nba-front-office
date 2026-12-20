@@ -152,6 +152,151 @@
 @media(max-width:850px){.team-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.rotation-player-row{grid-template-columns:minmax(120px,1.4fr) 56px minmax(70px,1fr)}.rotation-player-row .r-role{display:none}.player-search-tools{grid-template-columns:1fr 1fr}.player-search-tools .wide{grid-column:1/-1}}
 @media(max-width:540px){.onboard{padding:8px}.onboard-shell{border-radius:14px}.welcome-stage{min-height:calc(100vh - 16px);padding:24px}.welcome-copy{margin:45px 0}.welcome-copy h1{letter-spacing:-1.5px}.welcome-foot{gap:10px;font-size:8px}.wizard-stage{padding:16px}.team-picker{grid-template-columns:repeat(2,minmax(0,1fr));max-height:390px}.onboard-controls{align-items:stretch;flex-direction:column}.onboard-top{align-items:flex-start}.selected-team-preview{min-width:0}.rotation-player-row{grid-template-columns:minmax(105px,1fr) 52px minmax(60px,.8fr);gap:8px;padding:8px 2px}.rotation-player-row input{width:52px}.rotation-player-row .r-name{font-size:9px}}
 
+
+/* 2026/27 ART DIRECTION — editorial basketball front office */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#e9e7df;--panel:#fffefa;--panel2:#f4f2eb;--panel3:#eeece4;--line:#d8d5cb;
+ --muted:#73766f;--text:#171c19;--blue:#354d3d;--cyan:#6a8f76;--green:#367a52;
+ --red:#b64c45;--gold:#bd8b2e;--shadow:0 9px 22px rgba(27,31,26,.055);
+ --team-accent:#315b43;--team-accent-soft:#203e2e;--star-on:#c28d2f;--star-off:#d7d4cb;
+}
+html,body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body{background:linear-gradient(180deg,#efeee8 0,#e8e6de 100%);min-height:100vh}
+#mobileNav{background:#151a17;border-bottom:1px solid #303a33;box-shadow:0 5px 16px #0002}
+#mobileNav .nav-brand{min-width:215px;border-color:#38423a}
+#mobileNav .nav-brand strong{font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;color:#f5f4ed}
+#mobileNav .nav-brand small{color:#adb8aa;font-size:8px;letter-spacing:1.6px}
+#mobileNav .nav-brand .brandmark{background:var(--team-accent);border:1px solid #ffffff30;box-shadow:none}
+#mobileNav button{font:700 11px 'DM Sans',sans-serif;color:#c7cec5;border-radius:3px;padding:10px 13px}
+#mobileNav button.active{background:var(--team-accent);border-color:transparent;box-shadow:inset 0 -3px rgba(255,255,255,.55);color:#fff}
+.main{max-width:1900px;padding-top:28px}
+.page-heading h1{font:800 clamp(30px,4vw,44px) 'Barlow Condensed',sans-serif;letter-spacing:.25px;text-transform:uppercase;color:#171c19}
+.page-heading p{color:#72766e;font-size:12px}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1.7px;color:var(--team-accent);font-weight:800}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:5px;box-shadow:var(--shadow)}
+.panel.pad{padding:21px}
+.panel-head h2,.panel-head h3{font:800 19px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#1b211c}
+.panel-head p{color:#777a72;font-size:10px}
+.stat-card{background:#fffefa;border:1px solid var(--line);border-radius:4px;box-shadow:none}
+.stat-top{color:#777b72;font-size:9px;letter-spacing:1.4px}
+.stat-value{font:800 37px 'Barlow Condensed',sans-serif;color:#171d19;letter-spacing:-.3px}
+.stat-foot{color:#7a7d75}
+.hero{background:#171d19;border:0;border-left:7px solid var(--team-accent);border-radius:4px;box-shadow:0 12px 25px rgba(24,30,25,.10);padding:26px}
+.hero h2{font:800 34px 'Barlow Condensed',sans-serif;letter-spacing:.2px;text-transform:uppercase;color:#fff}
+.hero p{color:#c4ccc1}
+.hero:after{font:900 145px 'Barlow Condensed',sans-serif;color:#fff;opacity:.045;letter-spacing:2px;right:5%;top:-12px}
+.primary{background:var(--team-accent);border:1px solid var(--team-accent);border-radius:3px;box-shadow:none;color:#fff}
+.primary:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.secondary{background:#ecefe9;border:1px solid #cbd4c8;border-radius:3px;color:#23372a}
+.ghost{border:1px solid #c8c9bf;border-radius:3px;color:#444d43;background:transparent}
+.danger{border-radius:3px}
+.tag,.subtab,.pill-tabs,.top-chip{border-radius:3px}
+.tag{background:#e9eee8;color:#3d5d45;border:1px solid #d5dfd4}
+.tag.green{background:#e2eee5;color:#2d6d46;border:1px solid #c2d8c6}
+.tag.gold{background:#f4eddb;color:#88621d;border:1px solid #e8d9b8}
+.top-chip{background:#fffefa;border:1px solid var(--line);color:#525b51}
+.top-chip b{color:#1b211c}
+.form-control{background:#fffefa;border:1px solid #c9c9bf;border-radius:3px;color:#202720;padding:10px 11px}
+.form-control:focus{border-color:var(--team-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--team-accent) 15%,transparent)}
+th{color:#6e746a;background:#f2f1eb;border-color:#dedbd1;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1px}
+td{color:#353c35;border-color:#ece9e0}
+tbody tr:hover{background:#f6f5ef}
+.table-wrap table{border:1px solid #e2dfd5}
+.ovr{border-radius:3px;background:#e7ebe5;border-color:#d1d9ce;color:#25382b;font-family:'Barlow Condensed',sans-serif;font-size:15px}
+.ovr.elite{background:#f1e8d5;border-color:#ddc79b;color:#815b16}
+.ovr.high{background:#dfede1;border-color:#bfd7c2;color:#2e6840}
+.progress{background:#e5e5dc;border-radius:2px}
+.progress span{background:var(--team-accent);border-radius:2px}
+.team-badge{background:#fff!important;border:1px solid #e0ddd4;border-radius:5px;box-shadow:none}
+.team-badge img{width:88%;height:88%;filter:none}
+.player-card{background:#fffefa;border:1px solid #d8d5ca;border-radius:5px;box-shadow:none;overflow:hidden}
+.player-card:hover{transform:translateY(-2px);border-color:var(--team-accent);box-shadow:0 12px 22px #151b1512}
+.player-card.gold-card,.player-card.green-card{background:#fffefa;border-color:#d8d5ca}
+.card-top{background:#f0efe8;padding:11px 13px;border-bottom:1px solid #dedbd1}
+.card-team{color:#596358;font:800 11px 'Barlow Condensed',sans-serif;letter-spacing:1.1px}
+.card-ovr{background:#1b221c;color:#fff;padding:3px 8px;border-radius:3px;font:800 22px 'Barlow Condensed',sans-serif}
+.card-content{min-height:94px;padding:13px}
+.card-player-name{font:800 23px 'Barlow Condensed',sans-serif;letter-spacing:.2px;text-transform:uppercase;color:#182019;max-width:100%}
+.card-meta{color:#7b7f75}
+.card-attrs{background:#f4f2eb;border-color:#e1ded4;grid-template-columns:repeat(3,1fr);gap:8px}
+.card-attrs span{color:#747a70;font-size:9px;font-weight:700;letter-spacing:.6px}
+.card-attrs b{color:#172019;font:800 17px 'Barlow Condensed',sans-serif}
+.roster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.modal{background:#faf9f4;border:1px solid #cfcfc3;border-radius:5px;color:#1b211c}
+.modal-head{border-color:#e0ddd3}
+.modal-head h2{font:800 26px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.modal-body{color:#252c25}
+.modal .panel{background:#fffefa}
+.match-row{border-color:#e3e0d7}
+.match-date{color:#747a70}
+.toast{background:#202920;border:1px solid #475747;border-radius:3px;color:#fff}
+.subtabs{gap:4px}
+.subtab{background:#f3f1ea;border:1px solid #d8d5ca;color:#576052;border-radius:3px}
+.subtab.active{background:#1d271f;border-color:#1d271f;color:#fff}
+.award-card{background:#f4f1e8;border:1px solid #e0d9c9;border-radius:4px}
+.notice{background:#edf1e9;border:1px solid #d4dfd0;border-radius:3px;color:#4b594b}
+.onboard{background:#111713; background-image:linear-gradient(rgba(18,25,20,.89),rgba(18,25,20,.96)),repeating-linear-gradient(90deg,transparent 0 79px,#ffffff0a 80px 81px);padding:24px}
+.onboard-shell{width:min(1240px,100%);background:#f0efe8;border:0;border-radius:5px;box-shadow:0 24px 80px #0008}
+.onboard-top{background:#18201a;border-bottom:0;padding:24px 30px}
+.onboard-top h1{font:800 33px 'Barlow Condensed',sans-serif;letter-spacing:.4px;text-transform:uppercase;color:#fff}
+.onboard-top p{color:#b8c2b7}
+.onboard-top .eyebrow{color:#bdcbb7}
+.onboard-body{padding:23px 30px 28px}
+.wizard-header{background:#101612;color:#dfe7dd;padding:12px 18px}
+.wizard-header .eyebrow{color:#c1cdbd}
+.wizard-header .tag{background:#28372b;color:#e3eee0;border-color:#405341}
+.team-picker{max-height:460px;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.pick-team{position:relative;min-height:116px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:12px 8px;background:#fffefa;border:1px solid #d5d2c8;border-radius:4px;color:#19211a;transition:.15s}
+.pick-team .team-badge{width:40px;height:40px;margin:0 0 3px}
+.pick-team b{font:800 14px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.45px;line-height:1.1}
+.pick-team.selected{background:#fff;border:2px solid var(--team-accent);box-shadow:inset 0 -4px var(--team-accent)}
+.pick-team:hover{background:#f6f5ef;border-color:var(--team-accent);transform:translateY(-1px)}
+.onboard-controls{margin-top:16px}
+.difficulty button{background:#fff;border:1px solid #d4d1c7;border-radius:3px;color:#596153;font-weight:700}
+.difficulty button.active{background:#1d271f;border-color:#1d271f;color:#fff}
+.setup-option{background:#fffefa;border:1px solid #d8d5ca;border-radius:4px}
+.setup-option label{color:#596353}
+.setup-option small{color:#777d72}
+.selected-team-preview{display:flex;align-items:center;gap:10px}
+.selected-team-preview strong{font:800 20px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}
+.selected-team-preview small{color:#c6d0c3}
+.career-custom-grid{margin-top:20px;padding-top:17px;border-top:1px solid #d8d5ca}
+.career-custom-grid .custom-title{font:800 23px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#202920;margin-bottom:4px}
+.career-custom-grid .custom-sub{font-size:10px;color:#70776c;margin-bottom:12px}
+.wizard-actions{padding-top:17px;margin-top:13px;border-top:1px solid #d8d5ca}
+.footer-note{color:#777d72}
+.star-rating{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:middle}
+.star-rating .stars{display:inline-flex;gap:1px}
+.star-rating .star{font-size:13px;line-height:1;color:var(--star-off)}
+.star-rating .star.on{color:var(--star-on)}
+.star-rating .star.partial{background:linear-gradient(90deg,var(--star-on) var(--star-fill),var(--star-off) var(--star-fill));background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.star-rating b{font:800 12px 'Barlow Condensed',sans-serif;color:#293329;margin-left:2px}
+.star-rating small{font-size:9px;color:#777d72}
+.pick-team .star-rating{margin-top:0}
+.pick-team .star-rating .star{font-size:12px}
+.pick-team .star-rating b{font-size:11px}
+.franchise-preview{display:flex;align-items:center;gap:14px;background:#fffefa;border:1px solid #d7d4ca;border-left:5px solid var(--team-accent);padding:11px 14px;margin-top:11px}
+.franchise-preview .team-badge{width:42px;height:42px}
+.franchise-preview strong{font:800 21px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.franchise-preview small{display:block;color:#73796e;font-size:9px;margin-top:2px}
+.player-starline{margin-top:7px}
+.player-archetype{display:inline-flex;background:#e8eee6;color:#415c44;border:1px solid #d4dfd0;padding:3px 6px;border-radius:2px;font:800 10px 'Barlow Condensed',sans-serif;letter-spacing:.8px;text-transform:uppercase;margin-top:8px}
+.player-attribute-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.player-attribute{background:#f2f1eb;border:1px solid #e0ddd3;border-radius:3px;padding:8px}
+.player-attribute span{font:800 10px 'Barlow Condensed',sans-serif;letter-spacing:1px;color:#6b7468;display:block}
+.player-attribute b{font:800 23px 'Barlow Condensed',sans-serif;color:#1d271f;display:block;margin:2px 0}
+.player-attribute .progress{height:4px}
+.player-attribute .progress span{background:var(--team-accent)}
+.player-card .player-card-rank{font:700 10px 'Barlow Condensed',sans-serif;color:#6e766a;letter-spacing:1px;text-transform:uppercase}
+.gm-identity-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#18201a;color:#f2f3ed;padding:12px 15px;margin-bottom:14px;border-left:5px solid var(--team-accent);border-radius:3px}
+.gm-identity-strip b{font:800 19px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.gm-identity-strip span{font-size:9px;color:#c4cec0;letter-spacing:.5px}
+#brandColorPicker{height:42px;padding:4px}
+@media(max-width:1000px){.team-picker{grid-template-columns:repeat(4,minmax(0,1fr))}.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.main{padding:18px 12px 45px}.team-picker{grid-template-columns:repeat(3,minmax(0,1fr))}.onboard{padding:8px}.onboard-body{padding:15px}.onboard-top{padding:18px}.onboard-top h1{font-size:28px}.player-attribute-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.roster-grid{grid-template-columns:1fr}}
+@media(max-width:460px){#mobileNav .nav-brand{min-width:160px}.pick-team{min-height:104px}.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.onboard{padding:4px}.onboard-shell{border-radius:3px}}
+
 </style>
 </head>
 <body>
@@ -168,7 +313,7 @@
    <div class="onboard-top"><div><div class="eyebrow">YOUR ORGANIZATION</div><h1>Select your franchise.</h1><p>Every NBA team has a different roster, timeline, identity and challenge.</p></div><div class="brandmark">NBA</div></div>
    <div class="onboard-body">
     <div class="panel-head"><div><h2>Choose one of the 30 teams</h2><p>Click a franchise to select it.</p></div><span class="tag">2026 / 27</span></div>
-    <div class="team-picker" id="teamPicker"></div>
+    <div class="team-picker" id="teamPicker"></div><div id="teamPickPreview"></div>
     <div class="onboard-controls"><div><div class="eyebrow" style="margin-bottom:8px">FRONT OFFICE DIFFICULTY</div><div class="difficulty" id="difficultyPicker"><button data-diff="Easy">Easy</button><button data-diff="Normal" class="active">Normal</button><button data-diff="Hard">Hard</button><button data-diff="Impossible">Impossible</button></div></div><button class="primary" id="toSetupBtn">Continue to setup →</button></div>
    </div>
   </div>
@@ -184,7 +329,21 @@
      <div class="setup-option"><label for="developmentModePicker">Player development</label><select class="form-control" id="developmentModePicker"><option value="realistic" selected>Realistic progression</option><option value="fast">Faster development</option></select><small>Changes how quickly young players improve between seasons.</small></div>
      <div class="setup-option"><label for="injuryRatePicker">Injury frequency</label><select class="form-control" id="injuryRatePicker"><option value="low">Low</option><option value="normal" selected>NBA-like</option><option value="high">High</option></select><small>Only applies when the injury system is turned on.</small></div>
     </div>
-    <div class="wizard-actions"><button class="ghost" id="backToTeamsBottom">Back</button><button class="primary" id="startCareer">Start 2026/27 season →</button></div>
+    
+<div class="career-custom-grid">
+ <div class="custom-title">MAKE THE FRANCHISE YOURS</div>
+ <div class="custom-sub">Set your front-office identity, team philosophy and owner expectations before opening night.</div>
+ <div class="setup-options">
+  <div class="setup-option"><label for="gmNamePicker">General manager name</label><input class="form-control" id="gmNamePicker" maxlength="28" value="General Manager" placeholder="Your name in the front office"><small>This name appears in your franchise dashboard.</small></div>
+  <div class="setup-option"><label for="coachNamePicker">Head coach name</label><input class="form-control" id="coachNamePicker" maxlength="28" value="Head Coach" placeholder="Choose your coach"><small>Give your coaching staff its own identity.</small></div>
+  <div class="setup-option"><label for="teamVisionPicker">Franchise direction</label><select class="form-control" id="teamVisionPicker"><option value="win-now">Win now — compete immediately</option><option value="balanced" selected>Balanced — build and compete</option><option value="rebuild">Rebuild — develop the future</option></select><small>Your long-term plan for the roster.</small></div>
+  <div class="setup-option"><label for="ownerExpectationPicker">Owner expectation</label><select class="form-control" id="ownerExpectationPicker"><option value="championship">Championship or bust</option><option value="playoffs" selected>Make the playoffs</option><option value="development">Show player development</option></select><small>The target that defines a successful season.</small></div>
+  <div class="setup-option"><label for="tradeDifficultyPicker">Trade negotiation style</label><select class="form-control" id="tradeDifficultyPicker"><option value="lenient">Flexible — easier negotiations</option><option value="normal" selected>Realistic — balanced market</option><option value="strict">Strict — tough front offices</option></select><small>Changes how demanding AI teams are when evaluating your offers.</small></div>
+  <div class="setup-option"><label for="teamStylePicker">Starting basketball identity</label><select class="form-control" id="teamStylePicker"><option value="balanced" selected>Balanced basketball</option><option value="perimeter">Perimeter pressure — pace and threes</option><option value="paint">Attack the paint — inside scoring</option><option value="defense">Defensive identity — stops first</option></select><small>Sets your initial coaching settings. You can change them later.</small></div>
+  <div class="setup-option"><label for="brandColorPicker">Custom franchise accent</label><input class="form-control" id="brandColorPicker" type="color" value="#315b43"><small>Choose the colour used across your franchise interface.</small></div>
+ </div>
+</div>
+<div class="wizard-actions"><button class="ghost" id="backToTeamsBottom">Back</button><button class="primary" id="startCareer">Start 2026/27 season →</button></div>
     <div class="footer-note">Independent fan-made simulator. Team marks are loaded from the public NBA CDN and require an internet connection. Player ratings are simulation data and are not an official NBA 2K feed.</div>
    </div>
   </div>
@@ -900,6 +1059,287 @@ window.addEventListener('appinstalled',()=>{D('installAppBtn')?.classList.add('h
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 startUI();
 if(!loadState())D('app').style.visibility='hidden';
+
+
+/* ==========================================================
+   FRONT OFFICE 4.0 — franchise identity, player scouting and simulation
+   ========================================================== */
+const ATTRIBUTE_KEYS=[
+ ['finishing','FIN','Finishing'],['dunk','DUNK','Dunking'],['mid','MID','Mid-range'],
+ ['three','3PT','Three-point shooting'],['pass','PASS','Passing'],['handle','HANDLE','Ball handling'],
+ ['defense','DEF','Perimeter / interior defense'],['rebound','REB','Rebounding']
+];
+const POSITION_BIAS={
+ PG:{finishing:1,dunk:-8,mid:2,three:4,pass:11,handle:12,defense:0,rebound:-9},
+ SG:{finishing:4,dunk:4,mid:3,three:9,pass:1,handle:6,defense:1,rebound:-4},
+ SF:{finishing:4,dunk:5,mid:3,three:4,pass:2,handle:2,defense:4,rebound:2},
+ PF:{finishing:5,dunk:11,mid:0,three:-3,pass:-2,handle:-5,defense:7,rebound:11},
+ C:{finishing:6,dunk:14,mid:-6,three:-13,pass:-3,handle:-10,defense:12,rebound:16}
+};
+function stablePlayerHash(v){let h=2166136261;for(let i=0;i<String(v).length;i++){h^=String(v).charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function buildPlayerAttributes(p){
+ const pos=POSITION_BIAS[p.pos]||POSITION_BIAS.SF,base=Number(p.ovr)||70,hash=stablePlayerHash(p.name+'|'+p.pos);
+ const keys=['finishing','dunk','mid','three','pass','handle','defense','rebound'],out={};
+ keys.forEach((key,i)=>{const shift=(i*4)%24,variation=((hash>>>shift)&15)-7;out[key]=clamp(Math.round(base+(pos[key]||0)+variation*.68),35,99);});
+ if(out.dunk>out.finishing+8)out.dunk=clamp(out.finishing+8,35,99);
+ return out;
+}
+function playerArchetype(p){
+ const a=p.attributes||buildPlayerAttributes(p);
+ const options=[
+  ['3-LEVEL SCORER',(a.three*.42+a.mid*.34+a.finishing*.24)],
+  ['FLOOR GENERAL',(a.pass*.48+a.handle*.36+a.mid*.16)],
+  ['RIM PRESSURE',(a.dunk*.54+a.finishing*.36+a.handle*.10)],
+  ['TWO-WAY STOPPER',(a.defense*.62+a.rebound*.2+a.handle*.18)],
+  ['GLASS CLEANER',(a.rebound*.64+a.defense*.24+a.dunk*.12)],
+  ['SHOOTING SPECIALIST',(a.three*.72+a.mid*.28)]
+ ];
+ return options.sort((x,y)=>y[1]-x[1])[0][0];
+}
+function hydratePlayer(p){
+ if(!p)return p;
+ if(!p.attributes||ATTRIBUTE_KEYS.some(([k])=>!Number.isFinite(Number(p.attributes[k]))))p.attributes=buildPlayerAttributes(p);
+ if(!p.archetype)p.archetype=playerArchetype(p);
+ p.stars=playerStarValue(p);
+ p.stats=p.stats||{gp:0,pts:0,reb:0,ast:0,stl:0,blk:0,fgm:0,fga:0,tpm:0,tpa:0,min:0,minSec:0};
+ if(p.stats.minSec===undefined)p.stats.minSec=Math.round((p.stats.min||0)*60);
+ return p;
+}
+function playerStarValue(p){return Math.round(clamp(1+(Number(p.ovr||60)-60)/8,1,5)*2)/2;}
+function ratingStars(value){
+ const v=clamp(Math.round(Number(value||0)*2)/2,0,5);
+ let s='';
+ for(let i=0;i<5;i++){const f=clamp(v-i,0,1);const cls=f>=.99?'on':f>0?'partial':'off';s+='<span class="star '+cls+'" '+(cls==='partial'?'style="--star-fill:'+(f*100)+'%"':'')+'>★</span>';}
+ return '<span class="star-rating" aria-label="'+v.toFixed(1)+' out of 5 stars"><span class="stars">'+s+'</span><b>'+v.toFixed(1)+'</b><small>/5</small></span>';
+}
+function teamPowerBeforeCareer(t){
+ const vals=(SEEDS[t.id]||[]).map(x=>Number(x[2])||65).sort((a,b)=>b-a);
+ const top=vals.slice(0,8),depth=vals.slice(8,12);
+ const a=top.reduce((s,x)=>s+x,0)/Math.max(1,top.length);
+ const d=depth.length?depth.reduce((s,x)=>s+x,0)/depth.length:a;
+ return a*.78+d*.22;
+}
+function franchiseStarValue(t){return Math.round(clamp(1+(teamPowerBeforeCareer(t)-70)/6,1,5)*2)/2;}
+function getAttribute(p,key){hydratePlayer(p);return Number(p.attributes[key])||0;}
+function teamBadgeLogoURL(t,variant){return 'https://cdn.nba.com/logos/nba/'+t.logo+'/'+variant+'/L/logo.svg';}
+const LOGO_ESPN_CODES={GSW:'gs',NOP:'no',NYK:'ny',PHI:'phi',SAS:'sa',UTA:'utah',WAS:'wsh'};
+badge=function(t,size=''){
+ const alt=String(t.name||t.id).replace(/"/g,'');
+ const code=LOGO_ESPN_CODES[t.id]||String(t.id||'').toLowerCase();
+ const src=teamBadgeLogoURL(t,'primary');
+ const fallback='https://cdn.nba.com/logos/nba/'+t.logo+'/global/L/logo.svg';
+ const png='https://cdn.nba.com/logos/nba/'+t.logo+'/primary/L/logo.png';
+ return '<div class="team-badge '+(size||'')+'" title="'+alt+'" style="background:#fff"><img loading="lazy" referrerpolicy="no-referrer" src="'+src+'" alt="'+alt+' logo" onerror="if(this.dataset.fallback===undefined){this.dataset.fallback=1;this.src=\''+fallback+'\'}else if(this.dataset.fallback===\'1\'){this.dataset.fallback=2;this.src=\''+png+'\'}else if(this.dataset.fallback===\'2\'){this.dataset.fallback=3;this.src=\'https://a.espncdn.com/i/teamlogos/nba/500/'+code+'.png\'}else{this.remove();this.parentElement.textContent=\''+t.id+'\'}"></div>';
+};
+function renderTeamPicker(){
+ const root=D('teamPicker');if(!root)return;
+ root.innerHTML=TEAMS.map(t=>'<button type="button" class="pick-team '+(t.id===selectedStart?'selected':'')+'" data-team="'+t.id+'">'+badge(t)+'<b>'+t.name+'</b>'+ratingStars(franchiseStarValue(t))+'</button>').join('');
+ root.querySelectorAll('.pick-team').forEach(b=>b.onclick=()=>{
+  selectedStart=b.dataset.team;
+  root.querySelectorAll('.pick-team').forEach(x=>x.classList.toggle('selected',x.dataset.team===selectedStart));
+  updateSelectedFranchisePreview();
+ });
+ updateSelectedFranchisePreview();
+}
+function updateSelectedFranchisePreview(){
+ const t=TEAMS.find(x=>x.id===selectedStart)||TEAMS[0],root=D('teamPickPreview');
+ if(root)root.innerHTML='<div class="franchise-preview">'+badge(t)+'<div><strong>'+t.name+'</strong><small>'+t.conf.toUpperCase()+' · '+t.div.toUpperCase()+' · PRESEASON POWER</small></div><div style="margin-left:auto">'+ratingStars(franchiseStarValue(t))+'</div></div>';
+ const color=D('brandColorPicker');if(color&&!color.dataset.userEdited)color.value=t.color;
+}
+const oldStartUIFrontOffice4=startUI;
+startUI=function(){
+ oldStartUIFrontOffice4();
+ renderTeamPicker();
+};
+const oldShowWizardFrontOffice4=showWizardStep;
+showWizardStep=function(step){
+ oldShowWizardFrontOffice4(step);
+ if(step==='settings'){
+  const t=TEAMS.find(x=>x.id===selectedStart)||TEAMS[0];
+  const preview=D('selectedTeamPreview');
+  if(preview)preview.innerHTML=badge(t)+'<div><strong>'+t.name+'</strong><small>'+t.conf+'ern Conference · '+t.div+' Division</small><div style="margin-top:5px">'+ratingStars(franchiseStarValue(t))+'</div></div>';
+  if(D('brandColorPicker')&&!D('brandColorPicker').dataset.userEdited)D('brandColorPicker').value=t.color;
+ }
+};
+if(!D('teamPickPreview')&&D('teamPicker'))D('teamPicker').insertAdjacentHTML('afterend','<div id="teamPickPreview"></div>');
+if(D('brandColorPicker'))D('brandColorPicker').addEventListener('input',e=>e.target.dataset.userEdited='1');
+const oldMakePlayerFrontOffice4=makePlayer;
+makePlayer=function(seed,teamId,generated=false){return hydratePlayer(oldMakePlayerFrontOffice4(seed,teamId,generated));};
+const oldGenerateProspectsFrontOffice4=generateProspects;
+generateProspects=function(num,year){return oldGenerateProspectsFrontOffice4(num,year).map(hydratePlayer);};
+const oldTeamStrengthFrontOffice4=teamStrength;
+teamStrength=function(t){
+ const players=t.players.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,8);
+ if(!players.length)return oldTeamStrengthFrontOffice4(t);
+ const base=players.reduce((s,p)=>s+Number(p.ovr||65),0)/players.length;
+ const skill=players.reduce((s,p)=>{
+  hydratePlayer(p);const a=p.attributes;
+  return s+(a.finishing*.15+a.dunk*.08+a.mid*.15+a.three*.2+a.pass*.12+a.handle*.1+a.defense*.12+a.rebound*.08);
+ },0)/players.length;
+ return base*.84+skill*.16;
+};
+avgDefense=function(t){
+ const players=t.players.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,8);
+ return players.reduce((s,p)=>s+(getAttribute(p,'defense')*.74+getAttribute(p,'rebound')*.12+(['C','PF'].includes(p.pos)?5:0)),0)/Math.max(1,players.length);
+};
+makeBox=function(t,score){
+ const seconds=rotationMinutesForTeam(t);
+ const active=t.players.filter(p=>(seconds[p.id]||0)>0).sort((a,b)=>(seconds[b.id]||0)-(seconds[a.id]||0));
+ const weights=active.map(p=>{
+  hydratePlayer(p);const a=p.attributes,minutes=(seconds[p.id]||0)/60;
+  const shotSkill=a.finishing*.27+a.dunk*.12+a.mid*.24+a.three*.29+a.handle*.08;
+  const usage=.58+(p.ovr-60)*.012+(shotSkill-65)*.006;
+  return Math.pow(Math.max(1,minutes),.92)*Math.max(.4,usage)*(.92+rnd(0,.16));
+ });
+ const sum=weights.reduce((s,x)=>s+x,0)||1;
+ const exact=weights.map(w=>score*w/sum),points=exact.map(Math.floor);
+ let extra=score-points.reduce((s,x)=>s+x,0);
+ exact.map((x,i)=>({i,frac:x-Math.floor(x)})).sort((a,b)=>b.frac-a.frac).slice(0,extra).forEach(x=>points[x.i]++);
+ return active.map((p,i)=>{
+  hydratePlayer(p);const a=p.attributes,minSec=seconds[p.id]||0,min=minSec/60,pts=points[i];
+  const big=['C','PF'].includes(p.pos);
+  const rebRate=.045+a.rebound*.00112+(big?.035:0);
+  const astRate=.006+a.pass*.00078+a.handle*.00042+(p.pos==='PG'?.014:p.pos==='SG'?.004:0);
+  const reb=Math.max(0,Math.round(min*rebRate*rnd(.82,1.18)));
+  const ast=Math.max(0,Math.round(min*astRate*rnd(.78,1.22)));
+  const stl=Math.max(0,Math.round(rnd(.05,.35)+(a.defense-55)*.014+min/36*.25));
+  const blk=Math.max(0,Math.round(rnd(.02,.18)+(a.defense-55)*.008+(big?.46:.02)+(p.pos==='C'?.25:0)));
+  const threeShare=clamp(.19+(a.three-55)*.0032+(p.pos==='SG'?.035:0)+(p.pos==='PG'?.02:0)-(p.pos==='C'?.08:0),.08,.52);
+  const threePct=clamp(.245+(a.three-50)*.0041,.22,.49);
+  const fga=Math.max(1,Math.round(pts/(1.02+threeShare*.18)));
+  const fgm=Math.min(fga,Math.max(0,Math.round(fga*clamp(.345+(a.finishing+a.mid-110)*.00105,.34,.61))));
+  const tpa=Math.max(0,Math.round(fga*threeShare));
+  const tpm=Math.min(tpa,Math.max(0,Math.round(tpa*threePct)));
+  const rec={playerId:p.id,pts,reb,ast,stl,blk,fgm,fga,tpm,tpa,min,minSec};
+  p.stats=p.stats||{gp:0,pts:0,reb:0,ast:0,stl:0,blk:0,fgm:0,fga:0,tpm:0,tpa:0,min:0,minSec:0};
+  if(p.stats.minSec===undefined)p.stats.minSec=Math.round((p.stats.min||0)*60);
+  p.stats.gp++;
+  ['pts','reb','ast','stl','blk','fgm','fga','tpm','tpa','min','minSec'].forEach(k=>p.stats[k]=(p.stats[k]||0)+rec[k]);
+  return rec;
+ });
+};
+playerCard=function(p){
+ hydratePlayer(p);const team=p.team?teamBy(p.team):null,klass=p.ovr>=92?'gold-card':p.pot>=90&&p.age<=23?'green-card':'';
+ const a=p.attributes;
+ return '<div class="player-card '+klass+'" onclick="showPlayer(\''+p.id+'\')">'+
+ '<div class="card-top"><div><div class="card-team">'+(team?team.id:'FREE AGENT')+' · '+p.pos+'</div><div class="player-card-rank">'+p.archetype+'</div></div><div class="card-ovr">'+p.ovr+'</div></div>'+
+ '<div class="card-content"><h3 class="card-player-name">'+p.name+'</h3><div class="card-meta">'+p.height+' · '+p.age+' YRS '+(p.rookie?'· ROOKIE':'')+'</div><div class="player-starline">'+ratingStars(playerStarValue(p))+'</div><span class="player-archetype">'+p.archetype+'</span></div>'+
+ '<div class="card-attrs"><span>DUNK<b>'+a.dunk+'</b></span><span>3PT<b>'+a.three+'</b></span><span>PASS<b>'+a.pass+'</b></span><span>HANDLE<b>'+a.handle+'</b></span><span>DEF<b>'+a.defense+'</b></span><span>REB<b>'+a.rebound+'</b></span></div></div>';
+};
+showPlayer=function(id){
+ const p=playerBy(id)||state.freeAgents.find(x=>x.id===id)||state.draftProspects?.find(x=>x.id===id);if(!p)return;hydratePlayer(p);
+ const t=p.team?teamBy(p.team):null,a=p.attributes;
+ const stats='<div class="grid grid-4" style="margin:15px 0"><div class="stat-card panel"><div class="stat-top">PPG</div><div class="stat-value">'+avg(p,'pts').toFixed(1)+'</div></div><div class="stat-card panel"><div class="stat-top">RPG</div><div class="stat-value">'+avg(p,'reb').toFixed(1)+'</div></div><div class="stat-card panel"><div class="stat-top">APG</div><div class="stat-value">'+avg(p,'ast').toFixed(1)+'</div></div><div class="stat-card panel"><div class="stat-top">SPG</div><div class="stat-value">'+avg(p,'stl').toFixed(1)+'</div></div></div>';
+ const attrs='<div class="panel pad"><div class="panel-head"><div><h3>Scouting report · player attributes</h3><p>Ratings are simulation estimates shaped by position and player profile.</p></div><span class="player-archetype">'+p.archetype+'</span></div><div class="player-attribute-grid">'+ATTRIBUTE_KEYS.map(([key,label,full])=>'<div class="player-attribute"><span>'+label+'</span><b>'+a[key]+'</b><div class="progress"><span style="width:'+a[key]+'%"></span></div><small class="tiny muted">'+full+'</small></div>').join('')+'</div></div>';
+ openModal(p.name,playerCard(p)+stats+'<div style="margin-bottom:14px">'+attrs+'</div><div class="grid grid-2"><div class="panel pad"><div class="panel-head"><h3>Player profile</h3><span class="ovr '+(p.ovr>=90?'elite':p.ovr>=85?'high':'')+'">'+p.ovr+' OVR</span></div><div style="margin:8px 0">'+ratingStars(playerStarValue(p))+'</div><p class="muted" style="font-size:10px;line-height:1.8">'+(t?t.name:'Unattached')+' · '+p.pos+' · '+p.height+' · Age '+p.age+'<br>Potential: <strong style="color:#202820">'+p.pot+'</strong> · Contract: '+p.years+' years<br>Salary: '+money(p.salary)+' / year</p></div><div class="panel pad"><div class="panel-head"><h3>Development outlook</h3></div><div class="barline"><span class="tiny muted">Overall</span><div class="progress"><span style="width:'+p.ovr+'%"></span></div><b class="tiny">'+p.ovr+'</b></div><div class="barline" style="margin-top:14px"><span class="tiny muted">Potential</span><div class="progress"><span style="width:'+p.pot+'%"></span></div><b class="tiny">'+p.pot+'</b></div><p class="tiny muted" style="margin:12px 0 0">'+(p.age<=23?'Prime development window':p.age<=29?'Entering or in prime years':'Veteran curve: overall may decline over time')+'.</p></div></div>','wide');
+};
+function projectedPickStars(p){
+ const list=standings().slice(),rank=Math.max(0,list.findIndex(t=>t.id===p.owner));
+ const pickQuality=1-rank/Math.max(1,list.length-1);
+ let grade=p.round===1?4.8-pickQuality*1.45:3.05-pickQuality*.95;
+ if(p.year>(state?.season||2026)+1)grade-=.25;
+ return Math.round(clamp(grade,1,5)*2)/2;
+}
+renderPicks=function(){
+ const t=me(),picks=t.picks.slice().sort((a,b)=>a.year-b.year||a.round-b.round);
+ D('section-picks').innerHTML='<div class="grid grid-3" style="margin-bottom:15px"><div class="panel stat-card"><div class="stat-top">TOTAL PICKS</div><div class="stat-value">'+picks.length+'</div><div class="stat-foot">Future assets</div></div><div class="panel stat-card"><div class="stat-top">FIRST ROUND</div><div class="stat-value">'+picks.filter(p=>p.round===1).length+'</div><div class="stat-foot">Premium draft capital</div></div><div class="panel stat-card"><div class="stat-top">SECOND ROUND</div><div class="stat-value">'+picks.filter(p=>p.round===2).length+'</div><div class="stat-foot">Development opportunities</div></div></div><div class="panel pad"><div class="panel-head"><div><h2>Your draft capital</h2><p>Estimated pick value is shown as a five-star scouting grade.</p></div><span class="tag gold">ASSETS</span></div>'+picks.map(p=>'<div class="mini-result"><div class="award-icon">'+(p.round===1?'★':'✦')+'</div><div class="result-team"><div><b>'+p.year+' · Round '+p.round+'</b><small>'+(p.owner===t.id?'Own pick':'Acquired pick')+' · '+(p.round===1?'First-round selection':'Second-round selection')+'</small><div style="margin-top:5px">'+ratingStars(projectedPickStars(p))+'</div></div></div><span class="tag '+(p.round===1?'gold':'green')+'">'+(p.round===1?'1ST ROUND':'2ND ROUND')+'</span></div>').join('')||'<div class="empty">No picks currently owned.</div>'+'</div><div class="notice" style="margin-top:15px">Draft asset stars are estimated from round, season and the current projected strength of the pick-owning team.</div>';
+};
+function prospectRow(p,i){
+ hydratePlayer(p);
+ return '<tr><td><b>'+p.name+'</b><div class="tiny muted">'+p.archetype+'</div></td><td>'+p.pos+'</td><td>'+p.age+'</td><td>'+p.height+'</td><td><span class="ovr">'+p.ovr+'</span><div style="margin-top:3px">'+ratingStars(playerStarValue(p))+'</div></td><td>'+p.pot+'</td><td>'+i+'</td><td><span class="tiny">'+p.attributes.three+' 3PT · '+p.attributes.pass+' PASS · '+p.attributes.dunk+' DUNK</span></td></tr>';
+}
+prospectsTable=function(){
+ return '<table><thead><tr><th>Prospect</th><th>Pos</th><th>Age</th><th>Height</th><th>OVR / Stars</th><th>Potential</th><th>Rank</th><th>Scouting skills</th></tr></thead><tbody>'+state.draftProspects.slice(0,60).map((p,i)=>prospectRow(p,i+1)).join('')+'</tbody></table>';
+};
+filterProspects=function(q){
+ const list=state.draftProspects.filter(p=>p.name.toLowerCase().includes(q.toLowerCase()));
+ D('prospectTable').innerHTML='<table><thead><tr><th>Prospect</th><th>Pos</th><th>Age</th><th>Height</th><th>OVR / Stars</th><th>Potential</th><th>Rank</th><th>Scouting skills</th></tr></thead><tbody>'+list.map((p,i)=>prospectRow(p,i+1)).join('')+'</tbody></table>';
+};
+showDraftPickModal=function(){
+ if(!draftState||draftState.order[draftState.index]!==state.userTeam)return;
+ openModal('Make your draft pick','<div class="notice">You are on the clock. Compare overall, star grade and player skills before selecting a prospect.</div><div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Player</th><th>Pos</th><th>OVR / Stars</th><th>Potential</th><th>Key skills</th><th></th></tr></thead><tbody>'+state.draftProspects.slice(0,30).map(p=>{hydratePlayer(p);return '<tr><td><b>'+p.name+'</b><small class="muted" style="display:block">'+p.age+' years · '+p.height+'</small></td><td>'+p.pos+'</td><td><span class="ovr">'+p.ovr+'</span><div style="margin-top:3px">'+ratingStars(playerStarValue(p))+'</div></td><td>'+p.pot+'</td><td>'+p.attributes.three+' 3PT · '+p.attributes.pass+' PASS · '+p.attributes.dunk+' DUNK</td><td><button class="primary" onclick="draftUserPick(\''+p.id+'\');closeModal()">Draft</button></td></tr>';}).join('')+'</tbody></table></div>','wide');
+};
+const oldRenderRosterFrontOffice4=renderRoster;
+renderRoster=function(){
+ if(state)allPlayers().forEach(hydratePlayer);
+ oldRenderRosterFrontOffice4();
+ if(!state||activeRosterTab==='rotation')return;
+ const sec=D('section-roster'),tables=[...sec.querySelectorAll('table')];
+ const table=tables.find(x=>[...x.querySelectorAll('th')].some(th=>th.textContent.trim()==='OVR'));
+ if(table){
+  const idx=[...table.querySelectorAll('th')].findIndex(th=>th.textContent.trim()==='OVR');
+  if(idx>=0){table.querySelectorAll('th')[idx].textContent='OVR / STARS';table.querySelectorAll('tbody tr').forEach(row=>{const cell=row.cells[idx];if(!cell)return;const name=row.cells[0]?.querySelector('b')?.textContent||'';const p=me().players.find(x=>x.name===name);if(p)cell.innerHTML='<span class="ovr">'+p.ovr+'</span><div style="margin-top:4px">'+ratingStars(playerStarValue(p))+'</div>';});}
+ }
+};
+const oldRenderDashboardFrontOffice4=renderDashboard;
+renderDashboard=function(){
+ oldRenderDashboardFrontOffice4();
+ if(!state)return;
+ const c=state.customSettings||{},team=me();
+ const strip='<div class="gm-identity-strip"><div>'+badge(team)+'</div><div><b>'+(c.gmName||'General Manager')+'</b><span>GENERAL MANAGER · '+team.name.toUpperCase()+'</span></div><div style="margin-left:auto"><b>'+(c.coachName||'Head Coach')+'</b><span>HEAD COACH · '+(c.teamStyle||'balanced').replace('-',' ').toUpperCase()+' IDENTITY</span></div></div>';
+ D('section-dashboard').insertAdjacentHTML('afterbegin',strip);
+};
+applyTeamTheme=function(){
+ if(!state)return;const t=me();if(!t)return;
+ const accent=state.customSettings?.brandColor||t.color||'#315b43';
+ document.documentElement.style.setProperty('--team-accent',accent);
+ document.documentElement.style.setProperty('--team-accent-soft',shade(accent,-35));
+ document.documentElement.style.setProperty('--team-logo-image','url("'+teamBadgeLogoURL(t,'primary')+'")');
+ document.body.dataset.franchise=t.id;
+ const navLogo=document.querySelector('#mobileNav .nav-brand .brandmark');
+ if(navLogo)navLogo.innerHTML='<img src="'+teamBadgeLogoURL(t,'primary')+'" alt="'+t.id+'" style="width:82%;height:82%;object-fit:contain" onerror="this.style.display=\'none\';this.parentElement.textContent=\''+t.id+'\'">';
+ const sideLogo=document.querySelector('.sidebar .brandmark');
+ if(sideLogo)sideLogo.innerHTML='<img src="'+teamBadgeLogoURL(t,'primary')+'" alt="'+t.id+'" style="width:82%;height:82%;object-fit:contain">';
+ const topTeam=D('topTeam');if(topTeam)topTeam.textContent=t.id+' · '+t.name;
+};
+tradeThreshold=function(){
+ const base=state.difficulty==='Easy'?.86:state.difficulty==='Normal'?.96:state.difficulty==='Hard'?1.04:1.15;
+ const setting=state.customSettings?.tradeDifficulty||'normal';
+ return base+(setting==='strict'?.08:setting==='lenient'?-.06:0);
+};
+const oldInitGameFrontOffice4=initGame;
+initGame=function(team,difficulty){
+ oldInitGameFrontOffice4(team,difficulty);
+ const selected=TEAMS.find(t=>t.id===team)||TEAMS[0];
+ state.customSettings={
+  ...(state.customSettings||{}),
+  gmName:(D('gmNamePicker')?.value||'General Manager').trim()||'General Manager',
+  coachName:(D('coachNamePicker')?.value||'Head Coach').trim()||'Head Coach',
+  teamVision:D('teamVisionPicker')?.value||'balanced',
+  ownerGoal:D('ownerExpectationPicker')?.value||'playoffs',
+  tradeDifficulty:D('tradeDifficultyPicker')?.value||'normal',
+  teamStyle:D('teamStylePicker')?.value||'balanced',
+  brandColor:D('brandColorPicker')?.value||selected.color
+ };
+ const style=state.customSettings.teamStyle;
+ if(style==='perimeter'){state.coach.pace='Fast';state.coach.offense='3-Point Heavy';state.coach.focus='Star Player';}
+ else if(style==='paint'){state.coach.pace='Balanced';state.coach.offense='Paint Attack';}
+ else if(style==='defense'){state.coach.defense='Switch Everything';state.coach.focus='Defense First';}
+ upgradeAllPlayers();
+ applyTeamTheme();saveState();renderAll();
+};
+function upgradeAllPlayers(){
+ if(!state)return;
+ allPlayers().forEach(hydratePlayer);
+ (state.freeAgents||[]).forEach(hydratePlayer);
+ (state.draftProspects||[]).forEach(hydratePlayer);
+};
+const oldLoadStateFrontOffice4=loadState;
+loadState=function(){
+ const ok=oldLoadStateFrontOffice4();
+ if(ok){
+  upgradeAllPlayers();
+  state.customSettings={salaryCap:true,development:'realistic',injuryRate:'normal',gmName:'General Manager',coachName:'Head Coach',teamVision:'balanced',ownerGoal:'playoffs',tradeDifficulty:'normal',teamStyle:'balanced',...(state.customSettings||{})};
+  applyTeamTheme();saveState();
+ }
+ return ok;
+};
+const oldRenderAllFrontOffice4=renderAll;
+renderAll=function(){
+ if(state)upgradeAllPlayers();
+ oldRenderAllFrontOffice4();
+ if(state)applyTeamTheme();
+};
 
 </script>
 </body>
