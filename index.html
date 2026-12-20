@@ -1362,6 +1362,61 @@ renderAll=function(){
  if(state)applyTeamTheme();
 };
 
+
+/* Refined player-specific scouting profiles and free-agency star columns. */
+const PLAYER_SKILL_PROFILES_FO4={
+ 'Stephen Curry':{finishing:87,dunk:35,mid:96,three:99,pass:91,handle:98,defense:70,rebound:48},
+ 'Nikola Jokic':{finishing:97,dunk:60,mid:91,three:89,pass:99,handle:90,defense:76,rebound:96},
+ 'Luka Doncic':{finishing:95,dunk:55,mid:95,three:90,pass:98,handle:97,defense:72,rebound:74},
+ 'Shai Gilgeous-Alexander':{finishing:98,dunk:78,mid:95,three:87,pass:90,handle:97,defense:84,rebound:55},
+ 'Victor Wembanyama':{finishing:92,dunk:91,mid:86,three:86,pass:75,handle:76,defense:99,rebound:97},
+ 'Giannis Antetokounmpo':{finishing:99,dunk:99,mid:77,three:68,pass:83,handle:86,defense:93,rebound:96},
+ 'Jayson Tatum':{finishing:91,dunk:86,mid:93,three:91,pass:84,handle:87,defense:88,rebound:80},
+ 'Anthony Edwards':{finishing:95,dunk:99,mid:91,three:90,pass:84,handle:93,defense:83,rebound:72},
+ 'Jalen Brunson':{finishing:95,dunk:35,mid:97,three:88,pass:91,handle:98,defense:70,rebound:52},
+ 'Tyrese Haliburton':{finishing:82,dunk:35,mid:87,three:93,pass:99,handle:94,defense:67,rebound:48},
+ 'LeBron James':{finishing:97,dunk:95,mid:90,three:88,pass:95,handle:89,defense:82,rebound:79},
+ 'James Harden':{finishing:93,dunk:42,mid:92,three:91,pass:97,handle:98,defense:62,rebound:54},
+ 'Devin Booker':{finishing:93,dunk:50,mid:97,three:92,pass:87,handle:91,defense:68,rebound:54},
+ 'Kevin Durant':{finishing:96,dunk:82,mid:99,three:93,pass:86,handle:91,defense:82,rebound:76},
+ 'Kawhi Leonard':{finishing:91,dunk:64,mid:94,three:89,pass:79,handle:84,defense:98,rebound:75},
+ 'Anthony Davis':{finishing:96,dunk:92,mid:87,three:77,pass:73,handle:77,defense:98,rebound:97},
+ 'Trae Young':{finishing:83,dunk:35,mid:94,three:96,pass:98,handle:97,defense:48,rebound:40},
+ 'LaMelo Ball':{finishing:86,dunk:77,mid:87,three:90,pass:97,handle:97,defense:61,rebound:64},
+ 'Donovan Mitchell':{finishing:95,dunk:98,mid:93,three:88,pass:84,handle:93,defense:79,rebound:59},
+ 'Ja Morant':{finishing:98,dunk:99,mid:85,three:76,pass:92,handle:98,defense:67,rebound:54},
+ 'Zion Williamson':{finishing:99,dunk:99,mid:79,three:62,pass:75,handle:84,defense:73,rebound:88},
+ 'Rudy Gobert':{finishing:91,dunk:99,mid:40,three:35,pass:52,handle:42,defense:99,rebound:99},
+ 'Draymond Green':{finishing:79,dunk:71,mid:69,three:72,pass:91,handle:79,defense:97,rebound:89},
+ 'Tyrese Maxey':{finishing:94,dunk:86,mid:91,three:89,pass:88,handle:95,defense:73,rebound:56},
+ 'Cade Cunningham':{finishing:92,dunk:72,mid:90,three:87,pass:95,handle:94,defense:79,rebound:71}
+};
+const oldHydrateFO4B=hydratePlayer;
+hydratePlayer=function(p){
+ const player=oldHydrateFO4B(p);
+ if(!player)return player;
+ const profile=PLAYER_SKILL_PROFILES_FO4[player.name];
+ if(profile){player.attributes={...player.attributes,...profile};player.archetype=playerArchetype(player);player.stars=playerStarValue(player);}
+ return player;
+};
+const oldRenderFreeAgencyFO4B=renderFreeAgency;
+renderFreeAgency=function(){
+ oldRenderFreeAgencyFO4B();
+ const table=D('section-freeagency')?.querySelector('table');
+ if(!table)return;
+ const headers=[...table.querySelectorAll('thead th')];
+ const idx=headers.findIndex(x=>x.textContent.trim()==='OVR');
+ if(idx<0)return;
+ headers[idx].textContent='OVR / STARS';
+ table.querySelectorAll('tbody tr').forEach(row=>{
+  const name=row.cells[0]?.querySelector('b')?.textContent;
+  const player=state.freeAgents.find(x=>x.name===name);
+  if(!player||!row.cells[idx])return;
+  hydratePlayer(player);
+  row.cells[idx].innerHTML='<span class="ovr '+(player.ovr>=85?'high':'')+'">'+player.ovr+'</span><div style="margin-top:3px">'+ratingStars(playerStarValue(player))+'</div>';
+ });
+};
+
 </script>
 </body>
 </html>
