@@ -25,13 +25,12 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
-            .map(match => match[1]).filter(source => source.trim());
-          if (!scripts.length) throw new Error('No application script found.');
-          scripts.forEach((source, index) => {
-            try { new Function(source); }
-            catch (error) { throw new Error('JavaScript block ' + (index + 1) + ': ' + error.message); }
-          });
+          const start = html.indexOf('<script>');
+          const end = html.lastIndexOf('</script>');
+          if (start < 0 || end <= start) throw new Error('No application script found.');
+          const source = html.slice(start + '<script>'.length, end);
+          try { new Function(source); }
+          catch (error) { throw new Error('Application JavaScript: ' + error.message); }
           for (const path of ['manifest.webmanifest', 'sw.js', 'icons/icon.svg']) {
             if (!fs.existsSync(path)) throw new Error('Missing PWA asset: ' + path);
           }
