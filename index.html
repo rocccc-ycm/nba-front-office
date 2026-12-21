@@ -3989,6 +3989,12 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
  '#foConsole .fo-global-header{position:sticky;top:0;z-index:80;background:linear-gradient(180deg,#0d1722 0%,#0a111a 100%);border-bottom:1px solid #344655;box-shadow:0 12px 32px #0008;padding:0 clamp(16px,3vw,42px)}',
  '#foConsole .fo-global-brand-row{min-height:66px;display:flex;align-items:center;gap:22px;border-bottom:1px solid #ffffff12}',
  '#foConsole .fo-global-brand-slot{display:flex;align-items:center}',
+ '#foConsole .fo-global-franchise-slot{display:flex;align-items:center;margin-left:auto}',
+ '#foConsole .fo-rail-bottom{display:flex!important;align-items:center;gap:9px;margin:0!important;padding:0 10px!important;border:0!important;background:transparent!important;min-width:0}',
+ '#foConsole .fo-rail-bottom span{color:#80939e;font-size:7px;font-weight:900;letter-spacing:1px;white-space:nowrap}',
+ '#foConsole .fo-rail-bottom b{color:#f3f6f1;font-size:9px;white-space:nowrap}',
+ '#foConsole .fo-rail-bottom button{padding:7px 9px;border:1px solid #d9ff4f55;background:#d9ff4f12;color:#e8ff8a;font-size:7px;font-weight:950;letter-spacing:.8px;white-space:nowrap}',
+
  '#foConsole .fo8-brand{padding:0!important;margin:0!important}',
  '#foConsole .fo8-brand strong{font-size:13px!important;letter-spacing:1.6px}',
  '#foConsole .fo8-brand small{font-size:8px!important;letter-spacing:1.6px}',
@@ -4137,11 +4143,12 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
   var root=document.getElementById('foConsole');if(!root||root.dataset.foTopbarV3==='1')return;
   var rail=root.querySelector('.fo-rail'),main=root.querySelector('.fo-main');
   if(!rail||!main)return;
-  var brand=rail.querySelector('.fo-identity'),season=rail.querySelector('.fo-season-chip');
+  var brand=rail.querySelector('.fo-identity'),season=rail.querySelector('.fo-season-chip'),franchise=rail.querySelector('.fo-rail-bottom');
   var navGroups=Array.prototype.slice.call(rail.querySelectorAll('.fo-navigation'));
   var header=document.createElement('header');header.className='fo-global-header';
-  header.innerHTML='<div class="fo-global-brand-row"><div class="fo-global-brand-slot"></div><div class="fo-global-status"><i></i> FRANCHISE CONTROL · 2026 / 27</div><div class="fo-global-season-slot"></div></div><div class="fo-global-nav-wrap"><nav class="fo-top-navigation" aria-label="Franchise sections"></nav></div>';
+  header.innerHTML='<div class="fo-global-brand-row"><div class="fo-global-brand-slot"></div><div class="fo-global-status"><i></i> FRANCHISE CONTROL · 2026 / 27</div><div class="fo-global-franchise-slot"></div><div class="fo-global-season-slot"></div></div><div class="fo-global-nav-wrap"><nav class="fo-top-navigation" aria-label="Franchise sections"></nav></div>';
   if(brand)header.querySelector('.fo-global-brand-slot').appendChild(brand);
+  if(franchise)header.querySelector('.fo-global-franchise-slot').appendChild(franchise);
   if(season)header.querySelector('.fo-global-season-slot').appendChild(season);
   var nav=header.querySelector('.fo-top-navigation');
   navGroups.forEach(function(group){Array.prototype.slice.call(group.querySelectorAll('button[data-fo-nav]')).forEach(function(btn){nav.appendChild(btn);});});
