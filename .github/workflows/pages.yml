@@ -26,7 +26,7 @@ jobs:
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
           const start = html.indexOf('<script>');
-          const end = html.lastIndexOf('</script>');
+          const end = html.indexOf('</script>', start);
           if (start < 0 || end <= start) throw new Error('No application script found.');
           const source = html.slice(start + '<script>'.length, end);
           try { new Function(source); }
