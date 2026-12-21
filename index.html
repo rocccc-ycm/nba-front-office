@@ -606,53 +606,299 @@ body[data-franchise-type="rebuild"]{--team-glow:rgba(105,123,141,.18)}
 @media(max-width:900px){.app{grid-template-columns:1fr!important}.sidebar{height:auto!important;position:relative!important}.main{padding:20px 14px 45px!important}.team-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hero{align-items:flex-start!important;flex-direction:column!important}}
 @media(max-width:540px){.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero{padding:18px!important}.hero-score{gap:10px!important}.hero-score .score strong{font-size:23px!important}}
 </style>
-</head>
+
+<style id="nba-front-office-total-redesign">
+:root{--ink:#07101c;--navy:#101c30;--panel:#14243a;--panel2:#1a2c46;--line:#29415e;--muted:#9aadc6;--text:#f4f4ed;--electric:#ff7a3d;--neon:#84f0d0;--club-color:#3766b1;--club-highlight:#ff9a54;--club-glow:rgba(255,122,61,.19);--display:'Barlow Condensed',Impact,sans-serif;--body:'Manrope',Arial,sans-serif}
+html,body{background:#07101c!important;color:#f4f4ed!important;font-family:var(--body)!important}
+body{background:radial-gradient(ellipse at 86% 0%,rgba(55,102,177,.24),transparent 33%),radial-gradient(ellipse at 12% 100%,rgba(255,122,61,.10),transparent 32%),#07101c!important;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+h1,h2,h3,.page-heading h1,.brand strong,.panel-head h2,.panel-head h3,.hero h2,.stat-value{font-family:var(--display)!important;letter-spacing:.015em!important}
+.app{grid-template-columns:264px minmax(0,1fr)!important;min-height:100vh;background:transparent!important}
+.sidebar{background:linear-gradient(180deg,#101d31 0%,#091321 100%)!important;border-right:1px solid #263d5a!important;padding:24px 16px!important;box-shadow:14px 0 50px #0005!important;position:sticky!important;top:0!important}
+.sidebar:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--club-color),var(--club-highlight),var(--neon))}
+.brand{padding:5px 8px 24px!important;border-bottom:1px solid #ffffff12!important;margin-bottom:16px!important}
+.brandmark{border-radius:11px!important;background:linear-gradient(140deg,var(--club-color),var(--club-highlight))!important;color:#07101c!important;box-shadow:0 0 28px var(--club-glow)!important;overflow:hidden}
+.app-brand-logo{width:88%!important;height:88%!important;object-fit:contain!important}
+.brand strong{font-size:21px!important;letter-spacing:.06em!important;color:#fff!important}
+.brand small{color:#91a7c2!important;letter-spacing:1.55px!important}
+.season-pill{background:#152840!important;border:1px solid #2b4563!important;border-radius:8px!important;color:#d9e3ed!important;padding:12px!important;font-weight:800!important;letter-spacing:.06em!important}
+.season-pill span:last-child{color:var(--neon)!important}
+.sidebar-franchise-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:11px;margin:0 4px 18px;padding:12px 10px;background:linear-gradient(120deg,color-mix(in srgb,var(--club-color) 25%,#15263c),#122039);border:1px solid color-mix(in srgb,var(--club-color) 50%,#263d5a);border-radius:9px}
+.sidebar-franchise-card:after{content:attr(data-mark);position:absolute;right:4px;bottom:-17px;font:900 66px/.9 var(--display);color:#fff;opacity:.08}
+.sidebar-franchise-card .team-badge{width:38px;height:38px;flex-shrink:0;background:#fff!important;border-radius:8px!important}
+.sidebar-franchise-card b{display:block;color:white;font:800 16px var(--display);text-transform:uppercase;max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-franchise-card small{display:block;color:#a8bdd2;font-size:8px;font-weight:800;letter-spacing:1.1px;margin-top:3px}
+.nav-label{color:#718aa8!important;font-size:9px!important;letter-spacing:2px!important;padding:12px 10px 6px!important}
+.nav-btn{border-radius:8px!important;color:#a9bad0!important;padding:12px 12px!important;font-weight:700!important;transition:all .18s ease!important}
+.nav-btn:hover{background:#1b304a!important;color:white!important;transform:translateX(2px)}
+.nav-btn.active{background:linear-gradient(100deg,color-mix(in srgb,var(--club-color) 45%,#152841),#182c43)!important;color:white!important;box-shadow:inset 3px 0 var(--club-highlight),0 7px 22px #0002!important}
+.nav-btn.active .ico{color:var(--neon)!important}
+.side-bottom{border-top:1px solid #ffffff18!important;color:#7187a2!important}
+.main{min-width:0!important;padding:25px clamp(16px,3vw,44px) 55px!important;max-width:1780px!important}
+.app-live-strip{height:34px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 14px;margin-bottom:16px;border:1px solid #2b425f;background:#102139;border-radius:8px;color:#99aec8;font-size:9px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;overflow:hidden}
+.app-live-strip .strip-live{display:inline-flex;align-items:center;gap:7px;color:var(--neon)}
+.app-live-strip .strip-live i{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:livePulse 1.4s infinite}
+.app-live-strip strong{color:#fff}
+.topbar{padding:2px 0 19px!important;border-bottom:1px solid #273c56!important;margin-bottom:22px!important}
+.page-heading h1{font-size:clamp(34px,3.8vw,48px)!important;text-transform:uppercase!important;color:#f6f4ec!important;line-height:.95!important}
+.page-heading p{color:#9aadc6!important;font-size:12px!important}
+.eyebrow{color:var(--club-highlight)!important;font-size:9px!important;font-weight:900!important;letter-spacing:2px!important}
+.top-chip{background:#12243a!important;border:1px solid #2c4562!important;border-radius:8px!important;color:#a9bdd5!important}
+.top-chip b{color:#fff!important}
+.primary{background:linear-gradient(110deg,var(--club-highlight),#ff603c)!important;color:#101723!important;border-radius:7px!important;font-weight:900!important;letter-spacing:.07em!important;box-shadow:0 8px 24px var(--club-glow)!important}
+.primary:hover{filter:brightness(1.12)!important;transform:translateY(-2px)!important}
+.secondary{background:#203c5a!important;border:1px solid #3b5b7c!important;color:#f1f5ef!important;border-radius:7px!important}
+.ghost{background:#11243a!important;border:1px solid #2c4562!important;color:#b9c9dc!important;border-radius:7px!important}
+.danger{border-radius:7px!important}
+.panel,.card,.stat-card{background:linear-gradient(145deg,#172a43,#112139)!important;border:1px solid #29415e!important;border-radius:13px!important;box-shadow:0 16px 38px #0003!important;color:#f4f4ed!important}
+.panel.pad{padding:18px!important}
+.panel-head{border-bottom:1px solid #ffffff12!important;padding-bottom:11px!important}
+.panel-head h2,.panel-head h3{font-size:20px!important;color:#f4f4ed!important}
+.panel-head p,.muted,.stat-foot{color:#9aadc6!important}
+.stat-card{position:relative!important;overflow:hidden!important;padding:17px 18px!important;border-top:3px solid var(--club-color)!important}
+.stat-card:after{background:var(--club-highlight)!important;opacity:.16!important;width:140px!important;height:140px!important;right:-33px!important;top:-50px!important}
+.stat-top{color:#98abc3!important;letter-spacing:1.3px!important}
+.stat-value{color:#fff!important;font-size:37px!important}
+.tag{border-radius:5px!important}
+.table-wrap{background:#12243a!important;border:1px solid #2a4260!important;border-radius:10px!important;overflow:hidden!important}
+table th{background:#1c3450!important;color:#a9bdd5!important}
+table td{border-color:#ffffff12!important;color:#e5e9e9!important}
+input,select,textarea,.form-control{background:#0e1e32!important;border:1px solid #304a68!important;color:#eef3f1!important;border-radius:7px!important}
+.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:218px!important;padding:27px!important;border:1px solid color-mix(in srgb,var(--club-color) 65%,#314968)!important;border-left:5px solid var(--club-highlight)!important;border-radius:14px!important;background:radial-gradient(circle at 90% 15%,color-mix(in srgb,var(--club-color) 45%,transparent),transparent 37%),linear-gradient(115deg,#1d3552,#13243b 62%,#101e31)!important;box-shadow:0 18px 40px #0004!important}
+.hero:after{content:attr(data-franchise-mark)!important;position:absolute!important;right:5%!important;bottom:-.36em!important;top:auto!important;font:900 clamp(140px,22vw,265px)/.8 var(--display)!important;letter-spacing:-.05em!important;color:#fff!important;opacity:.065!important;z-index:-1!important}
+.hero:before{content:"";position:absolute;z-index:-1;right:10%;top:12%;width:180px;height:180px;border:1px solid color-mix(in srgb,var(--club-highlight) 55%,transparent);border-radius:50%;box-shadow:0 0 0 22px #ffffff04,0 0 0 44px #ffffff03,0 0 70px var(--club-glow)}
+.hero h2{font-size:clamp(34px,4vw,49px)!important;line-height:.93!important;text-transform:uppercase!important;color:#fff!important;max-width:690px}
+.hero p{color:#b6c7d9!important;font-size:12px!important;max-width:580px!important}
+.hero .eyebrow{color:var(--neon)!important}
+.hero-score .score strong{color:#fff!important}
+.hero-score .score span,.hero-team small{color:#9fb3c9!important}
+.hero-team b{color:#fff!important}
+.team-badge{border:1px solid #ffffff33!important;border-radius:8px!important;box-shadow:0 7px 18px #0003!important}
+.mini-result{border-color:#ffffff13!important}
+.coach-tip{border-color:#ffffff13!important}
+.fo-clubhouse-head{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:center;gap:18px;margin:0 0 17px;padding:19px 24px;border:1px solid color-mix(in srgb,var(--club-color) 60%,#2b4565);border-radius:14px;background:linear-gradient(110deg,#172b44,#122239 65%,color-mix(in srgb,var(--club-color) 22%,#14263e));box-shadow:0 16px 34px #0003}
+.fo-clubhouse-head:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(130deg,transparent 0 24px,#ffffff05 25px 26px),radial-gradient(circle at 88% 40%,var(--club-glow),transparent 32%)}
+.fo-clubhouse-copy{display:flex;align-items:center;gap:17px;min-width:0}
+.fo-clubhouse-logo{width:74px;height:74px;display:grid;place-items:center;flex-shrink:0;background:#fff;border-radius:13px;box-shadow:0 10px 25px #0004}
+.fo-clubhouse-logo .team-badge{width:60px;height:60px;border:0!important;box-shadow:none!important}
+.fo-clubhouse-kicker{display:block;color:var(--neon);font-size:8px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.fo-clubhouse-copy h2{font:900 clamp(26px,3vw,39px)/.9 var(--display);letter-spacing:.02em;text-transform:uppercase;color:#fff;margin:6px 0}
+.fo-clubhouse-copy p{color:#aabed2;font-size:10px;line-height:1.5;margin:0;max-width:600px}
+.fo-clubhouse-badge{justify-self:end;text-align:right}
+.fo-clubhouse-badge b{display:block;font:900 34px/.85 var(--display);color:var(--club-highlight);letter-spacing:.05em}
+.fo-clubhouse-badge span{display:block;margin-top:7px;font-size:8px;color:#9eb3c9;letter-spacing:1.4px;font-weight:900}
+.franchise-selection-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.78fr);gap:17px;align-items:stretch}
+.franchise-selection-main{min-width:0}
+.franchise-picker-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.franchise-picker-heading h2{margin:4px 0;font:900 36px/.9 var(--display);text-transform:uppercase;color:#fff}
+.franchise-picker-heading p{font-size:10px;color:#99aec7;margin:5px 0 0}
+.club-count{text-align:center;font:900 30px/.85 var(--display);color:var(--club-highlight)}
+.club-count small{display:block;margin-top:6px;font:800 8px var(--body);letter-spacing:1px;color:#9cb0c7}
+.team-picker{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important;max-height:590px!important;overflow:auto!important;padding:2px 5px 8px 2px!important}
+.pick-team{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:5px!important;min-height:144px!important;padding:10px!important;text-align:left!important;border:1px solid #304966!important;border-radius:10px!important;background:linear-gradient(150deg,#1c3450,#11233a 72%)!important;color:#fff!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+.pick-team:before{content:""!important;position:absolute!important;inset:auto 0 0!important;height:4px!important;background:var(--card-accent,var(--club-color))!important;opacity:1!important;z-index:-1!important}
+.pick-team:after{content:attr(data-team)!important;position:absolute!important;z-index:-1!important;right:-5px!important;bottom:-22px!important;font:900 85px/.8 var(--display)!important;color:#fff!important;opacity:.055!important}
+.pick-team:hover{transform:translateY(-3px)!important;border-color:var(--card-accent,var(--club-color))!important;box-shadow:0 12px 24px #0003!important;background:linear-gradient(145deg,#27435f,#152b45)!important}
+.pick-team.selected{border-color:var(--card-accent,var(--club-color))!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--card-accent,var(--club-color)) 32%,transparent),0 14px 25px #0004!important;background:linear-gradient(145deg,color-mix(in srgb,var(--card-accent,var(--club-color)) 24%,#1a2e47),#102139)!important}
+.team-card-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.team-card-top b{font:900 10px var(--display);letter-spacing:1px;color:#b4c7d9}
+.team-card-top span{font-size:7px;font-weight:900;letter-spacing:.8px;color:#8fa8c3}
+.team-card-crest{display:flex;align-items:center;justify-content:center;height:56px;position:relative}
+.team-card-crest .team-badge{width:47px!important;height:47px!important;background:#fff!important;border-radius:10px!important;border:0!important}
+.team-card-crest em{position:absolute;right:0;bottom:-2px;font:900 27px/.8 var(--display);font-style:normal;color:var(--card-accent,var(--club-color));opacity:.85}
+.team-card-name{font:800 13px/1.05 var(--display);text-transform:uppercase;color:#f6f5ef}
+.team-card-motto{font-size:7px;font-weight:900;letter-spacing:.9px;color:var(--card-accent,var(--club-highlight));text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.franchise-selection-side{position:relative;overflow:hidden;padding:15px;background:linear-gradient(160deg,#1b314d,#0f1f34);border:1px solid #304a69;border-radius:13px;display:flex;flex-direction:column;justify-content:space-between;min-height:100%}
+.selection-side-label{font-size:8px;font-weight:900;letter-spacing:1.8px;color:#9ab0ca}
+.selection-side-note{display:flex;gap:10px;padding:12px 10px;background:#ffffff08;border:1px solid #ffffff13;border-radius:8px;margin-top:12px}
+.selection-side-note>span{font-size:21px;color:var(--club-highlight)}
+.selection-side-note b{display:block;font-size:8px;letter-spacing:1px;color:#f3f5ef}
+.selection-side-note small{display:block;color:#96abc3;font-size:8px;line-height:1.5;margin-top:4px}
+.selection-side-footer{display:flex;justify-content:space-between;border-top:1px solid #ffffff18;padding-top:12px;margin-top:15px;font-size:8px;font-weight:900;letter-spacing:1.2px;color:#829ab5}
+.selection-side-footer b{color:var(--neon)}
+.franchise-preview-card{position:relative;isolation:isolate;overflow:hidden;margin-top:12px;padding:17px 13px 15px;border:1px solid color-mix(in srgb,var(--preview-color,var(--club-color)) 58%,#304968);border-radius:12px;background:radial-gradient(circle at 87% 14%,color-mix(in srgb,var(--preview-color,var(--club-color)) 36%,transparent),transparent 40%),linear-gradient(145deg,#203b59,#11233a)}
+.franchise-preview-card:after{content:attr(data-mark);position:absolute;right:-2px;top:26px;z-index:-1;font:900 120px/.8 var(--display);color:#fff;opacity:.055}
+.preview-crest{display:flex;align-items:center;justify-content:center;width:86px;height:86px;margin:12px auto 16px;background:#fff;border-radius:16px;box-shadow:0 15px 25px #0004}
+.preview-crest .team-badge{width:70px!important;height:70px!important;border:0!important;box-shadow:none!important}
+.preview-team-name{text-align:center;font:900 30px/.92 var(--display);text-transform:uppercase;color:#fff}
+.preview-team-meta{text-align:center;margin-top:7px;color:#a9bed3;font-size:8px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.preview-profile-tag{display:table;margin:11px auto 0;padding:5px 9px;border-radius:4px;background:var(--preview-color,var(--club-color));color:#081321;font-size:8px;font-weight:900;letter-spacing:1px}
+.preview-description{margin:12px 0 0;text-align:center;color:#c1cedb;font-size:9px;line-height:1.55}
+.difficulty-block{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0 5px;margin-top:9px;border-top:1px solid #ffffff14}
+.difficulty-block>div:first-child small{display:block;color:#8da4bf;font-size:8px;margin-top:4px}
+.difficulty button{background:#152b45!important;border:1px solid #304966!important;border-radius:5px!important;color:#aabbd0!important;padding:9px 10px!important;font-weight:900!important;font-size:8px!important;letter-spacing:.8px!important}
+.difficulty button.active{background:var(--club-highlight)!important;border-color:var(--club-highlight)!important;color:#101a27!important}
+.selection-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 3px 0;margin-top:14px;border-top:1px solid #ffffff16}
+.selection-footer b{display:block;color:#f6f4ee;font:800 18px var(--display);letter-spacing:.06em}
+.selection-footer small{display:block;color:#94a9c2;font-size:8px;margin-top:3px}
+.selection-footer button{padding:13px 18px!important}
+.setup-options{gap:12px!important}
+.setup-option{background:linear-gradient(140deg,#1b304a,#14243a)!important;border:1px solid #2c4562!important;border-radius:9px!important;padding:14px!important}
+.setup-option label{font-weight:900!important;color:#f2f4ee!important;letter-spacing:.03em}
+.setup-option small{color:#95aac4!important}
+.career-custom-grid{background:#102039!important;border:1px solid #29435f!important;border-radius:12px!important;padding:18px!important}
+.custom-title{color:#fff!important;font:900 24px var(--display)!important}
+.custom-sub{color:#9db2c9!important}
+.franchise-identity,.selected-team-preview{background:#182f4b!important;border:1px solid #365573!important;border-radius:9px!important;color:#fff!important}
+.franchise-identity strong{font:900 24px var(--display)!important;color:#fff!important}
+.franchise-identity small,.franchise-identity p{color:#a6bad1!important}
+.franchise-identity .identity-tag{background:var(--club-highlight)!important;color:#0d1926!important}
+.fo7-room{background:#0b1524!important}
+.fo7-scorebar,.fo7-panel{border-color:#2b4664!important}
+.fo7-scorebar{background:linear-gradient(120deg,#1c3451,#0f1e32)!important}
+.fo7-panel{background:#13253d!important}
+.fo7-panel h3{color:#f4f5ef!important}
+.fo7-current-play{background:#1a314d!important}
+.fo7-feed-panel .live-feed-item{border-color:#ffffff14!important}
+.fo7-controls{background:#12243b!important;border-color:#2c4664!important}
+.fo7-control.active{background:var(--club-highlight)!important;color:#101a27!important}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+@keyframes ballFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+@media(max-width:1180px){.franchise-selection-layout{grid-template-columns:minmax(0,1fr) 280px}.team-picker{grid-template-columns:repeat(4,minmax(0,1fr))!important}.app{grid-template-columns:225px minmax(0,1fr)!important}}
+@media(max-width:900px){.app{grid-template-columns:1fr!important}.sidebar{height:auto!important;position:relative!important}.main{padding:18px 14px 45px!important}.franchise-selection-layout{grid-template-columns:1fr}.team-picker{grid-template-columns:repeat(4,minmax(0,1fr))!important}.franchise-selection-side{min-height:250px}.launch-main{grid-template-columns:1fr!important}.launch-visual{min-height:340px!important}.launch-copy{padding:35px 30px 12px!important}.launch-copy h1{font-size:78px!important}.fo-clubhouse-head{grid-template-columns:1fr 110px}.fo-clubhouse-badge b{font-size:25px}}
+@media(max-width:560px){.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))!important}.difficulty-block{align-items:flex-start;flex-direction:column}.difficulty{flex-wrap:wrap}.launch-topline{padding:18px!important}.launch-season{display:none!important}.launch-copy{padding:28px 20px 10px!important}.launch-copy h1{font-size:67px!important}.launch-visual{min-height:280px!important}.launch-bottom{padding:12px 18px!important;gap:10px!important;flex-wrap:wrap}.launch-bottom>div:last-child{display:none}.launch-scorebug{right:12px!important;bottom:15px!important}.fo-clubhouse-head{grid-template-columns:1fr;padding:15px}.fo-clubhouse-badge{justify-self:start;text-align:left}.top-actions{flex-wrap:wrap}.app-live-strip{font-size:7px;letter-spacing:1px}}
+/* FULL-BLEED SEASON LAUNCH */
+.onboard{position:fixed!important;inset:0!important;z-index:300!important;display:grid!important;place-items:center!important;padding:16px!important;background:#070e19!important}
+.onboard-shell{width:min(1480px,100%)!important;max-height:calc(100vh - 32px)!important;overflow:auto!important;background:#0d1a2a!important;border:1px solid #2a4260!important;border-radius:18px!important;box-shadow:0 35px 100px #000b!important}
+.welcome-stage{position:relative!important;min-height:calc(100vh - 34px)!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;overflow:hidden!important;padding:0!important;border-radius:18px!important;background:radial-gradient(ellipse at 77% 40%,rgba(255,122,61,.14),transparent 42%),linear-gradient(120deg,#101d31 0%,#0a1422 58%,#1b2435 100%)!important}
+.welcome-stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 55%,rgba(255,255,255,.025) 55.1% 55.4%,transparent 55.5%),repeating-linear-gradient(0deg,transparent 0 66px,#ffffff04 67px 68px)}
+.welcome-stage:after{content:"";position:absolute;width:700px;height:700px;right:-180px;top:-110px;border:1px solid #ffffff0b;border-radius:50%;box-shadow:0 0 0 35px #ffffff04,0 0 0 70px #ffffff03,0 0 0 105px #ffffff02;pointer-events:none}
+.launch-topline{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:27px 38px 21px;border-bottom:1px solid #ffffff14}
+.launch-brand{display:flex;align-items:center;gap:12px}
+.launch-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:9px;background:linear-gradient(145deg,#ff9b52,#fa573d);color:#101b2b;font:900 18px var(--display);box-shadow:0 8px 24px #ff793d3d}
+.launch-mark span{font-size:12px}
+.launch-brand strong{display:block;color:#fff;font:900 22px var(--display);letter-spacing:2px}
+.launch-brand small{display:block;margin-top:3px;color:#8ea4c0;font-size:8px;letter-spacing:1.9px;font-weight:800}
+.launch-season{display:flex;align-items:center;gap:8px;color:#b4c3d6;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.launch-season b{margin-left:7px;padding:6px 9px;background:#ffffff0b;border:1px solid #ffffff18;border-radius:4px;color:#fff}
+.launch-live-dot,.launch-bottom-dot{width:7px;height:7px;border-radius:50%;background:#82f0d0;box-shadow:0 0 11px #82f0d0}
+.launch-main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(420px,.85fr) minmax(440px,1.15fr);align-items:center;min-height:520px}
+.launch-copy{position:relative;z-index:2;padding:35px 0 38px 7.5%}
+.launch-kicker{display:flex;align-items:center;gap:16px;color:#9ab0ca;font-size:8px;font-weight:900;letter-spacing:2px}
+.launch-kicker span{color:#ff9851}
+.launch-kicker i{font-style:normal;padding-left:16px;border-left:1px solid #3b4e64;color:#8195ad}
+.launch-copy h1{margin:24px 0 18px;color:#f8f6ee;font:900 clamp(78px,9vw,132px)/.76 var(--display);letter-spacing:-.025em;text-transform:uppercase}
+.launch-copy h1 em{font-style:normal;color:#ff8b4b;text-shadow:0 7px 40px #ff783a2b}
+.launch-copy p{max-width:425px;margin:0;color:#aabbd0;font-size:12px;line-height:1.8}
+.launch-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.launch-primary{padding:15px 19px!important;font-size:10px!important}
+.launch-primary span{margin-left:15px;font-size:16px}
+.launch-proof{display:flex;gap:0;margin-top:38px;padding-top:18px;border-top:1px solid #ffffff19;max-width:430px}
+.launch-proof div{min-width:116px;padding-right:20px;margin-right:20px;border-right:1px solid #ffffff1b}
+.launch-proof div:last-child{border:0}
+.launch-proof b{display:block;color:#f5f2e9;font:900 31px/.9 var(--display)}
+.launch-proof span{display:block;margin-top:6px;color:#8197b2;font-size:7px;font-weight:900;letter-spacing:1.3px}
+.launch-visual{position:relative;display:grid;place-items:center;align-self:stretch;min-height:500px;overflow:hidden}
+.launch-visual:before{content:"";position:absolute;width:470px;height:470px;border-radius:50%;background:radial-gradient(circle,#ff87401d,transparent 68%);filter:blur(8px)}
+.launch-ring{position:absolute;border:1px solid #ffbd7a25;border-radius:50%;pointer-events:none}
+.launch-ring-a{width:430px;height:430px;animation:ringSpin 28s linear infinite}
+.launch-ring-b{width:540px;height:540px;border-style:dashed;opacity:.45;animation:ringSpin 42s linear infinite reverse}
+.launch-player-art{position:relative;z-index:1;width:min(100%,650px);max-height:520px;overflow:visible;filter:drop-shadow(0 26px 28px #0006);animation:ballFloat 5s ease-in-out infinite}
+.launch-visual-label{position:absolute;z-index:3;top:7%;left:10%;color:#ff9c59;font:900 10px var(--display);letter-spacing:2px}
+.launch-visual-label span{display:block;margin-top:5px;color:#7f99b5;font:800 7px var(--body)}
+.launch-visual-stamp{position:absolute;z-index:3;left:8%;bottom:16%;transform:rotate(-9deg);padding:11px 15px;background:#ff8b4b;color:#101c2c;clip-path:polygon(5% 0,100% 0,94% 100%,0 90%)}
+.launch-visual-stamp b{display:block;font:900 24px/.76 var(--display)}
+.launch-visual-stamp span{display:block;margin-top:8px;font-size:6px;font-weight:900;letter-spacing:1px}
+.launch-scorebug{position:absolute;z-index:3;right:7%;bottom:8%;min-width:170px;padding:12px 14px;background:#0a1423dc;border:1px solid #ffffff25;border-top:3px solid #82f0d0;box-shadow:0 10px 30px #0004}
+.launch-scorebug small,.launch-scorebug span{display:block;color:#8198b3;font-size:6px;font-weight:900;letter-spacing:1.4px}
+.launch-scorebug b{display:block;margin:4px 0;color:#fff;font:900 26px var(--display)}
+.launch-vertical{position:absolute;right:2%;top:30%;writing-mode:vertical-rl;color:#8298b2;font-size:7px;font-weight:900;letter-spacing:2px;opacity:.65}
+.launch-bottom{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:15px 38px;border-top:1px solid #ffffff14;color:#8297b2;font-size:7px;font-weight:900;letter-spacing:1.5px}
+.launch-bottom>div:first-child{display:flex;align-items:center;gap:8px;color:#c0cfdd}
+.launch-bottom b{color:#ff9151}
+.launch-bottom-dot{background:#ff9353;box-shadow:0 0 10px #ff9353}
+</style></head>
 <body>
 <div class="onboard" id="onboard">
  <div class="onboard-shell">
   <div class="welcome-stage" id="welcomeStep">
-  <div class="arena-topline">
-    <div class="arena-brand"><div class="arena-mark">NBA</div><div><strong>FRONT OFFICE</strong><small>FRANCHISE MODE · 2026/27</small></div></div>
-    <div class="arena-season">THE NEW SEASON STARTS HERE <span>●</span></div>
+  <div class="launch-topline">
+    <div class="launch-brand"><div class="launch-mark">NBA<span>+</span></div><div><strong>FRONT OFFICE</strong><small>FRANCHISE UNIVERSE · 2026/27</small></div></div>
+    <div class="launch-season"><span class="launch-live-dot"></span> NEW SEASON · NOW OPEN <b>26/27</b></div>
   </div>
-  <div class="arena-main">
-    <div class="arena-copy">
-      <div class="eyebrow">30 TEAMS. 82 GAMES. ONE LEGACY.</div>
-      <h1>TAKE THE<br><span>COURT.</span></h1>
-      <p>Build your roster. Make the calls. Set the rotation. Bring a championship back to your city.</p>
-      <div class="welcome-actions">
-        <button class="primary welcome-start" id="welcomeNewBtn">START YOUR FRANCHISE <span>→</span></button>
+  <div class="launch-main">
+    <div class="launch-copy">
+      <div class="launch-kicker"><span>THE LEAGUE IS YOURS</span><i>01 / 30</i></div>
+      <h1>BUILD<br>YOUR<br><em>LEGACY.</em></h1>
+      <p>Thirty cities. Thirty front offices. One shot at building something unforgettable. Draft the future, make the big calls and take your franchise to the top.</p>
+      <div class="launch-actions">
+        <button class="primary launch-primary" id="welcomeNewBtn">ENTER THE FRONT OFFICE <span>↗</span></button>
         <button class="secondary hidden" id="welcomeContinueBtn">CONTINUE CAREER</button>
         <button class="ghost hidden" id="welcomeInstallBtn">INSTALL APP</button>
       </div>
+      <div class="launch-proof">
+        <div><b>30</b><span>FRANCHISES</span></div>
+        <div><b>82</b><span>GAMES / SEASON</span></div>
+        <div><b>01</b><span>CHAMPION</span></div>
+      </div>
     </div>
-    <div class="arena-scene" aria-hidden="true">
-      <div class="arena-light arena-light-left"></div><div class="arena-light arena-light-right"></div>
-      <div class="arena-scoreboard"><small>FRONT OFFICE LEAGUE</small><b>2026 / 27</b><span>OPENING NIGHT</span></div>
-      <svg class="arena-court" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div class="launch-visual" aria-hidden="true">
+      <div class="launch-ring launch-ring-a"></div><div class="launch-ring launch-ring-b"></div>
+      <div class="launch-visual-label launch-label-top">2026 / 27 <span>SEASON OPENER</span></div>
+      <svg class="launch-player-art" viewBox="0 0 620 570" role="presentation">
         <defs>
-          <linearGradient id="woodFloor" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#b47b42"/><stop offset="1" stop-color="#68472d"/></linearGradient>
-          <pattern id="woodLines" width="62" height="62" patternUnits="userSpaceOnUse"><path d="M0 13H62M0 44H62" stroke="#e4b780" stroke-opacity=".23" stroke-width="2"/></pattern>
+          <linearGradient id="launchPlayerGrad" x1="120" y1="70" x2="490" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#fff3d4"/><stop offset=".48" stop-color="#ff9d42"/><stop offset="1" stop-color="#f04d36"/></linearGradient>
+          <linearGradient id="launchBallGrad" x1="390" y1="20" x2="520" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#ffdb83"/><stop offset="1" stop-color="#f15a35"/></linearGradient>
+          <radialGradient id="launchGlow"><stop stop-color="#ff9b43" stop-opacity=".75"/><stop offset="1" stop-color="#ff9b43" stop-opacity="0"/></radialGradient>
+          <pattern id="launchDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffd7a3" opacity=".32"/></pattern>
         </defs>
-        <path d="M35 42H605V378H35z" fill="url(#woodFloor)" stroke="#f4d5a5" stroke-width="5"/>
-        <path d="M35 42H605V378H35z" fill="url(#woodLines)"/>
-        <path d="M320 42V378M320 156a54 54 0 1 0 0 108a54 54 0 1 0 0-108" stroke="#f4d5a5" stroke-width="3"/>
-        <path d="M35 118H155V302H35M605 118H485V302H605" stroke="#f4d5a5" stroke-width="3"/>
-        <path d="M155 92a135 135 0 0 1 0 236M485 92a135 135 0 0 0 0 236" stroke="#f4d5a5" stroke-width="3"/>
-        <circle cx="320" cy="210" r="27" stroke="#f4d5a5" stroke-width="3"/>
+        <ellipse cx="355" cy="450" rx="225" ry="50" fill="#ff7c37" opacity=".16"/>
+        <ellipse cx="355" cy="450" rx="225" ry="50" fill="url(#launchDots)"/>
+        <path d="M45 440L575 440L620 535L0 535Z" fill="#f3a05a" opacity=".12"/>
+        <path d="M82 443H540M140 477H490M205 510H423" stroke="#ffd8a9" stroke-opacity=".23" stroke-width="2"/>
+        <path d="M310 442V520M85 443L10 520M535 443L610 520" stroke="#ffd8a9" stroke-opacity=".16" stroke-width="2"/>
+        <circle cx="450" cy="113" r="108" fill="url(#launchGlow)"/>
+        <g transform="translate(440 105) rotate(-17)">
+          <circle r="63" fill="url(#launchBallGrad)" stroke="#ffe0a6" stroke-width="4"/>
+          <path d="M-63 0H63M0-63V63M-44-44C-8-16 8 16 44 44M44-44C8-16-8 16-44 44" fill="none" stroke="#562c24" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <path d="M475 45L540 10" stroke="#ffe4bd" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+        <path d="M500 78L565 65" stroke="#ffe4bd" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+        <g fill="url(#launchPlayerGrad)" stroke="#ffe5c5" stroke-width="2" stroke-linejoin="round">
+          <circle cx="285" cy="125" r="31"/>
+          <path d="M270 158Q300 143 327 164L356 260Q322 288 255 275L245 211Q249 177 270 158Z"/>
+          <path d="M264 176Q230 147 211 116L183 79Q171 65 159 76Q147 88 160 105L207 184Q225 214 252 220Z"/>
+          <path d="M324 169Q349 134 374 96L411 53Q424 40 438 52Q449 64 438 78L392 149Q374 185 351 211Z"/>
+          <path d="M438 63Q453 57 461 43L472 30Q480 20 488 27Q495 34 487 44L468 68Q458 81 442 82Z"/>
+          <path d="M260 268Q240 296 222 335L193 409Q183 429 198 441Q216 451 230 430L286 357Q311 322 323 285Z"/>
+          <path d="M321 278Q351 299 377 332L421 390Q436 408 423 424Q407 439 389 420L326 373Q294 347 278 310Z"/>
+        </g>
+        <path d="M251 190Q298 210 340 187L357 264Q311 291 255 275Z" fill="#17283c" stroke="#ffe1bd" stroke-width="2"/>
+        <path d="M280 205L324 205L333 247L271 247Z" fill="#ff9b43" opacity=".9"/>
+        <text x="302" y="238" text-anchor="middle" fill="#17283c" font-family="Arial" font-weight="900" font-size="29">01</text>
+        <path d="M254 275L357 262L371 283Q310 306 237 293Z" fill="#fff0d6"/>
+        <path d="M238 293L371 283L384 305Q316 330 226 319Z" fill="#f04d36"/>
+        <path d="M195 428L226 435L210 465L160 468Q145 460 157 447Z" fill="#17283c"/>
+        <path d="M390 414L423 411L452 435Q461 450 443 454L407 447Z" fill="#17283c"/>
+        <path d="M148 466L216 462M414 449L461 456" stroke="#ffd9ae" stroke-width="8" stroke-linecap="round"/>
       </svg>
-      <div class="arena-ball"><svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="90" r="83" fill="#d9782f" stroke="#f7c18a" stroke-width="4"/><path d="M7 90h166M90 7v166M30 30c39 30 81 90 120 120M150 30C111 60 51 120 30 150" fill="none" stroke="#442b20" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <div class="launch-visual-stamp"><b>TAKE<br>THE W</b><span>FRANCHISE MODE</span></div>
+      <div class="launch-scorebug"><small>FRONT OFFICE LEAGUE</small><b>00:00</b><span>YOUR STORY STARTS NOW</span></div>
+      <div class="launch-vertical">THE ROAD TO THE FINALS · THE ROAD TO THE FINALS ·</div>
     </div>
   </div>
-  <div class="arena-footer"><span>FRANCHISE BUILDING</span><span>SCOUTING & TRADES</span><span>THE ROAD TO THE FINALS</span><span>NO SHORTCUTS. JUST BASKETBALL.</span></div>
+  <div class="launch-bottom"><div><span class="launch-bottom-dot"></span> OWNER'S BOX IS OPEN</div><div>SCOUT · SIGN · TRADE · COMPETE</div><div>EST. 2026 <b>◆</b> 30 CLUBS</div></div>
 </div>
   <div class="wizard-stage hidden" id="teamStep">
    <div class="wizard-header"><button class="ghost" onclick="showWizardStep('welcome')">← Back</button><div class="eyebrow">STEP 01 / 02</div><span class="tag">CHOOSE YOUR FRANCHISE</span></div>
    <div class="onboard-top"><div><div class="eyebrow">YOUR ORGANIZATION</div><h1>Select your franchise.</h1><p>Every NBA team has a different roster, timeline, identity and challenge.</p></div><div class="brandmark">NBA</div></div>
    <div class="onboard-body">
-    <div class="panel-head"><div><h2>Choose one of the 30 teams</h2><p>Click a franchise to select it.</p></div><span class="tag">2026 / 27</span></div>
-    <div class="team-picker" id="teamPicker"></div><div id="teamPickPreview"></div>
-    <div class="onboard-controls"><div><div class="eyebrow" style="margin-bottom:8px">FRONT OFFICE DIFFICULTY</div><div class="difficulty" id="difficultyPicker"><button data-diff="Easy">Easy</button><button data-diff="Normal" class="active">Normal</button><button data-diff="Hard">Hard</button><button data-diff="Impossible">Impossible</button></div></div><button class="primary" id="toSetupBtn">Continue to setup →</button></div>
+    <div class="franchise-selection-layout">
+      <div class="franchise-selection-main">
+       <div class="panel-head franchise-picker-heading"><div><span class="eyebrow">THE 30 CLUBS</span><h2>Choose your city.</h2><p>Every badge has a different story. Pick the one you want to write.</p></div><span class="club-count">30 <small>AVAILABLE</small></span></div>
+       <div class="team-picker" id="teamPicker"></div>
+       <div class="difficulty-block"><div><span class="eyebrow">CHALLENGE LEVEL</span><small>How demanding should your board be?</small></div><div class="difficulty" id="difficultyPicker"><button data-diff="Easy">ROOKIE</button><button data-diff="Normal" class="active">PRO</button><button data-diff="Hard">ALL-STAR</button><button data-diff="Impossible">LEGEND</button></div></div>
+      </div>
+      <aside class="franchise-selection-side">
+       <div class="selection-side-label">YOUR POTENTIAL HOME</div>
+       <div id="teamPickPreview"></div>
+       <div class="selection-side-note"><span>✦</span><div><b>NO TWO BUILDS ARE ALIKE</b><small>Roster quality, expectations and franchise identity make every save different.</small></div></div>
+       <div class="selection-side-footer"><span>SCOUTING REPORT</span><b>26 / 27</b></div>
+      </aside>
+     </div>
+     <div class="selection-footer"><div><b>READY TO TAKE CONTROL?</b><small>You can change your direction as the season unfolds.</small></div><button class="primary" id="toSetupBtn">CONTINUE TO SETUP <span>↗</span></button></div>
    </div>
   </div>
   <div class="wizard-stage hidden" id="settingsStep">
@@ -2858,6 +3104,150 @@ updateLiveFrame=function(index){
  resumeCareer=function(){previousResume();if(state)apply(state.userTeam);};
  if(state&&state.userTeam)apply(state.userTeam);
  else apply(selectedStart||'BOS');
+})();
+
+
+/* TOTAL REDESIGN / franchise visual system */
+(()=>{
+ const profiles={
+ ATL:['young-core','THE FAST BREAK','A young, explosive team built around pace and athleticism.','PACE & VERTICALITY'],
+ BOS:['legacy','THE STANDARD','Tradition, banners and demanding expectations.','BANNER EXPECTATIONS'],
+ BKN:['big-city','BROOKLYN EDGE','A modern big-city operation with a bold identity.','BROOKLYN LIGHTS'],
+ CHA:['young-core','THE NEXT WAVE','A young project focused on growth and energy.','FUTURE FIRST'],
+ CHI:['legacy','THE BULLS STANDARD','A historic basketball city where the past sets the bar.','A CITY OF BANNERS'],
+ CLE:['contender','BUILT TO COMPETE','A tough, ambitious group expected to deliver results.','WIN-NOW PRESSURE'],
+ DAL:['big-city','TEXAS SPOTLIGHT','A high-profile franchise where every decision is under the spotlight.','TEXAS SHOWTIME'],
+ DEN:['contender','MILE-HIGH CONTENDERS','Cohesion, skill and championship ambition.','CHAMPIONSHIP WINDOW'],
+ DET:['rebuild','RESTORE THE MOTOR CITY','A historic franchise writing its next chapter through development.','REBUILD THE ENGINE'],
+ GSW:['legacy','THE BAY DYNASTY','A modern dynasty legacy with championship standards.','THE DYNASTY STANDARD'],
+ HOU:['young-core','LIFT OFF','A rising group with athletic upside and a future to build.','YOUNG & HUNGRY'],
+ IND:['grit','THE BLUE-COLLAR ENGINE','Effort, pace and togetherness define this team.','HARD HAT BASKETBALL'],
+ LAC:['big-city','LA UNDER THE LIGHTS','A major-market stage with a sharp, modern identity.','BIG CITY SPOTLIGHT'],
+ LAL:['legacy','HOLLYWOOD LEGACY','One of basketball’s biggest stages: stars, pressure and banners.','THE PURPLE & GOLD'],
+ MEM:['grit','GRIND CITY','Physicality, resilience and a team-first identity.','GRIT OVER GLAMOUR'],
+ MIA:['grit','HEAT CULTURE','Discipline, intensity and a demanding culture.','CULTURE FIRST'],
+ MIL:['contender','FEAR THE DEER','A veteran contender built to chase the biggest prize.','TITLE CHASERS'],
+ MIN:['contender','DEFEND THE NORTH','Length, defense and intensity set the tone.','DEFENSE TRAVELS'],
+ NOP:['young-core','CRESCENT CITY RISING','A talented project looking to turn promise into consistency.','THE NEXT CHAPTER'],
+ NYK:['big-city','THE GARDEN STAGE','The brightest lights and one of basketball’s most demanding stages.','MADISON SQUARE PRESSURE'],
+ OKC:['young-core','THUNDER UP','A young, ambitious core with a long runway.','THE NEXT ERA'],
+ ORL:['young-core','MAGIC IN THE MAKING','A developing group built on defense and collective growth.','BUILT TO GROW'],
+ PHI:['big-city','PHILLY PRESSURE','A passionate market where the expectation is always to compete.','NO EASY NIGHTS'],
+ PHX:['big-city','VALLEY SPOTLIGHT','A star-driven franchise with a high-profile identity.','DESERT SPOTLIGHT'],
+ POR:['rebuild','RIP CITY RESTART','A proud basketball city shaping its next era.','THE LONG CLIMB'],
+ SAC:['grit','LIGHT THE BEAM','An emotional, resilient identity powered by the city and its fans.','LOUD & PROUD'],
+ SAS:['legacy','THE SPURS WAY','A culture of development, precision and sustained excellence.','BUILT THE RIGHT WAY'],
+ TOR:['big-city','NORTH OF THE BORDER','A national stage with a distinct identity and a city to represent.','CANADA’S TEAM'],
+ UTA:['rebuild','THE NEXT MOUNTAIN','A long-term build focused on patience and progress.','CLIMB FROM HERE'],
+ WAS:['rebuild','A NEW CAPITAL ERA','A franchise seeking a clear direction and a new foundation.','WRITE THE RESET']
+ };
+ const kindNames={'legacy':'LEGACY CLUB','big-city':'BIG CITY','young-core':'YOUNG CORE','contender':'CONTENDER','grit':'GRIT CULTURE','rebuild':'REBUILD'};
+ const colors={'legacy':'#f2bd61','big-city':'#b18cff','young-core':'#72ead2','contender':'#ffc35c','grit':'#ff785f','rebuild':'#a7d66c'};
+ const descriptions={
+ legacy:'Every season is measured against the banners. The history is part of the job.',
+ 'big-city':'The spotlight never switches off. Make bold moves and own the pressure.',
+ 'young-core':'Develop your talent, build chemistry and grow into a real contender.',
+ contender:'The window is open. Every decision should move the team closer to June.',
+ grit:'Make the other team hate playing you. Toughness, energy and identity first.',
+ rebuild:'Be patient, find value and build a foundation that lasts.'
+ };
+ const profile=t=>profiles[t?.id]||['rebuild','BUILD THE NEXT ERA','Shape a clear identity and build a team that can last.','FUTURE LOADING'];
+ function applyVisual(id){
+  const t=(TEAMS||[]).find(x=>x.id===id);if(!t)return;
+  const p=profile(t),hi=colors[p[0]]||'#ff9b54';
+  document.documentElement.style.setProperty('--club-color',t.color||'#3766b1');
+  document.documentElement.style.setProperty('--club-highlight',hi);
+  document.documentElement.style.setProperty('--club-glow',hi+'33');
+  document.body.dataset.franchiseType=p[0];document.body.dataset.franchise=t.id;
+  document.querySelectorAll('.hero').forEach(h=>h.dataset.franchiseMark=t.id);
+  document.querySelectorAll('.pick-team').forEach(b=>b.classList.toggle('selected',b.dataset.team===t.id&&!state));
+  const rail=document.querySelector('.sidebar');
+  if(rail&&state){
+   let card=rail.querySelector('.sidebar-franchise-card');
+   if(!card){card=document.createElement('div');card.className='sidebar-franchise-card';const season=rail.querySelector('.season-pill');season?.after(card);}
+   card.dataset.mark=t.id;card.innerHTML=badge(t)+'<div><b>'+t.name+'</b><small>'+kindNames[p[0]]+' · '+t.conf.toUpperCase()+'</small></div>';
+  }
+ }
+ function renderTeamCards(){
+  const picker=document.getElementById('teamPicker');if(!picker)return;
+  picker.innerHTML=TEAMS.map(t=>{
+   const p=profile(t);
+   return '<button type="button" class="pick-team" data-team="'+t.id+'" style="--card-accent:'+t.color+'">'+
+    '<div class="team-card-top"><b>'+t.id+'</b><span>'+kindNames[p[0]]+'</span></div>'+
+    '<div class="team-card-crest">'+badge(t)+'<em>'+t.id+'</em></div>'+
+    '<div><div class="team-card-name">'+t.name+'</div><div class="team-card-motto">'+p[3]+'</div></div></button>';
+  }).join('');
+  picker.addEventListener('click',e=>{
+   const b=e.target.closest('.pick-team');if(!b)return;
+   selectedStart=b.dataset.team;renderTeamCardsSelection();updatePreview(selectedStart);applyVisual(selectedStart);
+  });
+  renderTeamCardsSelection();
+ }
+ function renderTeamCardsSelection(){
+  document.querySelectorAll('.pick-team').forEach(b=>b.classList.toggle('selected',b.dataset.team===selectedStart));
+ }
+ function updatePreview(id){
+  const t=TEAMS.find(x=>x.id===id)||TEAMS[0],p=profile(t),color=colors[p[0]];
+  const box=document.getElementById('teamPickPreview');if(!box)return;
+  box.innerHTML='<div class="franchise-preview-card" data-mark="'+t.id+'" style="--preview-color:'+t.color+'">'+
+   '<div class="selection-side-label">FRANCHISE IDENTITY / '+t.id+'</div>'+
+   '<div class="preview-crest">'+badge(t)+'</div>'+
+   '<div class="preview-team-name">'+t.name+'</div>'+
+   '<div class="preview-team-meta">'+t.conf+' CONFERENCE · '+t.div+' DIVISION</div>'+
+   '<div class="preview-profile-tag" style="background:'+color+'">'+kindNames[p[0]]+'</div>'+
+   '<p class="preview-description">'+p[2]+'</p>'+
+   '<div class="preview-profile-tag" style="background:#ffffff12;color:#dbe8f4;border:1px solid #ffffff22">'+p[3]+'</div></div>';
+ }
+ function arrangePicker(){
+  const host=document.querySelector('#teamStep .onboard-body');
+  if(!host||host.querySelector('.franchise-selection-layout'))return;
+  const heading=host.querySelector('.panel-head'),picker=document.getElementById('teamPicker'),
+        preview=document.getElementById('teamPickPreview'),controls=host.querySelector('.onboard-controls');
+  if(!heading||!picker||!preview||!controls)return;
+  const difficulty=controls.firstElementChild,continueBtn=document.getElementById('toSetupBtn');
+  const layout=document.createElement('div');layout.className='franchise-selection-layout';
+  const main=document.createElement('div');main.className='franchise-selection-main';
+  const side=document.createElement('aside');side.className='franchise-selection-side';
+  const label=document.createElement('div');label.className='selection-side-label';label.textContent='YOUR POTENTIAL HOME';
+  const note=document.createElement('div');note.className='selection-side-note';note.innerHTML='<span>✦</span><div><b>NO TWO BUILDS ARE ALIKE</b><small>Roster quality, expectations and identity make every save different.</small></div>';
+  const foot=document.createElement('div');foot.className='selection-side-footer';foot.innerHTML='<span>SCOUTING REPORT</span><b>26 / 27</b>';
+  main.append(heading,picker,difficulty);side.append(label,preview,note,foot);layout.append(main,side);
+  const footer=document.createElement('div');footer.className='selection-footer';footer.innerHTML='<div><b>READY TO TAKE CONTROL?</b><small>You can change your direction as the season unfolds.</small></div>';
+  footer.append(continueBtn);host.replaceChildren(layout,footer);
+ }
+ function dashboardDecor(){
+  const t=state&&me();if(!t)return;
+  const p=profile(t),section=document.getElementById('section-dashboard');if(!section)return;
+  section.classList.add('fo-clubhouse');
+  section.querySelector('.fo-clubhouse-head')?.remove();
+  const head=document.createElement('div');head.className='fo-clubhouse-head';
+  head.innerHTML='<div class="fo-clubhouse-copy"><div class="fo-clubhouse-logo">'+badge(t)+'</div><div><span class="fo-clubhouse-kicker">FRANCHISE IDENTITY / '+kindNames[p[0]]+'</span><h2>'+p[1]+'</h2><p>'+p[2]+' '+descriptions[p[0]]+'</p></div></div><div class="fo-clubhouse-badge"><b>'+t.id+'</b><span>'+t.conf.toUpperCase()+' · '+t.div.toUpperCase()+'</span></div>';
+  section.prepend(head);
+  const hero=section.querySelector('.hero');if(hero){hero.dataset.franchiseMark=t.id;hero.classList.add('fo-game-hero');}
+ }
+ function addLiveStrip(){
+  const main=document.querySelector('.app .main');if(!main||main.querySelector('.app-live-strip'))return;
+  const strip=document.createElement('div');strip.className='app-live-strip';
+  strip.innerHTML='<span class="strip-live"><i></i> FRONT OFFICE LIVE</span><span>NBA <strong>2026 / 27</strong> · THE SEASON IS YOURS</span><span>SCOUT <b>✦</b> BUILD <b>✦</b> COMPETE</span>';
+  main.prepend(strip);
+ }
+ const oldTheme=applyTeamTheme;
+ applyTeamTheme=function(){oldTheme();if(state)applyVisual(state.userTeam);};
+ const oldDash=renderDashboard;
+ renderDashboard=function(){oldDash();dashboardDecor();};
+ const oldRender=renderAll;
+ renderAll=function(){oldRender();addLiveStrip();if(state){applyVisual(state.userTeam);dashboardDecor();}};
+ const oldInit=initGame;
+ initGame=function(team,difficulty){oldInit(team,difficulty);applyVisual(team);dashboardDecor();};
+ const oldResume=resumeCareer;
+ resumeCareer=function(){oldResume();if(state){applyVisual(state.userTeam);dashboardDecor();}};
+ const oldWizard=showWizardStep;
+ showWizardStep=function(step){oldWizard(step);if(step==='team'){arrangePicker();renderTeamCards();updatePreview(selectedStart||'BOS');applyVisual(selectedStart||'BOS');}else if(step==='settings'){const t=TEAMS.find(x=>x.id===selectedStart)||TEAMS[0];document.documentElement.style.setProperty('--club-color',t.color);}};
+ // Rebuild the picker with cards after the application's original setup routine.
+ arrangePicker();renderTeamCards();updatePreview(selectedStart||'BOS');applyVisual(state?.userTeam||selectedStart||'BOS');addLiveStrip();
+ // Keep the new identity preview synchronized when the wizard moves between steps.
+ const next=document.getElementById('toSetupBtn');if(next)next.addEventListener('click',()=>updatePreview(selectedStart||'BOS'));
+ const welcome=document.getElementById('welcomeNewBtn');if(welcome)welcome.textContent='ENTER THE FRONT OFFICE  ↗';
 })();
 
 </script>
