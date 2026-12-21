@@ -2667,6 +2667,7 @@ updateLiveFrame=function(index){
  initGame=function(team,difficulty){oldInit(team,difficulty);applyTeamTheme();};
  const oldResume=resumeCareer;
  resumeCareer=function(){oldResume();applyTeamTheme();};
+ if(state)applyTeamTheme();
  const oldWizard=showWizardStep;
  showWizardStep=function(step){oldWizard(step);if(step==='team')previewTeam(selectedStart||'BOS');};
  const nextBtn=document.getElementById('toSetupBtn');
