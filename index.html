@@ -4072,3 +4072,86 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
  var consoleRoot=document.getElementById('foConsole');if(consoleRoot)consoleRoot.style.display='none';
 })();
 </script>
+<script id="fo-topbar-cover-v3">
+(function(){
+ 'use strict';
+ var css=document.createElement('style');css.id='fo-topbar-cover-v3-style';
+ css.textContent=[
+ '#app.app{display:block!important;min-height:100vh}',
+ '#foConsole{display:block!important;width:100%;min-height:100vh;background:#080d13}',
+ '#foConsole .fo-global-header{position:sticky;top:0;z-index:90;background:linear-gradient(180deg,#111d29,#0a1119);border-bottom:1px solid #344957;box-shadow:0 12px 32px #0008;padding:0 clamp(14px,3vw,42px)}',
+ '#foConsole .fo-global-brand-row{min-height:62px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #ffffff17}',
+ '#foConsole .fo-global-brand-slot{display:flex;align-items:center}',
+ '#foConsole .fo-identity{padding:0!important;border:0!important;gap:11px}',
+ '#foConsole .fo-monogram{width:37px;height:37px}',
+ '#foConsole .fo-identity b{font-size:12px;letter-spacing:1.6px}',
+ '#foConsole .fo-identity small{font-size:7px;letter-spacing:1.5px}',
+ '#foConsole .fo-season-chip{margin:0 0 0 auto!important;padding:8px 11px!important;white-space:nowrap}',
+ '#foConsole .fo-global-status{margin-left:14px;color:#91a4af;font-size:8px;font-weight:950;letter-spacing:1.8px;white-space:nowrap}',
+ '#foConsole .fo-global-status i{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#d9ff4f;box-shadow:0 0 12px #d9ff4f}',
+ '#foConsole .fo-global-nav-wrap{min-height:58px;display:flex;align-items:center}',
+ '#foConsole .fo-top-navigation{display:flex;align-items:stretch;gap:4px;width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#50616a transparent;padding:7px 0}',
+ '#foConsole .fo-top-navigation button{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid transparent;border-radius:3px;background:transparent;color:#aab8bf;font-size:9px;font-weight:900;white-space:nowrap;cursor:pointer;transition:background .16s,border-color .16s,color .16s}',
+ '#foConsole .fo-top-navigation button i{font-size:14px;font-style:normal;color:#d9ff4f}',
+ '#foConsole .fo-top-navigation button small{color:#637985;font-size:7px}',
+ '#foConsole .fo-top-navigation button:hover{background:#ffffff0b;border-color:#ffffff20;color:#fff}',
+ '#foConsole .fo-top-navigation button.active{background:#d9ff4f14;border-color:#d9ff4f55;color:#fff;box-shadow:inset 0 -2px #d9ff4f}',
+ '#foConsole .fo-rail{display:none!important}',
+ '#foConsole .fo-main{display:block!important;width:100%;min-width:0;padding:24px clamp(14px,3vw,42px) 42px!important}',
+ '#foConsole .fo-top{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}',
+ '@media(max-width:760px){#foConsole .fo-global-header{padding:0 10px}#foConsole .fo-global-brand-row{min-height:54px}#foConsole .fo-global-status{display:none}#foConsole .fo-season-chip{font-size:7px;padding:7px!important}#foConsole .fo-global-nav-wrap{min-height:50px}#foConsole .fo-top-navigation{gap:2px;padding:5px 0}#foConsole .fo-top-navigation button{min-height:37px;padding:0 9px;font-size:8px}#foConsole .fo-top-navigation button small{display:none}#foConsole .fo-main{padding:17px 12px 30px!important}}',
+ '#welcomeStep.fo-cover-v3{position:relative;isolation:isolate;display:flex!important;flex-direction:column;min-height:100vh;overflow:hidden;padding:0!important;background:#05090f;color:#f5f4ed;font-family:Arial,Helvetica,sans-serif}',
+ '#welcomeStep.fo-cover-v3:before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 70% 42%,#23475b 0%,#142637 33%,#080f18 70%,#04070c 100%)}',
+ '#welcomeStep.fo-cover-v3:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#03070de8 0%,#03070da8 42%,transparent 80%),repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px);opacity:.65}',
+ '.fo-v3-head{height:72px;flex:0 0 72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,64px);border-bottom:1px solid #ffffff20;background:#050a12b8;position:relative;z-index:3;backdrop-filter:blur(14px)}',
+ '.fo-v3-brand{display:flex;align-items:center;gap:12px}.fo-v3-mark{width:40px;height:40px;display:grid;place-items:center;background:#d9ff4f;color:#111;font-size:16px;font-weight:1000;transform:skew(-8deg);box-shadow:5px 5px 0 #ffffff17}.fo-v3-brand b{display:block;font-size:13px;letter-spacing:2px}.fo-v3-brand small{display:block;margin-top:4px;color:#9eb0bb;font-size:8px;letter-spacing:1.8px}',
+ '.fo-v3-live{color:#aebdc4;font-size:8px;font-weight:950;letter-spacing:2px}.fo-v3-live i{display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#d9ff4f;box-shadow:0 0 14px #d9ff4f}',
+ '.fo-v3-main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(330px,.86fr) minmax(420px,1.14fr);align-items:center;gap:1vw;width:100%;max-width:1700px;min-height:calc(100vh - 118px);margin:0 auto;padding:24px clamp(18px,4vw,64px) 12px}',
+ '.fo-v3-copy{position:relative;z-index:3;padding:22px 0 32px}.fo-v3-kicker{display:flex;align-items:center;gap:11px;color:#d9ff4f;font-size:9px;font-weight:1000;letter-spacing:2.7px}.fo-v3-kicker:before{content:"";width:34px;height:2px;background:#d9ff4f}',
+ '.fo-v3-title{margin:23px 0 18px;font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(76px,9vw,142px);line-height:.77;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 10px 35px #000b}.fo-v3-title span{display:block;color:#d9ff4f}.fo-v3-title em{display:block;margin-top:18px;color:#e0e8e9;font:900 clamp(10px,1.1vw,14px)/1 Arial,sans-serif;font-style:normal;letter-spacing:4px}',
+ '.fo-v3-desc{max-width:410px;color:#aabac2;font-size:12px;line-height:1.9}.fo-v3-actions{display:flex;gap:12px;margin-top:27px}.fo-v3-start{min-width:255px;display:flex;align-items:center;justify-content:space-between;padding:17px 19px;border:1px solid #eaff85;background:linear-gradient(110deg,#e5ff69,#b7d83b);color:#11160a;font-size:9px;font-weight:1000;letter-spacing:1.7px;cursor:pointer;box-shadow:0 12px 38px #d9ff4f32;transition:transform .18s,filter .18s}.fo-v3-start:hover{transform:translateY(-3px);filter:brightness(1.08)}.fo-v3-start i{font-style:normal;font-size:20px}',
+ '.fo-v3-stats{display:flex;max-width:410px;margin-top:39px;padding-top:16px;border-top:1px solid #ffffff2b}.fo-v3-stats div{flex:1}.fo-v3-stats b{display:block;font:38px Impact,"Arial Narrow",sans-serif}.fo-v3-stats span{display:block;margin-top:4px;color:#8da2ac;font-size:7px;font-weight:950;letter-spacing:1.6px}',
+ '.fo-v3-arena{position:relative;min-width:0;min-height:min(72vh,700px);display:flex;align-items:center;justify-content:center;overflow:hidden}.fo-v3-arena:before{content:"";position:absolute;width:85%;height:72%;background:radial-gradient(ellipse,#d9ff4f22 0%,#287a9b18 40%,transparent 72%);filter:blur(30px)}.fo-v3-arena svg{position:relative;width:112%;max-width:960px;height:auto;filter:drop-shadow(0 28px 34px #0009)}',
+ '.fo-v3-footer{position:relative;z-index:3;min-height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,64px);border-top:1px solid #ffffff1a;background:#050a12b8;color:#81949e;font-size:7px;font-weight:950;letter-spacing:2px}.fo-v3-footer b{color:#d9ff4f}',
+ '@keyframes foV3Ball{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}.fo-v3-ball{transform-origin:770px 390px;animation:foV3Ball 3.8s ease-in-out infinite}',
+ '@media(max-width:900px){.fo-v3-main{grid-template-columns:minmax(290px,.9fr) minmax(320px,1.1fr);padding-left:22px;padding-right:22px}.fo-v3-title{font-size:clamp(68px,9vw,105px)}}',
+ '@media(max-width:700px){.fo-v3-head{height:60px;flex-basis:60px;padding:0 15px}.fo-v3-main{display:flex;flex-direction:column;align-items:stretch;padding:18px 18px 8px}.fo-v3-copy{padding:18px 0 0}.fo-v3-title{font-size:clamp(72px,16vw,110px);margin:18px 0}.fo-v3-desc{font-size:11px}.fo-v3-arena{min-height:320px;margin-top:-3px}.fo-v3-arena svg{width:112%}.fo-v3-footer{padding:10px 15px;font-size:6px}}',
+ '@media(max-width:420px){.fo-v3-live{font-size:6px}.fo-v3-title{font-size:68px}.fo-v3-start{width:100%;min-width:0}.fo-v3-arena{min-height:270px}.fo-v3-footer span:last-child{display:none}}'
+ ].join('\n');document.head.appendChild(css);
+
+ var stage=document.getElementById('welcomeStep');
+ if(stage){
+  stage.classList.add('fo-cover-v3');stage.setAttribute('data-fo-cover-version','3');
+  stage.innerHTML=[
+   '<header class="fo-v3-head"><div class="fo-v3-brand"><div class="fo-v3-mark">FO</div><div><b>NBA FRONT OFFICE</b><small>FRANCHISE MODE · 2026 / 27</small></div></div><div class="fo-v3-live"><i></i> THE SEASON STARTS NOW</div></header>',
+   '<main class="fo-v3-main"><section class="fo-v3-copy"><div class="fo-v3-kicker">THE CITY IS WATCHING. MAKE IT COUNT.</div><h1 class="fo-v3-title">OWN THE<br><span>COURT.</span><em>BUILD A DYNASTY. YOUR WAY.</em></h1><p class="fo-v3-desc">Take control of an NBA franchise. Shape the roster, set the rotation, make the hard calls and build a team that can rule the league. Every decision starts here.</p><div class="fo-v3-actions"><button type="button" class="fo-v3-start" id="welcomeNewBtn">ENTER THE FRONT OFFICE <i>↗</i></button></div><div class="fo-v3-stats"><div><b>30</b><span>FRANCHISES</span></div><div><b>82</b><span>GAMES</span></div><div><b>01</b><span>CHAMPION</span></div></div></section>',
+   '<section class="fo-v3-arena" aria-label="Basketball arena illustration"><svg viewBox="0 0 1000 760" role="img" aria-label="Illuminated basketball arena, court, hoop and scoreboard" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="v3bg" x2="0" y2="1"><stop stop-color="#28485a"/><stop offset=".55" stop-color="#111f2c"/><stop offset="1" stop-color="#080d14"/></linearGradient><linearGradient id="v3floor" x2="0" y2="1"><stop stop-color="#d69a60"/><stop offset="1" stop-color="#74462f"/></linearGradient><pattern id="v3crowd" width="18" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#d9e3df" opacity=".8"/><circle cx="13" cy="11" r="2" fill="#d9ff4f" opacity=".55"/></pattern><radialGradient id="v3spot"><stop stop-color="#f8ffe1" stop-opacity=".85"/><stop offset="1" stop-color="#eaff8a" stop-opacity="0"/></radialGradient></defs>',
+   '<rect width="1000" height="760" rx="8" fill="url(#v3bg)"/><path d="M75 0H245L520 530H390Z" fill="url(#v3spot)" opacity=".4"/><path d="M760 0H925L650 530H520Z" fill="url(#v3spot)" opacity=".45"/><path d="M30 150Q500 35 970 150L930 285Q500 175 70 285Z" fill="#111b27" stroke="#718997" stroke-opacity=".5" stroke-width="4"/><path d="M65 177Q500 65 935 177L915 270Q500 165 85 270Z" fill="url(#v3crowd)"/><path d="M70 180Q500 70 930 180" fill="none" stroke="#d9ff4f" stroke-width="6"/><g transform="translate(500 235)"><path d="M-170 -65H170L150 75H-150Z" fill="#09121d" stroke="#d5e0df" stroke-opacity=".75" stroke-width="4"/><text x="0" y="-17" text-anchor="middle" fill="#d9ff4f" font-size="17" font-weight="900" letter-spacing="5">FRONT OFFICE</text><text x="-78" y="34" text-anchor="middle" fill="#fff" font-size="48" font-weight="900">00</text><text x="0" y="34" text-anchor="middle" fill="#91a6b0" font-size="20" font-weight="900">VS</text><text x="78" y="34" text-anchor="middle" fill="#fff" font-size="48" font-weight="900">00</text></g><path d="M0 400L1000 400V760H0Z" fill="#080d14"/><path d="M45 425Q500 345 955 425L1000 760H0Z" fill="url(#v3crowd)" opacity=".78"/><path d="M130 560L870 560 1000 760H0Z" fill="url(#v3floor)" stroke="#f1c99b" stroke-width="5"/><path d="M130 560L870 560 1000 760H0Z" fill="none" stroke="#f8d9b2" stroke-width="3"/><path d="M500 560V760M130 560L0 760M870 560L1000 760" stroke="#f8d9b2" stroke-width="4"/><ellipse cx="500" cy="670" rx="110" ry="48" fill="none" stroke="#f8d9b2" stroke-width="4"/><path d="M350 560L650 560 710 760H290Z" fill="#a96343" fill-opacity=".4" stroke="#f8d9b2" stroke-width="4"/><g transform="translate(810 365)"><path d="M0 0V115" stroke="#dfe8e8" stroke-width="11"/><rect x="-28" y="70" width="105" height="60" fill="#b9dce6" fill-opacity=".2" stroke="#fff" stroke-width="5"/><path d="M23 130V158M-4 158Q23 183 50 158" fill="none" stroke="#d9ff4f" stroke-width="5"/><path d="M-3 159L4 190M10 161L14 195M23 162V198M36 161L33 195M49 159L43 190" stroke="#fff" stroke-width="2"/></g><g class="fo-v3-ball"><circle cx="770" cy="390" r="42" fill="#d47736" stroke="#ffc17e" stroke-width="4"/><path d="M728 390H812M770 348V432M741 360Q770 390 741 420M799 360Q770 390 799 420" fill="none" stroke="#5b311e" stroke-width="4"/></g><path d="M0 0H1000V760H0Z" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="3"/></svg></section></main>',
+   '<footer class="fo-v3-footer"><span>NBA FRONT OFFICE <b>/</b> FRANCHISE SIMULATOR</span><span>BUILD THE TEAM. CHANGE THE GAME.</span></footer>'
+  ].join('');
+  var start=document.getElementById('welcomeNewBtn');
+  if(start)start.addEventListener('click',function(){if(typeof window.showWizardStep==='function')window.showWizardStep('team');else{var team=document.getElementById('teamStep');if(team){stage.classList.add('hidden');team.classList.remove('hidden');}}});
+ }
+
+ function transformShell(){
+  var root=document.getElementById('foConsole');if(!root||root.dataset.foTopbarV3==='1')return;
+  var rail=root.querySelector('.fo-rail'),main=root.querySelector('.fo-main');
+  if(!rail||!main)return;
+  var brand=rail.querySelector('.fo-identity'),season=rail.querySelector('.fo-season-chip');
+  var navGroups=Array.prototype.slice.call(rail.querySelectorAll('.fo-navigation'));
+  var header=document.createElement('header');header.className='fo-global-header';
+  header.innerHTML='<div class="fo-global-brand-row"><div class="fo-global-brand-slot"></div><div class="fo-global-status"><i></i> FRANCHISE CONTROL · 2026 / 27</div><div class="fo-global-season-slot"></div></div><div class="fo-global-nav-wrap"><nav class="fo-top-navigation" aria-label="Franchise sections"></nav></div>';
+  if(brand)header.querySelector('.fo-global-brand-slot').appendChild(brand);
+  if(season)header.querySelector('.fo-global-season-slot').appendChild(season);
+  var nav=header.querySelector('.fo-top-navigation');
+  navGroups.forEach(function(group){Array.prototype.slice.call(group.querySelectorAll('button[data-fo-nav]')).forEach(function(btn){nav.appendChild(btn);});});
+  rail.parentNode.insertBefore(header,main);rail.remove();
+  root.dataset.foTopbarV3='1';
+ }
+ transformShell();
+ if(document.body&&window.MutationObserver){
+  var observer=new MutationObserver(function(){transformShell();if(document.getElementById('foConsole')?.dataset.foTopbarV3==='1')observer.disconnect();});
+  observer.observe(document.body,{childList:true,subtree:true});
+ }
+})();
+</script>
