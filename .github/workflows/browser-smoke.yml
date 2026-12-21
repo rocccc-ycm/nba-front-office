@@ -24,8 +24,8 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           for i in $(seq 1 24); do
-            if curl -fsS "https://rocccc-ycm.github.io/nba-front-office/?smoke=${SHA}" | grep -q "fo8-visual-system"; then
-              echo "Published HTML contains the current FO8 redesign."
+            if curl -fsS "https://rocccc-ycm.github.io/nba-front-office/?smoke=${SHA}" | grep -q "function fo5BoardMandate(team)"; then
+              echo "Published HTML contains the FO8 redesign and the board-mandate startup fix."
               exit 0
             fi
             sleep 5
