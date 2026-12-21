@@ -896,6 +896,44 @@ body[data-franchise-type="grit"]{--neon:#ff8a75}body[data-franchise-type="grit"]
 body[data-franchise-type="rebuild"]{--neon:#9bd4ff}body[data-franchise-type="rebuild"] .hero:before{border-style:dotted;border-width:4px;transform:rotate(-18deg)}
 @media(max-width:1100px){.team-picker{grid-template-columns:repeat(4,minmax(0,1fr))!important}.franchise-selection-layout{grid-template-columns:1fr!important}.franchise-selection-side{min-height:unset!important}.franchise-preview-card{min-height:280px!important}}
 @media(max-width:760px){.app{grid-template-columns:1fr!important}.sidebar{position:relative!important;height:auto!important}.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:440px!important}.onboard-top h1{font-size:48px!important}.selection-footer{align-items:stretch!important;flex-direction:column!important}.selection-footer .primary{width:100%!important}.app-live-strip{flex-wrap:wrap}.fo-clubhouse-head{grid-template-columns:1fr!important}.fo-clubhouse-badge{display:none!important}}
+
+/* FRONT OFFICE 5.0 — full visual redesign */
+:root{--neon:#d9ff4f;--display:'Barlow Condensed',Impact,sans-serif;--body:'Manrope',Arial,sans-serif}
+body{background:#080b10!important;color:#f5f7fa!important}
+#onboard{background:radial-gradient(ellipse at 75% 12%,#253b4c 0,transparent 35%),linear-gradient(145deg,#080b10,#111923 65%,#0a0e14)!important}
+.onboard-shell{max-width:1600px!important;margin:auto!important}
+.welcome-stage{min-height:100vh!important;padding:clamp(22px,4vw,58px)!important;background:linear-gradient(120deg,#0b1119 0%,#111d29 58%,#152a38 100%)!important;position:relative;overflow:hidden}
+.welcome-stage:after{content:'FRONT OFFICE';position:absolute;right:-2vw;bottom:-5vw;font:900 clamp(90px,18vw,280px)/.8 var(--display);letter-spacing:-.04em;color:#fff;opacity:.035;pointer-events:none}
+.launch-topline{border-bottom:1px solid #ffffff20!important;padding-bottom:22px!important}.launch-mark{background:var(--neon)!important;color:#101610!important;border-radius:4px!important;transform:skew(-8deg)}
+.launch-brand strong{font:900 23px var(--display)!important;letter-spacing:1.6px!important}.launch-brand small{letter-spacing:2.5px!important;color:#91a5b7!important}
+.launch-season{border:1px solid #ffffff25!important;background:#ffffff09!important;border-radius:3px!important;color:#d9e3ed!important}
+.launch-main{min-height:70vh!important;align-items:center!important;gap:3vw!important}
+.launch-copy{max-width:720px!important;z-index:2}.launch-kicker{color:var(--neon)!important;letter-spacing:3px!important;font-weight:900!important}
+.launch-copy h1{font:900 clamp(76px,11vw,154px)/.77 var(--display)!important;letter-spacing:-.025em!important;color:#f7f8f6!important;text-shadow:5px 6px 0 #0005!important}
+.launch-copy h1 em{color:var(--neon)!important;font-style:normal!important}.launch-copy p{max-width:510px!important;color:#aab8c5!important;font-size:13px!important;line-height:1.9!important}
+.launch-primary{background:var(--neon)!important;color:#101610!important;border:0!important;border-radius:3px!important;box-shadow:6px 6px 0 #ffffff20!important;font-weight:900!important;letter-spacing:1px!important}
+.launch-proof{border-top:1px solid #ffffff20!important;max-width:500px!important}.launch-proof b{font:900 36px var(--display)!important;color:var(--neon)!important}.launch-proof span{letter-spacing:1.8px!important;color:#8da0b2!important}
+.launch-visual{filter:saturate(1.15) contrast(1.06)!important}.launch-visual-stamp{background:var(--neon)!important;color:#101610!important;border:0!important;transform:rotate(5deg)}
+#teamStep,#settingsStep{min-height:100vh!important;background:linear-gradient(135deg,#0a1018,#111d29)!important}
+.wizard-header{position:sticky!important;top:0!important;z-index:10!important;background:#0a1119f2!important;backdrop-filter:blur(16px)!important;border-bottom:1px solid #ffffff18!important;padding:18px clamp(18px,4vw,54px)!important}
+.onboard-top{padding:34px clamp(18px,4vw,54px)!important;background:radial-gradient(circle at 85% 0%,#d9ff4f12,transparent 36%)!important;border-bottom:1px solid #ffffff18!important}
+.onboard-top h1{font:900 clamp(46px,6vw,78px)/.86 var(--display)!important;text-transform:uppercase!important;letter-spacing:.3px!important}.onboard-top p{color:#9eafbf!important}
+.onboard-body{padding:26px clamp(18px,4vw,54px) 48px!important}
+.franchise-selection-layout{display:grid!important;grid-template-columns:minmax(0,1.65fr) minmax(270px,.75fr)!important;gap:22px!important;align-items:start!important}
+.franchise-selection-main,.franchise-selection-side{background:#111a25!important;border:1px solid #2c3948!important;border-radius:8px!important;padding:22px!important;box-shadow:0 20px 55px #0004!important}
+.franchise-picker-heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;margin-bottom:18px!important}.franchise-picker-heading h2{font:900 38px var(--display)!important;text-transform:uppercase!important}.club-count{font:900 36px var(--display)!important;color:var(--neon)!important}
+.team-picker{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important;max-height:560px!important;overflow:auto!important;padding:2px 5px 10px 2px!important}
+.pick-team{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;min-height:145px!important;padding:12px!important;background:linear-gradient(145deg,#1b2734,#111923)!important;border:1px solid #344454!important;border-radius:5px!important;text-align:left!important;transition:transform .18s,border-color .18s,background .18s!important}
+.pick-team:hover{transform:translateY(-3px)!important;border-color:var(--card-accent)!important;background:#243342!important}.pick-team.selected{border:2px solid var(--neon)!important;background:linear-gradient(145deg,#27372e,#17231f)!important;box-shadow:0 0 0 3px #d9ff4f18,0 12px 30px #0005!important}
+.team-card-top{width:100%!important;display:flex!important;justify-content:space-between!important;gap:4px!important}.team-card-top b{font:900 20px var(--display)!important;color:var(--card-accent)!important}.team-card-top span{font-size:7px!important;letter-spacing:.8px!important;color:#9eafbd!important}.team-card-crest{display:flex!important;align-items:center!important;gap:7px!important}.team-card-crest .team-badge{width:37px!important;height:37px!important}.team-card-crest em{font:900 19px var(--display)!important;color:#fff!important;font-style:normal!important}.team-card-name{font-size:11px!important;font-weight:900!important;color:#f4f6f7!important}.team-card-motto{font-size:8px!important;color:#8fa1b2!important;letter-spacing:.7px!important}
+.franchise-selection-side{position:sticky!important;top:20px!important;background:linear-gradient(155deg,#1a2935,#111923)!important;min-height:380px!important}.franchise-preview-card{padding:22px!important;border:1px solid color-mix(in srgb,var(--preview-color) 60%,#344454)!important;background:radial-gradient(circle at 90% 15%,color-mix(in srgb,var(--preview-color) 28%,transparent),transparent 42%),#0d141d!important;border-radius:6px!important}.preview-crest .team-badge{width:78px!important;height:78px!important}.preview-team-name{font:900 39px/.95 var(--display)!important;text-transform:uppercase!important;margin-top:12px!important}.preview-team-meta{font-size:9px!important;letter-spacing:1.3px!important;color:#92a4b4!important}.preview-description{font-size:11px!important;line-height:1.7!important;color:#c0ccd6!important}.preview-profile-tag{display:inline-block!important;border-radius:2px!important;padding:6px 9px!important;font-size:8px!important;font-weight:900!important;letter-spacing:1px!important}
+.difficulty-block{margin-top:22px!important;padding-top:18px!important;border-top:1px solid #ffffff18!important}.difficulty button{border-radius:3px!important;background:#1a2632!important;border:1px solid #354555!important;color:#aebdca!important}.difficulty button.active{background:var(--neon)!important;color:#101610!important;border-color:var(--neon)!important}
+.selection-footer{margin-top:18px!important;padding:18px 22px!important;background:#1b2935!important;border:1px solid #344554!important;border-radius:6px!important}.selection-footer b{font:900 19px var(--display)!important;letter-spacing:.8px!important}.selection-footer small{color:#9eafbd!important}
+#settingsStep .setup-option{background:#14202b!important;border:1px solid #30404e!important;border-radius:5px!important;padding:17px!important}.setup-option label{font-size:11px!important;letter-spacing:.7px!important;text-transform:uppercase!important;color:var(--neon)!important}.setup-option small{color:#8fa0af!important}
+.app{background:#080c12!important}.sidebar{width:270px!important}.main{padding:28px clamp(18px,3vw,50px) 70px!important}.topbar{align-items:flex-end!important;padding-bottom:22px!important;margin-bottom:25px!important}.page-heading .eyebrow{color:var(--neon)!important;letter-spacing:2px!important}.page-heading h1{font-size:clamp(40px,4vw,58px)!important}.top-actions{gap:9px!important}.top-actions .primary{background:var(--neon)!important;color:#111!important}
+.fo-clubhouse-head{min-height:175px!important;padding:30px!important;background:linear-gradient(110deg,#17232e,#1d2b37 60%,color-mix(in srgb,var(--club-color) 38%,#101720))!important}.fo-clubhouse-copy h2{font-size:clamp(40px,4.4vw,64px)!important}.hero{min-height:310px!important;background:linear-gradient(112deg,#17232e,#263543 62%,color-mix(in srgb,var(--club-color) 40%,#101720))!important}.hero h2{font-size:clamp(52px,6vw,84px)!important}.panel,.stat-card{border-radius:6px!important}.stat-value{font-family:var(--display)!important;font-size:48px!important}
+@media(max-width:1050px){.team-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}.franchise-selection-layout{grid-template-columns:1fr!important}.franchise-selection-side{position:static!important}}
+@media(max-width:650px){.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))!important}.launch-main{grid-template-columns:1fr!important}.launch-visual{display:none!important}.launch-copy h1{font-size:76px!important}.onboard-body{padding:14px!important}.franchise-selection-main,.franchise-selection-side{padding:14px!important}.selection-footer{align-items:stretch!important;flex-direction:column!important}}
 </style></head>
 <body>
 <div class="onboard" id="onboard">
@@ -3335,49 +3373,48 @@ updateLiveFrame=function(index){
  // Keep the new identity preview synchronized when the wizard moves between steps.
  const next=document.getElementById('toSetupBtn');if(next)next.addEventListener('click',()=>updatePreview(selectedStart||'BOS'));
  const welcome=document.getElementById('welcomeNewBtn');if(welcome)welcome.textContent='ENTER THE FRONT OFFICE  ↗';
+window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCardsSelection,profile,kindNames};
 })();
 
 
-/* Franchise flow repair: capture the CTA before legacy handlers can swallow it. */
+/* Franchise flow repair — single, explicit event path. */
 (function(){
- document.addEventListener('click',function(ev){
-  const btn=ev.target.closest('#toSetupBtn');
-  if(!btn)return;
-  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
-  if(!selectedStart)selectedStart='BOS';
-  const t=TEAMS.find(x=>x.id===selectedStart)||TEAMS[0];
-  const preview=document.getElementById('selectedTeamPreview');
-  if(preview)preview.innerHTML=badge(t)+'<div><strong>'+t.name+'</strong><small>'+t.conf+' Conference · '+t.div+' Division</small></div>';
-  showWizardStep('settings');
- },true);
- document.addEventListener('click',function(ev){
+ const api=window.__FO_REDESIGN__;
+ const byId=id=>document.getElementById(id);
+ function chooseTeam(id){
+  const team=TEAMS.find(t=>t.id===id);if(!team)return false;
+  selectedStart=id;
+  document.querySelectorAll('#teamPicker .pick-team').forEach(card=>card.classList.toggle('selected',card.dataset.team===id));
+  api?.updatePreview(id);api?.applyVisual(id);
+  return true;
+ }
+ document.addEventListener('click',ev=>{
   const card=ev.target.closest('#teamPicker .pick-team');
-  if(!card)return;
-  selectedStart=card.dataset.team;
-  document.querySelectorAll('#teamPicker .pick-team').forEach(x=>x.classList.toggle('selected',x===card));
-  updatePreview(selectedStart);applyVisual(selectedStart);
- },true);
- const originalShow=showWizardStep;
- showWizardStep=function(step){
-  originalShow(step);
-  if(step==='team'){
-   if(typeof renderTeamCards==='function')renderTeamCards();
-   if(typeof updatePreview==='function')updatePreview(selectedStart||'BOS');
-   if(typeof applyVisual==='function')applyVisual(selectedStart||'BOS');
+  if(card){ev.preventDefault();chooseTeam(card.dataset.team);return;}
+  const next=ev.target.closest('#toSetupBtn');
+  if(next){
+   ev.preventDefault();ev.stopPropagation();
+   const id=selectedStart||'BOS';if(!chooseTeam(id))return;
+   const team=TEAMS.find(t=>t.id===id),preview=byId('selectedTeamPreview');
+   if(preview)preview.innerHTML=badge(team)+'<div><strong>'+team.name+'</strong><small>'+team.conf+' Conference · '+team.div+' Division</small></div>';
+   showWizardStep('settings');return;
   }
-  if(step==='settings'){
-   const t=TEAMS.find(x=>x.id===selectedStart)||TEAMS[0],p=document.getElementById('selectedTeamPreview');
-   if(p)p.innerHTML=badge(t)+'<div><strong>'+t.name+'</strong><small>'+t.conf+' Conference · '+t.div+' Division</small></div>';
-  }
- };
- const start=document.getElementById('startCareer');
- if(start)start.addEventListener('click',function(ev){
-  ev.preventDefault();ev.stopImmediatePropagation();
-  initGame(selectedStart||'BOS',selectedDifficulty||'Normal');
+  const start=ev.target.closest('#startCareer');
+  if(start){ev.preventDefault();ev.stopPropagation();initGame(selectedStart||'BOS',selectedDifficulty||'Normal');}
  },true);
- if(typeof renderTeamCards==='function')renderTeamCards();
- if(typeof updatePreview==='function')updatePreview(selectedStart||'BOS');
- if(typeof applyVisual==='function')applyVisual(state&&state.userTeam?state.userTeam:(selectedStart||'BOS'));
- if(typeof addLiveStrip==='function')addLiveStrip();
-})();
-</script>
+ const original=showWizardStep;
+ if(typeof original==='function'&&!original.__foSafe){
+  const safe=function(step){
+   original(step);
+   if(step==='team'){api?.renderTeamCards();chooseTeam(selectedStart||'BOS');}
+   if(step==='settings'){
+    const team=TEAMS.find(t=>t.id===(selectedStart||'BOS')),preview=byId('selectedTeamPreview');
+    if(team&&preview)preview.innerHTML=badge(team)+'<div><strong>'+team.name+'</strong><small>'+team.conf+' Conference · '+team.div+' Division</small></div>';
+   }
+  };
+  safe.__foSafe=true;showWizardStep=safe;
+ }
+ api?.renderTeamCards();chooseTeam(selectedStart||'BOS');
+ const d=byId('difficultyPicker');
+ if(d&&!d.dataset.foBound){d.addEventListener('click',ev=>{const b=ev.target.closest('[data-diff]');if(!b)return;selectedDifficulty=b.dataset.diff;d.querySelectorAll('[data-diff]').forEach(x=>x.classList.toggle('active',x===b));});d.dataset.foBound='1';}
+})();</script>
