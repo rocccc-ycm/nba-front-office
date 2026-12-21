@@ -809,6 +809,35 @@ input,select,textarea,.form-control{background:#0e1e32!important;border:1px soli
 .launch-bottom>div:first-child{display:flex;align-items:center;gap:8px;color:#c0cfdd}
 .launch-bottom b{color:#ff9151}
 .launch-bottom-dot{background:#ff9353;box-shadow:0 0 10px #ff9353}
+
+/* Franchise archetypes use distinct graphic languages, not only accents. */
+.fo-clubhouse-head:after{content:"";position:absolute;right:4%;bottom:-45px;width:210px;height:210px;border:2px solid color-mix(in srgb,var(--club-highlight) 55%,transparent);border-radius:50%;box-shadow:0 0 0 18px #ffffff04,0 0 0 38px #ffffff03;opacity:.7;pointer-events:none}
+body[data-franchise-type="legacy"] .fo-clubhouse-head:before{background:repeating-linear-gradient(135deg,transparent 0 15px,#f2bd6110 16px 18px),radial-gradient(circle at 90% 50%,#f2bd6125,transparent 38%)}
+body[data-franchise-type="big-city"] .fo-clubhouse-head:before{background:linear-gradient(90deg,transparent 49%,#b18cff16 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#b18cff16 50%,transparent 51%);background-size:28px 28px,28px 28px}
+body[data-franchise-type="young-core"] .fo-clubhouse-head:before{background:radial-gradient(circle at 90% 35%,#72ead233 0 3px,transparent 4px),radial-gradient(circle at 90% 35%,transparent 0 55px,#72ead222 56px 58px,transparent 59px)}
+body[data-franchise-type="contender"] .fo-clubhouse-head:before{background:repeating-radial-gradient(ellipse at 92% 50%,transparent 0 20px,#ffc35c18 21px 23px,transparent 24px 38px)}
+body[data-franchise-type="grit"] .fo-clubhouse-head:before{background:repeating-linear-gradient(155deg,transparent 0 22px,#ff785f17 23px 31px,transparent 32px 48px)}
+body[data-franchise-type="rebuild"] .fo-clubhouse-head:before{background:repeating-radial-gradient(ellipse at 85% 55%,transparent 0 22px,#a7d66c17 23px 24px,transparent 25px 36px)}
+body[data-franchise-type="legacy"]{--club-highlight:#f2bd61}
+body[data-franchise-type="big-city"]{--club-highlight:#b18cff}
+body[data-franchise-type="young-core"]{--club-highlight:#72ead2}
+body[data-franchise-type="contender"]{--club-highlight:#ffc35c}
+body[data-franchise-type="grit"]{--club-highlight:#ff785f}
+body[data-franchise-type="rebuild"]{--club-highlight:#a7d66c}
+.franchise-picker-heading .eyebrow{color:var(--neon)!important}
+.wizard-header{padding:14px 20px!important;background:#102038!important;border-bottom:1px solid #2b4563!important}
+.wizard-header .eyebrow,.wizard-header .tag{color:#a7bbd2!important}
+#settingsStep .onboard-top{background:radial-gradient(circle at 90% 15%,color-mix(in srgb,var(--club-color) 25%,transparent),transparent 40%),#13253d!important;border-bottom:1px solid #2e4967!important}
+#settingsStep .onboard-top h1{color:#fff!important}
+#settingsStep .onboard-top p{color:#a1b5cd!important}
+#settingsStep .onboard-body{background:#0d1b2e!important}
+.wizard-actions{border-top:1px solid #ffffff15!important;padding-top:18px!important}
+.mobile-nav{background:#0d1b2d!important;border-top:1px solid #2d4561!important}
+.mobile-nav button{color:#9db1c8!important}
+.mobile-nav button.active{background:#223b59!important;color:#fff!important}
+.modal{background:#13253d!important;border:1px solid #314d6c!important;color:#f4f4ed!important}
+.modal-head{border-bottom:1px solid #ffffff16!important}
+.modal-body{color:#e6edf2!important}
 </style></head>
 <body>
 <div class="onboard" id="onboard">
@@ -3177,10 +3206,10 @@ updateLiveFrame=function(index){
     '<div class="team-card-crest">'+badge(t)+'<em>'+t.id+'</em></div>'+
     '<div><div class="team-card-name">'+t.name+'</div><div class="team-card-motto">'+p[3]+'</div></div></button>';
   }).join('');
-  picker.addEventListener('click',e=>{
+  picker.onclick=e=>{
    const b=e.target.closest('.pick-team');if(!b)return;
    selectedStart=b.dataset.team;renderTeamCardsSelection();updatePreview(selectedStart);applyVisual(selectedStart);
-  });
+  };
   renderTeamCardsSelection();
  }
  function renderTeamCardsSelection(){
