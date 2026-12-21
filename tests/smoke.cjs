@@ -65,9 +65,9 @@ const { chromium } = require('playwright');
     }, null, { timeout: 15000 });
     const navDebug = await page.evaluate(() => ({
       topbar: !!document.querySelector('#foConsole .fo-global-header'),
-      topNavCount: document.querySelectorAll('#foConsole .fo-top-navigation [data-fo-nav]').length,
-      rail: !!document.querySelector('#foConsole .fo-rail'),
-      main: !!document.querySelector('#foConsole .fo-main')
+      topNavCount: document.querySelectorAll('#foConsole .fo-top-nav [data-fo-nav]').length,
+      rail: !!document.querySelector('#foConsole .fo8-sidebar'),
+      main: !!document.querySelector('#foConsole .fo8-main')
     }));
     if (!navDebug.topbar || navDebug.topNavCount !== 11 || navDebug.rail || !navDebug.main) {
       throw new Error('Top navigation redesign did not render. Diagnostics: ' + JSON.stringify(navDebug));
