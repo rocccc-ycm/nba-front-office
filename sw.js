@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nba-front-office-2026-27-v12-franchise-art';
+const CACHE_NAME = 'nba-front-office-2026-27-v13-court-rebrand';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './nba_schedule_2026_27.js'];
 
 self.addEventListener('install', event => {
