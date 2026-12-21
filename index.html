@@ -2512,4 +2512,167 @@ updateLiveFrame=function(index){
 };
 
 
+
+/* FRANCHISE ART DIRECTION — visual refresh and identity-led themes. */
+(()=>{
+ const css=document.createElement('style');
+ css.id='franchise-art-direction';
+ css.textContent=`
+ @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+ :root{--team-accent:#4d91ed;--team-accent-soft:#24466c;--team-glow:rgba(77,145,237,.18);--team-ink:#081019;--team-paper:#f1eee8;--ui-radius:5px}
+ body{font-family:'Manrope',sans-serif;background:#080b10;color:#f4f4f1}
+ body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 82% 4%,var(--team-glow),transparent 36%),linear-gradient(135deg,#080b10 0%,#10151d 58%,#090d13 100%)}
+ h1,h2,h3,.page-heading h1,.brand strong,.panel-head h2,.hero h2{font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:.015em}
+ .app{grid-template-columns:258px minmax(0,1fr)}
+ .sidebar{background:linear-gradient(180deg,#0d131b 0%,#080d13 100%);border-right:1px solid color-mix(in srgb,var(--team-accent) 32%,#202833);box-shadow:14px 0 42px #0005}
+ .brand{padding:7px 8px 26px}.brandmark{border-radius:4px;background:var(--team-accent);box-shadow:0 0 30px var(--team-glow);color:#081019;overflow:hidden}
+ .app-brand-logo{width:85%;height:85%;object-fit:contain;filter:drop-shadow(0 2px 3px #0005)}
+ .brand strong{font-size:19px;letter-spacing:.04em}.brand small{font-size:9px;letter-spacing:1.6px}
+ .season-pill{border-radius:3px;background:linear-gradient(105deg,var(--team-accent-soft),#121b25 72%);border-color:color-mix(in srgb,var(--team-accent) 38%,#25313d);font-weight:800;letter-spacing:.08em}
+ .season-pill span:last-child{color:#fff}
+ .nav-label{color:color-mix(in srgb,var(--team-accent) 72%,#8794a2);letter-spacing:2px}
+ .nav-btn{border-radius:3px;padding:12px 12px;color:#aab3be;position:relative}
+ .nav-btn:hover{background:#ffffff0b;color:#fff}.nav-btn.active{background:linear-gradient(90deg,color-mix(in srgb,var(--team-accent) 28%,#111923),#151e29);box-shadow:inset 3px 0 var(--team-accent);color:#fff}
+ .nav-btn.active .ico{color:var(--team-accent)}
+ .main{padding-top:30px}
+ .topbar{border-bottom:1px solid #ffffff12;padding-bottom:18px}
+ .page-heading h1{font-size:clamp(32px,3.4vw,44px);text-transform:uppercase;letter-spacing:.025em}
+ .page-heading p{color:#9aa5b2;font-size:12px}
+ .top-chip,.panel,.card,.stat-card,.hero,.table-wrap,.modal,.setup-option,.career-custom-grid{border-radius:4px!important}
+ .top-chip{background:#111821;border-color:#26313d}
+ .primary{background:var(--team-accent);color:#071018;border-radius:3px;box-shadow:0 8px 24px var(--team-glow);font-weight:900;letter-spacing:.06em}
+ .primary:hover{filter:brightness(1.13);transform:translateY(-2px)}
+ .secondary{background:#18222d;border:1px solid #34414e;border-radius:3px}
+ .ghost{border-radius:3px}
+ .panel,.card,.stat-card{background:linear-gradient(145deg,#141c25,#0f151d)!important;border:1px solid #27313b!important;box-shadow:0 16px 36px #0002}
+ .panel-head{border-bottom:1px solid #ffffff12}
+ .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,color-mix(in srgb,var(--team-accent) 24%,#101821),#111923 62%,#0d131b)!important;border:1px solid color-mix(in srgb,var(--team-accent) 45%,#27313b)!important}
+ .hero:after{content:attr(data-franchise-mark);position:absolute;right:2%;bottom:-.38em;font:900 clamp(110px,20vw,260px)/.8 'Barlow Condensed';letter-spacing:-.06em;color:#ffffff08;pointer-events:none}
+ .hero h2{font-size:clamp(34px,4vw,52px);line-height:.98;text-transform:uppercase;max-width:760px}
+ .hero .eyebrow{color:var(--team-accent);font-weight:900}
+ .team-badge{border-radius:4px!important;box-shadow:0 6px 18px #0005;border:1px solid #ffffff22}
+ .table-wrap{border:1px solid #28333e;background:#10171f}
+ table th{background:#18222d;color:#aab6c2}table td{border-color:#ffffff0c}
+ .modal{background:#111922;border:1px solid #34404d}
+ .onboard{background:radial-gradient(ellipse at 75% 15%,var(--team-glow),transparent 38%),#080c12;color:#f5f4ef}
+ .onboard-shell{max-width:1450px}
+ .arena-topline{border-bottom:1px solid #ffffff1a}
+ .arena-mark{border-radius:3px;background:var(--team-accent);color:#071018;font-family:'Barlow Condensed';font-weight:900}
+ .arena-brand strong{font-family:'Barlow Condensed';font-size:23px;letter-spacing:1px}
+ .arena-main h1{font:900 clamp(68px,10vw,138px)/.78 'Barlow Condensed';letter-spacing:-.025em}
+ .arena-main h1 span{color:var(--team-accent)}
+ .arena-copy p{color:#aab4bf;max-width:450px}
+ .arena-scoreboard{border:1px solid color-mix(in srgb,var(--team-accent) 40%,#29333e);background:#0b1119e8}
+ .arena-scoreboard b{color:var(--team-accent);font-family:'Barlow Condensed';font-size:42px}
+ .arena-ball{filter:drop-shadow(0 20px 35px #0009)}
+ .welcome-start{background:var(--team-accent);color:#071018;border-radius:3px}
+ .wizard-stage{background:transparent}
+ .wizard-header{border-bottom:1px solid #ffffff18}
+ .onboard-top h1{font:800 clamp(38px,5vw,62px)/.95 'Barlow Condensed';text-transform:uppercase}
+ .onboard-top p,.panel-head p{color:#9ba7b4}
+ .onboard-body{background:linear-gradient(145deg,#121a23,#0d131a);border:1px solid #2b3540;border-radius:4px;box-shadow:0 22px 65px #0005}
+ .team-picker{gap:9px}
+ .pick-team{position:relative;overflow:hidden;min-height:84px;border-radius:3px!important;background:linear-gradient(145deg,#18212b,#10161e)!important;border:1px solid #303b47!important;color:#e8edf2!important;transition:transform .18s,border-color .18s,background .18s}
+ .pick-team:before{content:'';position:absolute;inset:auto 0 0;height:3px;background:var(--card-accent,var(--team-accent));opacity:.65}
+ .pick-team:after{content:'';position:absolute;width:85px;height:85px;right:-28px;top:-35px;border-radius:50%;background:var(--card-accent,var(--team-accent));opacity:.09;filter:blur(2px)}
+ .pick-team:hover{transform:translateY(-3px);border-color:var(--card-accent,var(--team-accent))!important}
+ .pick-team.selected{background:linear-gradient(145deg,color-mix(in srgb,var(--card-accent,var(--team-accent)) 23%,#141c25),#10161e)!important;border-color:var(--card-accent,var(--team-accent))!important;box-shadow:0 0 0 1px var(--card-accent,var(--team-accent)),0 12px 30px #0005}
+ .pick-team b{font:700 14px 'Barlow Condensed';letter-spacing:.04em;text-transform:uppercase;z-index:1}
+ .pick-team .team-badge{z-index:1}
+ .onboard-controls{border-top:1px solid #ffffff12}
+ .difficulty button{border-radius:3px!important}
+ .difficulty button.active{background:var(--team-accent)!important;color:#071018!important;border-color:var(--team-accent)!important}
+ .selected-team-preview{border:1px solid color-mix(in srgb,var(--team-accent) 50%,#26323d);background:linear-gradient(125deg,var(--team-accent-soft),#121a23);border-radius:4px;padding:12px}
+ .franchise-identity{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:15px 0;padding:16px;border:1px solid color-mix(in srgb,var(--team-accent) 45%,#2b3540);background:linear-gradient(115deg,var(--team-glow),#111922 62%);border-radius:4px}
+ .franchise-identity .identity-logo{width:64px;height:64px;display:grid;place-items:center;background:#fff0;border:1px solid #ffffff25;border-radius:4px}
+ .franchise-identity .identity-logo .team-badge{width:54px;height:54px}
+ .franchise-identity strong{display:block;font:800 24px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.04em}
+ .franchise-identity small{display:block;color:#9daab7;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+ .franchise-identity p{font-size:11px;color:#c0c9d2;line-height:1.5;margin:8px 0 0}
+ .franchise-identity .identity-tag{display:inline-block;margin-top:7px;padding:4px 7px;background:var(--team-accent);color:#071018;font-size:8px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+ body[data-franchise-type="legacy"]{--team-glow:rgba(205,167,92,.18)}
+ body[data-franchise-type="big-city"]{--team-glow:rgba(80,151,226,.2)}
+ body[data-franchise-type="young-core"]{--team-glow:rgba(73,191,155,.17)}
+ body[data-franchise-type="contender"]{--team-glow:rgba(218,180,98,.17)}
+ body[data-franchise-type="grit"]{--team-glow:rgba(203,91,76,.17)}
+ body[data-franchise-type="rebuild"]{--team-glow:rgba(125,142,163,.16)}
+ body[data-franchise-type="legacy"] .hero{background-image:linear-gradient(115deg,#332b20,#111923 65%)!important}
+ body[data-franchise-type="big-city"] .hero{background-image:linear-gradient(115deg,#172b43,#111923 65%)!important}
+ body[data-franchise-type="young-core"] .hero{background-image:linear-gradient(115deg,#15352e,#111923 65%)!important}
+ body[data-franchise-type="contender"] .hero{background-image:linear-gradient(115deg,#352c1b,#111923 65%)!important}
+ body[data-franchise-type="grit"] .hero{background-image:linear-gradient(115deg,#38231f,#111923 65%)!important}
+ body[data-franchise-type="rebuild"] .hero{background-image:linear-gradient(115deg,#202a35,#111923 65%)!important}
+ @media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.main{padding:20px 14px 45px}.franchise-identity{grid-template-columns:auto 1fr}}
+ `;
+ document.head.appendChild(css);
+ const styles={
+ ATL:['young-core','THE FAST BREAK','A young, explosive identity built around pace and athleticism.'],
+ BOS:['legacy','THE STANDARD','Tradition, banners and demanding expectations. Every detail matters.'],
+ BKN:['big-city','BROOKLYN EDGE','A modern big-city operation with a bold, independent identity.'],
+ CHA:['young-core','THE NEXT WAVE','A young project focused on growth, energy and a new identity.'],
+ CHI:['legacy','THE BULLS STANDARD','A historic basketball city where the past always sets the bar.'],
+ CLE:['contender','BUILT TO COMPETE','A tough, ambitious group expected to turn potential into results.'],
+ DAL:['big-city','TEXAS SPOTLIGHT','A high-profile franchise where every decision is under the spotlight.'],
+ DEN:['contender','MILE-HIGH CONTENDERS','A proven team identity built on cohesion, skill and championship ambition.'],
+ DET:['rebuild','RESTORE THE MOTOR CITY','A historic franchise writing its next chapter through development.'],
+ GSW:['legacy','THE BAY DYNASTY','A modern dynasty legacy with a distinct style and championship standards.'],
+ HOU:['young-core','LIFT OFF','A rising group with athletic upside and a future to build.'],
+ IND:['grit','THE BLUE-COLLAR ENGINE','A relentless basketball culture built on effort, pace and togetherness.'],
+ LAC:['big-city','LA UNDER THE LIGHTS','A major-market stage with a sharp, modern basketball identity.'],
+ LAL:['legacy','HOLLYWOOD LEGACY','One of basketball’s biggest stages. Stars, pressure and banners.'],
+ MEM:['grit','GRIND CITY','Physicality, resilience and a team-first identity.'],
+ MIA:['grit','HEAT CULTURE','Discipline, conditioning and a demanding culture define the operation.'],
+ MIL:['contender','FEAR THE DEER','A veteran contender built to chase the biggest prize.'],
+ MIN:['contender','DEFEND THE NORTH','Length, defense and intensity set the tone for this franchise.'],
+ NOP:['young-core','CRESCENT CITY RISING','A talented project looking to turn promise into consistency.'],
+ NYK:['big-city','THE GARDEN STAGE','The brightest lights, historic expectations and a demanding fanbase.'],
+ OKC:['young-core','THUNDER UP','A young, ambitious core with a long runway and championship potential.'],
+ ORL:['young-core','MAGIC IN THE MAKING','A developing group built on length, defense and collective growth.'],
+ PHI:['big-city','PHILLY PRESSURE','A passionate market where the expectation is always to compete.'],
+ PHX:['big-city','VALLEY SPOTLIGHT','A star-driven franchise with a high-profile, win-now identity.'],
+ POR:['rebuild','RIP CITY RESTART','A proud basketball city ready to shape its next era.'],
+ SAC:['grit','LIGHT THE BEAM','An emotional, resilient identity powered by the city and its fans.'],
+ SAS:['legacy','THE SPURS WAY','A culture of development, precision and sustained excellence.'],
+ TOR:['big-city','NORTH OF THE BORDER','A national stage with a distinct identity and a city to represent.'],
+ UTA:['rebuild','THE NEXT MOUNTAIN','A long-term build focused on patience, talent and progress.'],
+ WAS:['rebuild','A NEW CAPITAL ERA','A franchise seeking a clear direction and a foundation for the future.']
+ };
+ window.foFranchiseStyles=styles;
+ window.foThemeFor=t=>styles[t?.id]||['rebuild','BUILD THE NEXT ERA','Shape a clear identity and build a team that can last.'];
+ const oldTheme=applyTeamTheme;
+ applyTeamTheme=function(){
+  oldTheme();
+  if(!state)return;
+  const t=me(),v=foThemeFor(t);
+  document.body.dataset.franchiseType=v[0];
+  document.documentElement.style.setProperty('--team-accent',t.color||'#4d91ed');
+  document.documentElement.style.setProperty('--team-accent-soft',shade(t.color||'#4d91ed',-42));
+  document.documentElement.style.setProperty('--team-glow','color-mix(in srgb,'+(t.color||'#4d91ed')+' 25%,transparent)');
+  document.querySelectorAll('.hero').forEach(h=>h.dataset.franchiseMark=t.id);
+  const mark=document.querySelector('.sidebar .brandmark');
+  if(mark)mark.style.background=t.color;
+ };
+ function previewTeam(id){
+  const t=TEAMS.find(x=>x.id===id)||TEAMS[0],v=foThemeFor(t);
+  document.documentElement.style.setProperty('--team-accent',t.color);
+  document.documentElement.style.setProperty('--team-accent-soft',shade(t.color,-42));
+  document.documentElement.style.setProperty('--team-glow','color-mix(in srgb,'+t.color+' 25%,transparent)');
+  document.body.dataset.franchiseType=v[0];
+  const box=document.getElementById('teamPickPreview');
+  if(box)box.innerHTML='<div class="franchise-identity"><div class="identity-logo">'+badge(t)+'</div><div><strong>'+t.name+'</strong><small>'+t.conf+' Conference · '+t.div+' Division</small><span class="identity-tag">'+v[1]+'</span><p>'+v[2]+'</p></div></div>';
+ }
+ document.querySelectorAll('.pick-team').forEach(b=>{b.style.setProperty('--card-accent',(TEAMS.find(t=>t.id===b.dataset.team)||TEAMS[0]).color);b.onclick=()=>{selectedStart=b.dataset.team;document.querySelectorAll('.pick-team').forEach(x=>x.classList.toggle('selected',x===b));previewTeam(selectedStart);};});
+ previewTeam(selectedStart||'BOS');
+ const oldInit=initGame;
+ initGame=function(team,difficulty){oldInit(team,difficulty);applyTeamTheme();};
+ const oldResume=resumeCareer;
+ resumeCareer=function(){oldResume();applyTeamTheme();};
+ const oldWizard=showWizardStep;
+ showWizardStep=function(step){oldWizard(step);if(step==='team')previewTeam(selectedStart||'BOS');};
+ const nextBtn=document.getElementById('toSetupBtn');
+ if(nextBtn)nextBtn.addEventListener('click',()=>previewTeam(selectedStart||'BOS'));
+ const welcome=document.querySelector('.welcome-start');
+ if(welcome)welcome.textContent='START YOUR FRANCHISE  →';
+})();
+
 </script>
