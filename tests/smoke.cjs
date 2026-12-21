@@ -48,7 +48,7 @@ const { chromium } = require('playwright');
     await page.locator('#settingsStep:not(.hidden)').waitFor({ timeout: 5000 });
     await page.locator('#startCareer').click();
 
-    await page.locator('#onboard.hidden').waitFor({ timeout: 30000 });
+    await page.locator('#onboard.hidden').waitFor({ state: 'hidden', timeout: 30000 });
     await page.locator('#foConsole:not(.fo8-hidden)').waitFor({ timeout: 10000 });
     await page.waitForFunction(() => {
       const node = document.querySelector('#foRailTeam');
