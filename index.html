@@ -2788,4 +2788,76 @@ updateLiveFrame=function(index){
  if(welcome)welcome.textContent='START YOUR FRANCHISE  →';
 })();
 
+
+/* Direct franchise theme binding: runs after the main app has initialized. */
+(()=>{
+ const identity={
+  ATL:['young-core','THE FAST BREAK','A young, explosive team built around pace and athleticism.'],
+  BOS:['legacy','THE STANDARD','Tradition, banners and demanding expectations.'],
+  BKN:['big-city','BROOKLYN EDGE','A modern big-city operation with a bold identity.'],
+  CHA:['young-core','THE NEXT WAVE','A young project focused on growth and energy.'],
+  CHI:['legacy','THE BULLS STANDARD','A historic basketball city where the past sets the bar.'],
+  CLE:['contender','BUILT TO COMPETE','A tough, ambitious group expected to deliver results.'],
+  DAL:['big-city','TEXAS SPOTLIGHT','A high-profile franchise where every decision is under the spotlight.'],
+  DEN:['contender','MILE-HIGH CONTENDERS','Cohesion, skill and championship ambition.'],
+  DET:['rebuild','RESTORE THE MOTOR CITY','A historic franchise writing its next chapter through development.'],
+  GSW:['legacy','THE BAY DYNASTY','A modern dynasty legacy with championship standards.'],
+  HOU:['young-core','LIFT OFF','A rising group with athletic upside and a future to build.'],
+  IND:['grit','THE BLUE-COLLAR ENGINE','Effort, pace and togetherness define this team.'],
+  LAC:['big-city','LA UNDER THE LIGHTS','A major-market stage with a sharp, modern identity.'],
+  LAL:['legacy','HOLLYWOOD LEGACY','One of basketball’s biggest stages: stars, pressure and banners.'],
+  MEM:['grit','GRIND CITY','Physicality, resilience and a team-first identity.'],
+  MIA:['grit','HEAT CULTURE','Discipline, intensity and a demanding culture.'],
+  MIL:['contender','FEAR THE DEER','A veteran contender built to chase the biggest prize.'],
+  MIN:['contender','DEFEND THE NORTH','Length, defense and intensity set the tone.'],
+  NOP:['young-core','CRESCENT CITY RISING','A talented project looking to turn promise into consistency.'],
+  NYK:['big-city','THE GARDEN STAGE','The brightest lights and one of basketball’s most demanding stages.'],
+  OKC:['young-core','THUNDER UP','A young, ambitious core with a long runway.'],
+  ORL:['young-core','MAGIC IN THE MAKING','A developing group built on defense and collective growth.'],
+  PHI:['big-city','PHILLY PRESSURE','A passionate market where the expectation is always to compete.'],
+  PHX:['big-city','VALLEY SPOTLIGHT','A star-driven franchise with a high-profile identity.'],
+  POR:['rebuild','RIP CITY RESTART','A proud basketball city shaping its next era.'],
+  SAC:['grit','LIGHT THE BEAM','An emotional, resilient identity powered by the city and its fans.'],
+  SAS:['legacy','THE SPURS WAY','A culture of development, precision and sustained excellence.'],
+  TOR:['big-city','NORTH OF THE BORDER','A national stage with a distinct identity and a city to represent.'],
+  UTA:['rebuild','THE NEXT MOUNTAIN','A long-term build focused on patience and progress.'],
+  WAS:['rebuild','A NEW CAPITAL ERA','A franchise seeking a clear direction and a new foundation.']
+ };
+ function apply(teamId){
+  const t=(TEAMS||[]).find(x=>x.id===teamId);
+  if(!t)return;
+  const meta=identity[t.id]||['rebuild','BUILD THE NEXT ERA','Shape a clear identity and build a team that can last.'];
+  document.documentElement.style.setProperty('--team-accent',t.color||'#315f9c');
+  document.documentElement.style.setProperty('--team-accent-soft',shade(t.color||'#315f9c',-42));
+  document.body.dataset.franchise=t.id;
+  document.body.dataset.franchiseType=meta[0];
+  document.querySelectorAll('.hero').forEach(h=>h.dataset.franchiseMark=t.id);
+  document.querySelectorAll('.pick-team').forEach(b=>{
+   const option=TEAMS.find(x=>x.id===b.dataset.team);
+   if(option)b.style.setProperty('--card-accent',option.color);
+   b.classList.toggle('selected',b.dataset.team===t.id&&!state);
+  });
+  const brand=document.querySelector('.sidebar .brandmark');
+  if(brand)brand.style.background=t.color;
+  const preview=document.getElementById('teamPickPreview');
+  if(preview){
+   preview.innerHTML='<div class="franchise-identity"><div class="identity-logo">'+badge(t)+'</div><div><strong>'+t.name+'</strong><small>'+t.conf+' Conference · '+t.div+' Division</small><span class="identity-tag">'+meta[1]+'</span><p>'+meta[2]+'</p></div></div>';
+  }
+ }
+ window.foApplyFranchiseIdentity=apply;
+ const picker=document.getElementById('teamPicker');
+ if(picker)picker.addEventListener('click',e=>{
+  const button=e.target.closest('.pick-team');
+  if(!button)return;
+  selectedStart=button.dataset.team;
+  apply(selectedStart);
+ });
+ const previousInit=initGame;
+ initGame=function(team,difficulty){previousInit(team,difficulty);apply(team);};
+ const previousResume=resumeCareer;
+ resumeCareer=function(){previousResume();if(state)apply(state.userTeam);};
+ if(state&&state.userTeam)apply(state.userTeam);
+ else apply(selectedStart||'BOS');
+})();
+
 </script>
