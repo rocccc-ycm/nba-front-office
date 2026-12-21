@@ -3503,10 +3503,13 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
   const t=teamFor(id);if(!t)throw new Error('No hi ha cap equip seleccionat.');
   selectedStart=t.id;
   document.querySelectorAll('#teamPicker .pick-team').forEach(b=>b.classList.toggle('selected',b.dataset.team===t.id));
-  if(api&&api.updatePreview)api.updatePreview(t.id);
-  if(api&&api.applyVisual)api.applyVisual(t.id);
+  if(api&&typeof api.updatePreview==='function')api.updatePreview(t.id);
+  else if($('teamPickPreview'))$('teamPickPreview').innerHTML='<div class="franchise-preview-card"><div class="preview-crest">'+badge(t)+'</div><div class="preview-team-name">'+t.name+'</div><div class="preview-team-meta">'+t.conf+' CONFERENCE · '+t.div+' DIVISION</div></div>';
+  if(api&&typeof api.applyVisual==='function')api.applyVisual(t.id);
+  else if(typeof window.foApplyFranchiseIdentity==='function')window.foApplyFranchiseIdentity(t.id);
   const preview=$('selectedTeamPreview');
   if(preview)preview.innerHTML=badge(t)+'<div><strong>'+t.name+'</strong><small>'+t.conf+' Conference · '+t.div+' Division</small></div>';
+  document.querySelectorAll('#teamPicker .pick-team').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.team===t.id)));
   return t;
  }
  /* Rebuild welcome markup completely. */
@@ -3545,7 +3548,10 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
  }
  const picker=$('teamPicker');
  if(picker){
-  if(api&&api.renderTeamCards)api.renderTeamCards();
+  if(api&&typeof api.renderTeamCards==='function')api.renderTeamCards();
+  else{
+   picker.innerHTML=TEAMS.map(t=>'<button type="button" class="pick-team" data-team="'+t.id+'" style="--card-accent:'+t.color+'"><span class="team-card-crest">'+badge(t)+'</span><strong class="team-card-name">'+t.name+'</strong><small>'+t.conf+' · '+t.div+'</small></button>').join('');
+  }
   picker.onclick=null;
   picker.addEventListener('click',ev=>{
    const card=ev.target.closest('.pick-team');if(!card)return;
@@ -3560,7 +3566,13 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
  });
  bindOnce('welcomeNewBtn',()=>showWizardStep('team'));
  bindOnce('welcomeContinueBtn',()=>resumeCareer());
- bindOnce('toSetupBtn',()=>{selectTeam(selectedStart||'BOS');showWizardStep('settings');});
+ bindOnce('toSetupBtn',()=>{
+  selectTeam(selectedStart||'BOS');
+  if(!$('settingsStep'))throw new Error('No s’ha trobat la pantalla de configuració (settingsStep).');
+  showWizardStep('settings');
+  if(!$('settingsStep').classList.contains('hidden'))return;
+  throw new Error('La pantalla de configuració no s’ha pogut obrir.');
+ });
  bindOnce('backToTeams',()=>showWizardStep('team'));
  bindOnce('backToTeamsBottom',()=>showWizardStep('team'));
  bindOnce('startCareer',()=>{
