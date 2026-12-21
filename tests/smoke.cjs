@@ -12,6 +12,15 @@ const { chromium } = require('playwright');
     });
     await page.goto('https://rocccc-ycm.github.io/nba-front-office/?e2e=' + Date.now(), { waitUntil: 'networkidle', timeout: 90000 });
 
+    const coverDebug = await page.evaluate(() => ({
+      version: document.querySelector('#welcomeStep')?.getAttribute('data-fo-cover-version'),
+      headline: document.querySelector('#welcomeStep')?.innerText.slice(0, 180)
+    }));
+    if (coverDebug.version !== '3' || !coverDebug.headline.includes('OWN THE')) {
+      throw new Error('New arena cover did not render. Diagnostics: ' + JSON.stringify(coverDebug) +
+        ' | Page errors: ' + errors.join(' | ') + ' | Console: ' + consoleErrors.join(' | '));
+    }
+
     await page.locator('#welcomeNewBtn').click();
     await page.locator('#teamStep:not(.hidden)').waitFor();
     await page.waitForTimeout(500);
@@ -54,6 +63,15 @@ const { chromium } = require('playwright');
       const node = document.querySelector('#foRailTeam');
       return node && node.textContent.trim() === 'BOSTON CELTICS';
     }, null, { timeout: 15000 });
+    const navDebug = await page.evaluate(() => ({
+      topbar: !!document.querySelector('#foConsole .fo-global-header'),
+      topNavCount: document.querySelectorAll('#foConsole .fo-top-navigation [data-fo-nav]').length,
+      rail: !!document.querySelector('#foConsole .fo-rail'),
+      main: !!document.querySelector('#foConsole .fo-main')
+    }));
+    if (!navDebug.topbar || navDebug.topNavCount !== 11 || navDebug.rail || !navDebug.main) {
+      throw new Error('Top navigation redesign did not render. Diagnostics: ' + JSON.stringify(navDebug));
+    }
     if (await page.locator('#foTeamCode').innerText() !== 'BOS') {
       throw new Error('The franchise shell opened with the wrong selected team.');
     }
