@@ -615,7 +615,33 @@ body.in-game{overflow:hidden}
 </div>
 <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" id="modal"><div class="modal-head"><h2 id="modalTitle">Player Profile</h2><button class="close" id="modalClose">✕</button></div><div class="modal-body" id="modalBody"></div></div></div>
 <div id="toastRoot"></div>
-<script src="nba_schedule_2026_27.js"></script>
+<script src="nba_schedule_2026_27.js">
+/* GAME NIGHT: true possession-by-possession event stream, exact final score preserved. */
+LIVE_SPEEDS.Slow=950;LIVE_SPEEDS.Normal=480;LIVE_SPEEDS.Fast=190;LIVE_SPEEDS['Very Fast']=75;LIVE_SPEEDS.Turbo=24;
+const fo7PossessionFrame=updateLiveFrame;
+updateLiveFrame=function(index){
+ fo7PossessionFrame(index);
+ const e=liveEvents[index];if(!e)return;
+ const action=D('liveCourtAction');
+ if(action){
+  const side=e.attack===liveGame.home?teamBy(liveGame.home):teamBy(liveGame.away);
+  const label=e.points===3?'3 POINTS':e.points===2?'2 POINTS':e.points===1?'FREE THROW':'DEFENSIVE STOP';
+  action.innerHTML=`<small>Q${e.quarter} · ${e.clock} · ${side.id} POSSESSION</small><strong>${e.player} · ${label}</strong><p>${e.text}</p>`;
+ }
+ const hm=D('homeMarkers'),am=D('awayMarkers'),ball=D('ballMarker');
+ const homeAttack=e.attack===liveGame.home,phase=index%48;
+ if(hm)hm.setAttribute('transform',homeAttack?`translate(${Math.sin(index*.43)*10} ${Math.cos(index*.37)*8})`:`translate(${Math.cos(index*.41)*8} ${Math.sin(index*.33)*9})`);
+ if(am)am.setAttribute('transform',homeAttack?`translate(${Math.cos(index*.41)*8} ${Math.sin(index*.33)*9})`:`translate(${Math.sin(index*.43)*10} ${Math.cos(index*.37)*8})`);
+ if(ball){
+  const x=homeAttack?215+(phase%12)*8:305-(phase%12)*8;
+  const y=190+Math.sin(index*1.35)*95;
+  ball.setAttribute('transform',`translate(${x} ${y})`);
+ }
+ const status=D('liveStatus');
+ if(status)status.textContent=`Q${e.quarter} · Possession ${index+1}/192 · ${e.kind}`;
+};
+
+</script>
 <script>
 
 'use strict';
@@ -826,16 +852,50 @@ function leadingScorer(game,teamId,step){
  return playerBy(rec.playerId);
 }
 function createLiveEvents(game){
- const home=teamBy(game.home),away=teamBy(game.away),h=splitScore(game.homeScore,48),a=splitScore(game.awayScore,48),events=[];
- for(let i=0;i<48;i++){
-  const quarter=Math.floor(i/12)+1,minute=11-(i%12),clock=`${String(minute).padStart(2,'0')}:00`;
-  const hp=h[i],ap=a[i],hs=hp?leadingScorer(game,home.id,i):null,as=ap?leadingScorer(game,away.id,i+2):null;
-  let text='Both teams trade defensive stops and settle into the half-court offense.';
-  if(hp&&ap)text=`${hs?.name||home.id} leads a scoring run worth ${hp} points. ${as?.name||away.id} answers with ${ap} points at the other end.`;
-  else if(hp)text=`${hs?.name||home.id} finds space and helps ${home.name} add ${hp} points during the minute.`;
-  else if(ap)text=`${as?.name||away.id} attacks the defense and ${away.name} adds ${ap} points.`;
-  else text=`Strong defensive possessions from ${home.id} and ${away.id}; no points on this stretch.`;
-  events.push({quarter,clock,homePoints:hp,awayPoints:ap,text,homePlayer:hs?.name||home.name,awayPlayer:as?.name||away.name,attack:hp>=ap?home.id:away.id});
+ const home=teamBy(game.home),away=teamBy(game.away);
+ const distribute=(total,count)=>{
+  const out=Array(count).fill(0);let remaining=Math.max(0,Math.round(total));
+  while(remaining>0){
+   const open=out.map((v,i)=>v<3?i:-1).filter(i=>i>=0);
+   if(!open.length)break;
+   const slot=open[Math.floor(Math.random()*open.length)];
+   const max=Math.min(3,remaining,3-out[slot]);
+   let add=max===1?1:(Math.random()<.58?2:max);
+   if(add>max)add=max;
+   out[slot]+=add;remaining-=add;
+  }
+  return out;
+ };
+ const hp=distribute(game.homeScore,96),ap=distribute(game.awayScore,96);
+ const events=[];
+ const actionText=(team,defense,points,slot,player)=>{
+  const name=player?.name||team.name,def=defense.name;
+  const actions=points===3?[
+   `${name} comes off a high screen, creates separation and knocks down the three.`,
+   `${name} relocates to the wing, catches the kick-out pass and scores from deep.`,
+   `${name} uses a quick step-back to beat the closeout and hits the three-pointer.`
+  ]:points===2?[
+   `${name} attacks the gap, gets into the paint and finishes at the rim for two.`,
+   `${name} runs the pick-and-roll, turns the corner and converts the pull-up jumper.`,
+   `${name} cuts behind the defense, receives the pass and finishes the layup.`
+  ]:points===1?[
+   `${name} draws contact on the drive and makes one point at the line.`,
+   `${name} is fouled on the shot and converts one free throw.`
+  ]:[
+   `${name} misses the attempt; ${def} secures the defensive rebound and starts transition.`,
+   `${name} cannot find a clean look. ${def} forces the late-clock miss and gets the board.`,
+   `${name} turns it over under pressure. ${def} takes possession.`,
+   `${name} misses from the perimeter; the defense closes out and controls the rebound.`
+  ];
+  return actions[Math.floor(Math.random()*actions.length)];
+ };
+ for(let i=0;i<192;i++){
+  const quarter=Math.floor(i/48)+1,within=i%48,elapsed=within*15;
+  const remaining=Math.max(0,720-elapsed),clock=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
+  const isHome=i%2===0,team=isHome?home:away,defense=isHome?away:home,slot=Math.floor(i/2);
+  const points=isHome?hp[slot]:ap[slot],player=leadingScorer(game,team.id,slot);
+  const text=actionText(team,defense,points,slot,player);
+  events.push({quarter,clock,homePoints:isHome?points:0,awayPoints:isHome?0:points,text,homePlayer:isHome?(player?.name||team.name):'',awayPlayer:isHome?'':(player?.name||team.name),attack:team.id,points,player:player?.name||team.name,kind:points===3?'THREE':points===2?'TWO':points===1?'FREE THROW':'STOP'});
  }
  return events;
 }
