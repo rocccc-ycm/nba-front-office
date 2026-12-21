@@ -72,6 +72,32 @@ const { chromium } = require('playwright');
     if (!navDebug.topbar || navDebug.topNavCount !== 11 || navDebug.rail || !navDebug.main) {
       throw new Error('Top navigation redesign did not render. Diagnostics: ' + JSON.stringify(navDebug));
     }
+    await page.waitForFunction(() => {
+      const stylesheet = document.querySelector('#fo-design-system-2027');
+      return !!(stylesheet && stylesheet.sheet);
+    }, null, { timeout: 10000 });
+    const designDebug = await page.evaluate(() => {
+      const root = document.querySelector('#foConsole');
+      const rail = document.querySelector('.fo-global-header');
+      const main = document.querySelector('.fo8-main');
+      return {
+        version: document.querySelector('#fo-design-system-2027')?.getAttribute('href'),
+        rootDisplay: getComputedStyle(root).display,
+        columns: getComputedStyle(root).gridTemplateColumns,
+        railDisplay: getComputedStyle(rail).display,
+        railBackground: getComputedStyle(rail).backgroundColor,
+        mainBackground: getComputedStyle(main).backgroundColor,
+        navDisplay: getComputedStyle(document.querySelector('.fo-top-nav')).display
+      };
+    });
+    if (!designDebug.version || designDebug.rootDisplay !== 'grid' ||
+        !designDebug.columns.startsWith('254px') ||
+        designDebug.railDisplay !== 'flex' ||
+        designDebug.railBackground !== 'rgb(32, 45, 39)' ||
+        designDebug.mainBackground !== 'rgb(242, 239, 230)' ||
+        designDebug.navDisplay !== 'grid') {
+      throw new Error('Courtside 2027 design system is not active. Diagnostics: ' + JSON.stringify(designDebug));
+    }
     if (await page.locator('#foTeamCode').innerText() !== 'BOS') {
       throw new Error('The franchise shell opened with the wrong selected team.');
     }
