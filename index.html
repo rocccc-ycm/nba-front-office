@@ -616,31 +616,6 @@ body.in-game{overflow:hidden}
 <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" id="modal"><div class="modal-head"><h2 id="modalTitle">Player Profile</h2><button class="close" id="modalClose">✕</button></div><div class="modal-body" id="modalBody"></div></div></div>
 <div id="toastRoot"></div>
 <script src="nba_schedule_2026_27.js">
-/* GAME NIGHT: true possession-by-possession event stream, exact final score preserved. */
-LIVE_SPEEDS.Slow=950;LIVE_SPEEDS.Normal=480;LIVE_SPEEDS.Fast=190;LIVE_SPEEDS['Very Fast']=75;LIVE_SPEEDS.Turbo=24;
-const fo7PossessionFrame=updateLiveFrame;
-updateLiveFrame=function(index){
- fo7PossessionFrame(index);
- const e=liveEvents[index];if(!e)return;
- const action=D('liveCourtAction');
- if(action){
-  const side=e.attack===liveGame.home?teamBy(liveGame.home):teamBy(liveGame.away);
-  const label=e.points===3?'3 POINTS':e.points===2?'2 POINTS':e.points===1?'FREE THROW':'DEFENSIVE STOP';
-  action.innerHTML=`<small>Q${e.quarter} · ${e.clock} · ${side.id} POSSESSION</small><strong>${e.player} · ${label}</strong><p>${e.text}</p>`;
- }
- const hm=D('homeMarkers'),am=D('awayMarkers'),ball=D('ballMarker');
- const homeAttack=e.attack===liveGame.home,phase=index%48;
- if(hm)hm.setAttribute('transform',homeAttack?`translate(${Math.sin(index*.43)*10} ${Math.cos(index*.37)*8})`:`translate(${Math.cos(index*.41)*8} ${Math.sin(index*.33)*9})`);
- if(am)am.setAttribute('transform',homeAttack?`translate(${Math.cos(index*.41)*8} ${Math.sin(index*.33)*9})`:`translate(${Math.sin(index*.43)*10} ${Math.cos(index*.37)*8})`);
- if(ball){
-  const x=homeAttack?215+(phase%12)*8:305-(phase%12)*8;
-  const y=190+Math.sin(index*1.35)*95;
-  ball.setAttribute('transform',`translate(${x} ${y})`);
- }
- const status=D('liveStatus');
- if(status)status.textContent=`Q${e.quarter} · Possession ${index+1}/192 · ${e.kind}`;
-};
-
 </script>
 <script>
 
@@ -2510,5 +2485,31 @@ body.in-game #section-gamecenter{display:block!important;position:fixed!importan
 document.head.appendChild(fo7Style);
 /* Remove the obsolete Game Center destination from both navigation bars. */
 document.querySelectorAll('#mobileNav button[data-section="gamecenter"],.nav-btn[data-section="gamecenter"]').forEach(x=>x.remove());
+
+/* GAME NIGHT: true possession-by-possession event stream, exact final score preserved. */
+LIVE_SPEEDS.Slow=950;LIVE_SPEEDS.Normal=480;LIVE_SPEEDS.Fast=190;LIVE_SPEEDS['Very Fast']=75;LIVE_SPEEDS.Turbo=24;
+const fo7PossessionFrame=updateLiveFrame;
+updateLiveFrame=function(index){
+ fo7PossessionFrame(index);
+ const e=liveEvents[index];if(!e)return;
+ const action=D('liveCourtAction');
+ if(action){
+  const side=e.attack===liveGame.home?teamBy(liveGame.home):teamBy(liveGame.away);
+  const label=e.points===3?'3 POINTS':e.points===2?'2 POINTS':e.points===1?'FREE THROW':'DEFENSIVE STOP';
+  action.innerHTML=`<small>Q${e.quarter} · ${e.clock} · ${side.id} POSSESSION</small><strong>${e.player} · ${label}</strong><p>${e.text}</p>`;
+ }
+ const hm=D('homeMarkers'),am=D('awayMarkers'),ball=D('ballMarker');
+ const homeAttack=e.attack===liveGame.home,phase=index%48;
+ if(hm)hm.setAttribute('transform',homeAttack?`translate(${Math.sin(index*.43)*10} ${Math.cos(index*.37)*8})`:`translate(${Math.cos(index*.41)*8} ${Math.sin(index*.33)*9})`);
+ if(am)am.setAttribute('transform',homeAttack?`translate(${Math.cos(index*.41)*8} ${Math.sin(index*.33)*9})`:`translate(${Math.sin(index*.43)*10} ${Math.cos(index*.37)*8})`);
+ if(ball){
+  const x=homeAttack?215+(phase%12)*8:305-(phase%12)*8;
+  const y=190+Math.sin(index*1.35)*95;
+  ball.setAttribute('transform',`translate(${x} ${y})`);
+ }
+ const status=D('liveStatus');
+ if(status)status.textContent=`Q${e.quarter} · Possession ${index+1}/192 · ${e.kind}`;
+};
+
 
 </script>
