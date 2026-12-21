@@ -3960,3 +3960,115 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
  var consoleRoot=document.getElementById('foConsole');if(consoleRoot)consoleRoot.style.display='none';
 })();
 </script>
+<script id="fo-topbar-redesign-v2">
+(function(){
+ 'use strict';
+ var root=document.getElementById('foConsole');
+ if(root){
+  var sidebar=root.querySelector('.fo8-sidebar');
+  var main=root.querySelector('.fo8-main');
+  if(sidebar&&main&&!root.querySelector('.fo-global-header')){
+   var brand=sidebar.querySelector('.fo8-brand');
+   var season=sidebar.querySelector('.fo8-season');
+   var navs=Array.prototype.slice.call(sidebar.querySelectorAll('.fo8-nav'));
+   var header=document.createElement('header');
+   header.className='fo-global-header';
+   header.innerHTML='<div class="fo-global-brand-row"><div class="fo-global-brand-slot"></div><div class="fo-global-season-slot"></div><div class="fo-global-tag">FRANCHISE CONTROL <i></i> 2026 / 27</div></div><div class="fo-global-nav-wrap"><nav class="fo-top-nav" aria-label="Franchise sections"></nav></div>';
+   if(brand)header.querySelector('.fo-global-brand-slot').appendChild(brand);
+   if(season)header.querySelector('.fo-global-season-slot').appendChild(season);
+   var nav=header.querySelector('.fo-top-nav');
+   navs.forEach(function(group){Array.prototype.slice.call(group.querySelectorAll('button[data-fo-nav]')).forEach(function(button){nav.appendChild(button);});});
+   sidebar.parentNode.insertBefore(header,main);
+   sidebar.remove();
+  }
+ }
+ var style=document.createElement('style');
+ style.id='fo-topbar-redesign-v2-style';
+ style.textContent=[
+ '#foConsole.fo8-shell{display:block!important;grid-template-columns:1fr!important;min-height:100vh;width:100%;background:#080d13}',
+ '#foConsole .fo-global-header{position:sticky;top:0;z-index:80;background:linear-gradient(180deg,#0d1722 0%,#0a111a 100%);border-bottom:1px solid #344655;box-shadow:0 12px 32px #0008;padding:0 clamp(16px,3vw,42px)}',
+ '#foConsole .fo-global-brand-row{min-height:66px;display:flex;align-items:center;gap:22px;border-bottom:1px solid #ffffff12}',
+ '#foConsole .fo-global-brand-slot{display:flex;align-items:center}',
+ '#foConsole .fo8-brand{padding:0!important;margin:0!important}',
+ '#foConsole .fo8-brand strong{font-size:13px!important;letter-spacing:1.6px}',
+ '#foConsole .fo8-brand small{font-size:8px!important;letter-spacing:1.6px}',
+ '#foConsole .fo8-season{display:flex!important;margin:0 0 0 auto!important;padding:8px 12px!important;border:1px solid #ffffff20;background:#ffffff08;border-radius:3px}',
+ '#foConsole .fo-global-tag{margin-left:auto;color:#8296a7;font-size:8px;font-weight:900;letter-spacing:1.7px;white-space:nowrap}',
+ '#foConsole .fo-global-tag i{display:inline-block;width:6px;height:6px;margin:0 7px 1px;border-radius:50%;background:#ff7045;box-shadow:0 0 12px #ff7045}',
+ '#foConsole .fo-global-nav-wrap{min-height:58px;display:flex;align-items:center;overflow:hidden}',
+ '#foConsole .fo-top-nav{display:flex;align-items:stretch;gap:5px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#405567 transparent;padding:8px 0}',
+ '#foConsole .fo-top-nav button{flex:0 0 auto;display:flex;align-items:center;gap:9px;min-height:40px;padding:0 13px;border:1px solid transparent;border-radius:3px;background:transparent;color:#aab8c5;font:800 10px/1 Arial,sans-serif;letter-spacing:.3px;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,color .18s}',
+ '#foConsole .fo-top-nav button i{font-style:normal;color:#ff835a;font-size:14px}',
+ '#foConsole .fo-top-nav button small{color:#607386;font-size:8px}',
+ '#foConsole .fo-top-nav button:hover{background:#ffffff0b;border-color:#ffffff20;color:#fff}',
+ '#foConsole .fo-top-nav button.active{background:linear-gradient(135deg,#ff784b25,#ff784b08);border-color:#ff784b70;color:#fff;box-shadow:inset 0 -2px #ff784b}',
+ '#foConsole .fo-top-nav button.active i{color:#ff9a76}',
+ '#foConsole .fo8-main{min-width:0;padding:0 clamp(16px,3vw,42px) 42px!important}',
+ '#foConsole .fo8-topbar{padding-top:25px}',
+ '@media(max-width:900px){#foConsole .fo-global-header{padding:0 12px}#foConsole .fo-global-brand-row{min-height:57px}#foConsole .fo-global-tag{display:none}#foConsole .fo8-main{padding:0 14px 30px!important}#foConsole .fo-top-nav button{padding:0 11px;min-height:39px}#foConsole .fo-top-nav button small{display:none}}',
+ '@media(max-width:560px){#foConsole .fo8-brand strong{font-size:11px!important}#foConsole .fo8-brand small{font-size:7px!important}#foConsole .fo8-season{padding:6px 8px!important;font-size:8px}#foConsole .fo-global-nav-wrap{min-height:51px}#foConsole .fo-top-nav{gap:3px;padding:6px 0}#foConsole .fo-top-nav button{font-size:9px;padding:0 9px}#foConsole .fo8-top-tools{gap:7px}}'
+ ].join('\n');
+ document.head.appendChild(style);
+
+ var stage=document.getElementById('welcomeStep');
+ if(!stage)return;
+ stage.classList.add('fo-arena-cover-v2');
+ var oldStyle=document.getElementById('fo-arena-cover-v2-style');
+ if(oldStyle)oldStyle.remove();
+ var coverStyle=document.createElement('style');
+ coverStyle.id='fo-arena-cover-v2-style';
+ coverStyle.textContent=[
+ '#welcomeStep.fo-arena-cover-v2{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;overflow:hidden;padding:0!important;background:#05080e;color:#f5f2eb;font-family:Arial,Helvetica,sans-serif}',
+ '#welcomeStep.fo-arena-cover-v2:before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 68% 48%,#203b4d 0%,#101d2a 35%,#070d15 72%,#03060b 100%)}',
+ '#welcomeStep.fo-arena-cover-v2:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.22;background:linear-gradient(90deg,#02050bd9 0%,#02050b88 42%,transparent 78%),repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px)}',
+ '.fo2-head{height:76px;flex:0 0 76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4.2vw,70px);border-bottom:1px solid #ffffff1c;background:#050a12b8;position:relative;z-index:5;backdrop-filter:blur(14px)}',
+ '.fo2-brand{display:flex;align-items:center;gap:13px}.fo2-mark{width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,#ff9b61,#f0522d);color:#111;font-weight:1000;font-style:italic;font-size:15px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);box-shadow:0 0 30px #ff6a3d55}.fo2-brand b{display:block;font-size:13px;letter-spacing:2.5px}.fo2-brand small{display:block;margin-top:5px;color:#8195a6;font-size:8px;letter-spacing:2px;font-weight:800}',
+ '.fo2-head-right{display:flex;align-items:center;gap:18px;color:#a8b7c3;font-size:9px;font-weight:900;letter-spacing:1.7px}.fo2-live{display:flex;align-items:center;gap:9px}.fo2-live i{width:7px;height:7px;border-radius:50%;background:#ff694b;box-shadow:0 0 15px #ff694b;animation:fo2pulse 1.6s infinite}.fo2-head-right strong{color:#ff916d}.fo2-divider{height:22px;width:1px;background:#ffffff2b}',
+ '.fo2-main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(350px,.88fr) minmax(500px,1.12fr);align-items:center;gap:1vw;width:100%;max-width:1700px;min-height:calc(100vh - 124px);margin:0 auto;padding:24px clamp(20px,4.2vw,70px) 10px}',
+ '.fo2-copy{position:relative;z-index:4;padding:22px 0 35px}.fo2-eyebrow{display:flex;align-items:center;gap:12px;color:#ff916b;font-size:9px;font-weight:1000;letter-spacing:3px}.fo2-eyebrow:before{content:"";width:38px;height:2px;background:#ff7045;box-shadow:0 0 12px #ff7045}',
+ '.fo2-title{margin:24px 0 20px;font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(76px,9vw,145px);line-height:.77;letter-spacing:-.025em;text-transform:uppercase;text-shadow:0 8px 36px #000b}.fo2-title span{display:block;color:#ff754b}.fo2-title em{display:block;margin-top:17px;color:#d4dfe7;font:900 clamp(11px,1.2vw,16px)/1 Arial,sans-serif;font-style:normal;letter-spacing:5px}',
+ '.fo2-desc{max-width:430px;color:#aab8c4;font-size:13px;line-height:1.85}.fo2-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:28px}.fo2-start{min-width:250px;display:flex;align-items:center;justify-content:space-between;gap:26px;padding:18px 20px;border:1px solid #ff9a70;background:linear-gradient(110deg,#ff8a58,#ed512e);color:#101116;font-size:10px;font-weight:1000;letter-spacing:1.8px;cursor:pointer;box-shadow:0 10px 38px #ff633d45;transition:transform .2s,filter .2s,box-shadow .2s}.fo2-start:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 15px 44px #ff633d70}.fo2-start i{font-style:normal;font-size:21px}.fo2-continue{padding:17px 18px;border:1px solid #ffffff38;background:#ffffff0b;color:#e8edf1;font-size:9px;font-weight:900;letter-spacing:1px;cursor:pointer}',
+ '.fo2-meta{display:flex;gap:0;max-width:440px;margin-top:43px;padding-top:16px;border-top:1px solid #ffffff2a}.fo2-meta div{flex:1}.fo2-meta b{display:block;color:#f4f3ef;font:36px Impact,"Arial Narrow",sans-serif}.fo2-meta span{display:block;margin-top:4px;color:#8193a2;font-size:8px;font-weight:900;letter-spacing:1.6px}',
+ '.fo2-art{position:relative;min-width:0;min-height:min(75vh,720px);height:100%;display:flex;align-items:center;justify-content:center;overflow:visible}.fo2-art:before{content:"";position:absolute;width:90%;height:72%;right:0;top:12%;background:radial-gradient(ellipse,#ff8b4930 0%,#1d6b8b20 38%,transparent 70%);filter:blur(35px)}.fo2-art svg{position:relative;width:112%;max-width:1000px;height:auto;overflow:visible;filter:drop-shadow(0 25px 35px #0009)}',
+ '.fo2-bottom{position:relative;z-index:3;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 clamp(20px,4.2vw,70px);border-top:1px solid #ffffff17;background:#050a12b0;color:#7f91a0;font-size:8px;font-weight:900;letter-spacing:2px}.fo2-bottom b{color:#ff855e}',
+ '@keyframes fo2pulse{50%{opacity:.35;box-shadow:0 0 4px #ff694b}}@keyframes fo2beam{0%,100%{opacity:.35}50%{opacity:.72}}@keyframes fo2ball{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-9px,-15px) rotate(8deg)}}',
+ '.fo2-svg-beam{animation:fo2beam 5s ease-in-out infinite}.fo2-svg-ball{transform-origin:760px 420px;animation:fo2ball 4s ease-in-out infinite}',
+ '@media(max-width:1000px){.fo2-main{grid-template-columns:minmax(300px,.9fr) minmax(350px,1.1fr);padding-left:24px;padding-right:24px}.fo2-title{font-size:clamp(70px,9.5vw,110px)}.fo2-art{min-height:540px}}',
+ '@media(max-width:760px){#welcomeStep.fo-arena-cover-v2{min-height:100vh}.fo2-head{height:64px;flex-basis:64px;padding:0 17px}.fo2-head-right{font-size:7px;gap:8px}.fo2-brand b{font-size:11px}.fo2-brand small{font-size:7px}.fo2-mark{width:35px;height:35px}.fo2-main{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:24px 20px 10px}.fo2-copy{padding:18px 0 0}.fo2-title{font-size:clamp(76px,17vw,116px);margin:18px 0}.fo2-desc{font-size:12px;max-width:520px}.fo2-meta{margin-top:24px}.fo2-art{min-height:360px;margin-top:-5px}.fo2-art svg{width:112%;max-width:720px}.fo2-bottom{min-height:42px;padding:10px 18px;font-size:7px}}',
+ '@media(max-width:430px){.fo2-head-right .fo2-divider,.fo2-head-right .fo2-head-season{display:none}.fo2-title{font-size:clamp(67px,18vw,88px)}.fo2-start{width:100%;min-width:0}.fo2-continue{width:100%}.fo2-art{min-height:300px}.fo2-bottom span:last-child{display:none}}'
+ ].join('\n');
+ document.head.appendChild(coverStyle);
+ stage.innerHTML=[
+ '<header class="fo2-head"><div class="fo2-brand"><div class="fo2-mark">FO</div><div><b>NBA FRONT OFFICE</b><small>THE FRANCHISE EXPERIENCE · 2026 / 27</small></div></div><div class="fo2-head-right"><span class="fo2-live"><i></i> TIP-OFF IS COMING</span><span class="fo2-divider"></span><span class="fo2-head-season">THE LEAGUE IS YOURS</span></div></header>',
+ '<main class="fo2-main"><section class="fo2-copy"><div class="fo2-eyebrow">EVERY CITY HAS A STORY. WRITE YOURS.</div><h1 class="fo2-title">RUN THE<br><span>LEAGUE.</span><em>ONE FRANCHISE. ONE SHOT AT GLORY.</em></h1><p class="fo2-desc">Take the keys to an NBA franchise. Shape the roster, set the rotation, make the calls and build a team that can own the court. The next era starts in your front office.</p><div class="fo2-actions"><button type="button" class="fo2-start" id="welcomeNewBtn">ENTER THE FRONT OFFICE <i>↗</i></button><button type="button" class="fo2-continue hidden" id="welcomeContinueBtn">CONTINUE CAREER</button></div><div class="fo2-meta"><div><b>30</b><span>FRANCHISES</span></div><div><b>82</b><span>GAMES TO THE PLAYOFFS</span></div><div><b>01</b><span>CHAMPION</span></div></div></section>',
+ '<section class="fo2-art" aria-label="Illustrated professional basketball arena"><svg viewBox="0 0 1000 800" role="img" aria-label="Basketball arena with bright arena lights, scoreboard, hoop, crowd and court" xmlns="http://www.w3.org/2000/svg">',
+ '<defs><linearGradient id="fo2ArenaBg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#20384b"/><stop offset=".48" stop-color="#101c29"/><stop offset="1" stop-color="#080d15"/></linearGradient><linearGradient id="fo2Court" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d89a60"/><stop offset="1" stop-color="#75452f"/></linearGradient><linearGradient id="fo2Board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2b3c"/><stop offset="1" stop-color="#080e18"/></linearGradient><radialGradient id="fo2Glow"><stop stop-color="#fff5c9" stop-opacity=".85"/><stop offset="1" stop-color="#fff5c9" stop-opacity="0"/></radialGradient><pattern id="fo2Crowd" width="22" height="19" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="2.1" fill="#d6e0e5" opacity=".65"/><circle cx="14" cy="11" r="2.4" fill="#ff875f" opacity=".65"/><circle cx="20" cy="3" r="1.6" fill="#82b3c8" opacity=".55"/></pattern><filter id="fo2Blur"><feGaussianBlur stdDeviation="18"/></filter></defs>',
+ '<rect x="0" y="0" width="1000" height="800" rx="8" fill="url(#fo2ArenaBg)"/>',
+ '<g class="fo2-svg-beam" opacity=".8"><path d="M80 0L260 0 520 580 390 580Z" fill="url(#fo2Glow)" opacity=".55"/><path d="M760 0H910L690 570H570Z" fill="url(#fo2Glow)" opacity=".5"/></g>',
+ '<g opacity=".95"><path d="M40 118Q500 10 960 118L920 205Q500 105 80 205Z" fill="#101a26" stroke="#718493" stroke-opacity=".45" stroke-width="4"/><path d="M72 145Q500 55 928 145" fill="none" stroke="#d7e4eb" stroke-opacity=".55" stroke-width="3"/><path d="M95 170Q500 85 905 170" fill="none" stroke="#ff8055" stroke-opacity=".8" stroke-width="5"/><path d="M120 195Q500 112 880 195" fill="none" stroke="#243e51" stroke-width="28"/></g>',
+ '<g fill="#f8f2d2"><circle cx="110" cy="92" r="13"/><circle cx="150" cy="83" r="9"/><circle cx="850" cy="83" r="9"/><circle cx="890" cy="92" r="13"/></g><g fill="#fff3c9" opacity=".25" filter="url(#fo2Blur)"><ellipse cx="130" cy="100" rx="90" ry="38"/><ellipse cx="870" cy="100" rx="90" ry="38"/></g>',
+ '<path d="M25 218Q500 130 975 218L955 380Q500 290 45 380Z" fill="#111a26" stroke="#435363" stroke-width="3"/><path d="M35 236Q500 150 965 236L950 365Q500 280 50 365Z" fill="url(#fo2Crowd)" opacity=".9"/><path d="M35 236Q500 150 965 236" fill="none" stroke="#ff754d" stroke-width="8" opacity=".85"/><path d="M45 380Q500 290 955 380" fill="none" stroke="#6b8494" stroke-width="3"/>',
+ '<g transform="translate(500 235)"><path d="M-170 -55H170L150 70H-150Z" fill="url(#fo2Board)" stroke="#d1dce4" stroke-opacity=".65" stroke-width="4"/><path d="M-154 -40H154V52H-154Z" fill="#07101a"/><text x="0" y="-13" text-anchor="middle" fill="#ff875e" font-size="16" font-weight="900" letter-spacing="5">FRONT OFFICE</text><text x="-78" y="28" text-anchor="middle" fill="#f5f4ed" font-size="43" font-weight="900">00</text><text x="0" y="28" text-anchor="middle" fill="#8da2b3" font-size="20" font-weight="900">VS</text><text x="78" y="28" text-anchor="middle" fill="#f5f4ed" font-size="43" font-weight="900">00</text><path d="M-130 82H130" stroke="#ff825b" stroke-width="4"/></g>',
+ '<path d="M0 400L1000 400V800H0Z" fill="#080d15"/><path d="M55 415Q500 350 945 415L1000 800H0Z" fill="#101c28" stroke="#2c4557" stroke-width="4"/><path d="M95 450Q500 390 905 450L960 800H40Z" fill="url(#fo2Crowd)" opacity=".7"/>',
+ '<g opacity=".9" fill="#101a26" stroke="#8ba1af" stroke-opacity=".35" stroke-width="3"><path d="M110 445L890 445 930 535 70 535Z"/><path d="M70 545L930 545 975 625 25 625Z"/></g><g fill="#ff794f" opacity=".8"><path d="M90 465H910V478H90Z"/><path d="M50 565H950V578H50Z"/></g>',
+ '<path d="M150 560L850 560 990 800H10Z" fill="url(#fo2Court)" stroke="#f1c28a" stroke-width="5"/><path d="M150 560L850 560 990 800H10Z" fill="none" stroke="#f5d0a1" stroke-width="3"/><path d="M500 560V800M150 560L10 800M850 560L990 800" stroke="#f7d8b0" stroke-width="4" opacity=".85"/><ellipse cx="500" cy="680" rx="110" ry="48" fill="none" stroke="#f7d8b0" stroke-width="4"/><path d="M390 680H610" stroke="#f7d8b0" stroke-width="3"/><path d="M330 560Q500 640 670 560" fill="none" stroke="#f7d8b0" stroke-width="4"/>',
+ '<path d="M360 560L640 560 700 800H300Z" fill="#a96343" fill-opacity=".4" stroke="#f7d8b0" stroke-width="4"/><path d="M300 800Q500 620 700 800" fill="none" stroke="#f7d8b0" stroke-width="4"/><path d="M420 560V620H580V560" fill="none" stroke="#f7d8b0" stroke-width="3"/>',
+ '<g transform="translate(785 375)"><path d="M0 0V115" stroke="#e5edf0" stroke-width="12"/><path d="M-18 113H68V121H-18Z" fill="#dfe8ec"/><rect x="-22" y="70" width="98" height="57" rx="3" fill="#b8d5df" fill-opacity=".18" stroke="#f4f4ec" stroke-width="5"/><path d="M26 126V157" stroke="#f5f4e9" stroke-width="5"/><path d="M-3 157Q26 183 55 157" fill="none" stroke="#ff875e" stroke-width="5"/><path d="M-2 158L4 190M10 161L14 197M23 162L24 199M36 161L34 197M49 158L44 190" stroke="#f2f2e8" stroke-width="2" opacity=".85"/></g>',
+ '<g class="fo2-svg-ball"><circle cx="760" cy="420" r="42" fill="#c96d32" stroke="#f5b06d" stroke-width="4"/><path d="M720 420H800M760 378V462M733 390Q760 420 733 450M787 390Q760 420 787 450" fill="none" stroke="#542d1d" stroke-width="4"/></g>',
+ '<g fill="#eaf0ef" opacity=".75"><circle cx="200" cy="490" r="7"/><circle cx="245" cy="485" r="6"/><circle cx="290" cy="480" r="7"/><circle cx="710" cy="480" r="6"/><circle cx="750" cy="482" r="7"/><circle cx="805" cy="490" r="6"/></g>',
+ '<path d="M0 0H1000V800H0Z" fill="none" stroke="#ffffff" stroke-opacity=".1" stroke-width="3"/></svg></section></main>',
+ '<footer class="fo2-bottom"><span>NBA FRONT OFFICE <b> / </b> FRANCHISE MODE</span><span>BUILD THE TEAM. CHANGE THE GAME.</span></footer>'
+ ].join('');
+ var start=document.getElementById('welcomeNewBtn');
+ if(start)start.addEventListener('click',function(){
+  if(typeof window.showWizardStep==='function')window.showWizardStep('team');
+  else{var team=document.getElementById('teamStep');if(team){stage.classList.add('hidden');team.classList.remove('hidden');}}
+ });
+ var cont=document.getElementById('welcomeContinueBtn');
+ if(cont)cont.addEventListener('click',function(){if(typeof window.resumeCareer==='function')window.resumeCareer();});
+ var onboard=document.getElementById('onboard');if(onboard)onboard.classList.remove('hidden');
+ var team=document.getElementById('teamStep'),settings=document.getElementById('settingsStep');
+ if(team)team.classList.add('hidden');if(settings)settings.classList.add('hidden');
+ var consoleRoot=document.getElementById('foConsole');if(consoleRoot)consoleRoot.style.display='none';
+})();
+</script>
