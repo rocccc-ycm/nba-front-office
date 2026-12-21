@@ -3,30 +3,56 @@ const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const errors = [];
+  const consoleErrors = [];
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => {
+      if (message.type() === 'error') consoleErrors.push(message.text());
+    });
     await page.goto('https://rocccc-ycm.github.io/nba-front-office/?e2e=' + Date.now(), { waitUntil: 'networkidle', timeout: 90000 });
 
     await page.locator('#welcomeNewBtn').click();
     await page.locator('#teamStep:not(.hidden)').waitFor();
+    await page.locator('#fo8TeamSearch').waitFor();
     const teams = await page.locator('#teamPicker .pick-team').count();
     if (teams !== 30) throw new Error('Expected 30 team cards, found ' + teams);
 
-    await page.locator('#teamPicker [data-team="BOS"]').click();
+    const celticsCard = page.locator('#teamPicker [data-team="BOS"]');
+    if (!(await celticsCard.locator('.fo8-card-star').innerText()).includes('Jayson Tatum')) {
+      throw new Error('The selected team card does not show its franchise star.');
+    }
+    await page.locator('#fo8TeamSearch').fill('Miami');
+    if (await page.locator('#teamPicker [data-team="MIA"]:visible').count() !== 1) {
+      throw new Error('Team search does not filter the directory.');
+    }
+    await page.locator('#fo8TeamSearch').fill('');
+    await celticsCard.click();
+    if (!(await page.locator('#teamPickPreview').innerText()).includes('Jayson Tatum')) {
+      throw new Error('The live franchise scouting preview does not show the selected team star.');
+    }
+
     await page.locator('#toSetupBtn').click();
     await page.locator('#settingsStep:not(.hidden)').waitFor({ timeout: 5000 });
-
     await page.locator('#startCareer').click();
+
     await page.locator('#onboard.hidden').waitFor({ timeout: 30000 });
-    await page.locator('#foConsole').waitFor();
+    await page.locator('#foConsole:not(.fo8-hidden)').waitFor({ timeout: 10000 });
     await page.waitForFunction(() => {
       const node = document.querySelector('#foRailTeam');
-      return node && node.textContent.trim() !== '' && node.textContent.trim() !== 'NOT SELECTED';
+      return node && node.textContent.trim() === 'BOSTON CELTICS';
     }, null, { timeout: 15000 });
+    if (await page.locator('#foTeamCode').innerText() !== 'BOS') {
+      throw new Error('The franchise shell opened with the wrong selected team.');
+    }
+    if (await page.locator('#fo8Error:visible').count()) {
+      throw new Error('The game displayed an onboarding error: ' + await page.locator('#fo8Error').innerText());
+    }
 
-    await page.locator('[data-fo-nav="roster"]').click();
+    await page.locator('[data-fo-nav="roster"]').first().click();
     await page.waitForFunction(() => document.querySelector('#section-roster')?.classList.contains('active'));
+    await page.locator('[data-fo-nav="dashboard"]').first().click();
+    await page.waitForFunction(() => document.querySelector('#section-dashboard')?.classList.contains('active'));
 
     const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
     if (desktopOverflow) throw new Error('Desktop layout has horizontal overflow.');
@@ -37,7 +63,8 @@ const { chromium } = require('playwright');
     if (mobileOverflow) throw new Error('Mobile layout has horizontal overflow.');
 
     if (errors.length) throw new Error('Browser runtime errors: ' + errors.join(' | '));
-    console.log('PASS: 30 teams render; selection → setup → career start; dashboard navigation; desktop/mobile overflow checks.');
+    if (consoleErrors.length) throw new Error('Browser console errors: ' + consoleErrors.join(' | '));
+    console.log('PASS: new welcome → 30-team directory → star preview → settings → career start; team identity; dashboard/roster navigation; desktop/mobile overflow checks.');
   } finally {
     await browser.close();
   }
