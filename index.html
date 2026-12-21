@@ -2280,6 +2280,46 @@ applyTeamTheme=function(){
  fo5SetLogo(side,t);
  if(D('topTeam'))D('topTeam').textContent=t.id+' · '+t.name;
 };
+/* Board expectations for each franchise. This is intentionally declared before
+   fo5TeamCards(), which calls it during application startup. */
+function fo5BoardMandate(team){
+ const t=team||TEAMS[0];
+ const rating=typeof franchiseStarValue==='function'
+  ? Number(franchiseStarValue(t))||3
+  : 3;
+ const stars=Math.max(1,Math.min(5,rating));
+ let tone,level,letter,thisYear,year2,year3;
+ if(stars>=4.5){
+  tone='CHAMPIONSHIP WINDOW';
+  level='TITLE CONTENDER';
+  letter='Ownership expects a genuine championship push. Protect the core, manage the rotation carefully and use every roster move to improve the team for the postseason.';
+  thisYear='Finish among the leading teams in the conference and compete deep into the playoffs.';
+  year2='Keep the championship window open while refreshing the roster around its key players.';
+  year3='Remain a title-level team and sustain a winning culture.';
+ }else if(stars>=3.5){
+  tone='HIGH EXPECTATIONS';
+  level='PLAYOFF CONTENDER';
+  letter='Ownership expects a competitive season and a clear plan. Balance immediate results with smart roster construction, and avoid moves that weaken the long-term outlook.';
+  thisYear='Reach the playoffs and establish a competitive identity.';
+  year2='Improve the roster and advance further in the postseason.';
+  year3='Build a team capable of challenging for the conference title.';
+ }else if(stars>=2.5){
+  tone='BUILD WITH PURPOSE';
+  level='PROGRESS REQUIRED';
+  letter='Ownership wants steady progress and a recognisable basketball identity. Develop the best young players, find value in the market and make sure each decision supports a coherent direction.';
+  thisYear='Compete for a play-in place and identify the long-term core.';
+  year2='Improve the record and turn player development into consistent results.';
+  year3='Become a regular playoff contender.';
+ }else{
+  tone='NEW ERA';
+  level='FOUNDATION BUILD';
+  letter='Ownership understands that this franchise needs a patient, deliberate plan. Prioritise development, protect future assets and avoid sacrificing long-term flexibility for short-term results.';
+  thisYear='Develop young talent, evaluate the roster and build future assets.';
+  year2='Show measurable improvement and establish a reliable core.';
+  year3='Move into the playoff race with a sustainable roster.';
+ }
+ return {tone,level,letter,thisYear,year2,year3,rating:stars};
+}
 function fo5TeamCards(){
  const root=D('teamPicker');if(!root)return;
  root.innerHTML=TEAMS.map(t=>'<button type="button" class="pick-team '+(t.id===selectedStart?'selected':'')+'" data-team="'+t.id+'">'+badge(t)+'<b>'+t.name+'</b>'+ratingStars(franchiseStarValue(t))+'</button>').join('');
