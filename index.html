@@ -4171,3 +4171,24 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
  }
 })();
 </script>
+<script id="fo-mobile-overflow-v4">
+(function(){
+ var style=document.createElement('style');style.id='fo-mobile-overflow-v4-style';
+ style.textContent=[
+  '@media(max-width:600px){',
+  '#foConsole .fo-global-franchise-slot,#foConsole .fo-global-season-slot,#foConsole .fo-global-tag{display:none!important}',
+  '#foConsole .fo-global-brand-row{min-width:0;min-height:54px!important;gap:8px;padding:7px 0}',
+  '#foConsole .fo-global-brand-slot{min-width:0;max-width:100%}',
+  '#foConsole .fo-global-nav-wrap{width:100%;min-width:0;overflow:hidden}',
+  '#foConsole .fo-top-nav{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}',
+  '#foConsole .fo8-main{width:100%;max-width:100%;min-width:0;overflow-x:hidden;padding-left:12px!important;padding-right:12px!important}',
+  '#foConsole .fo8-topbar{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:100%;min-width:0}',
+  '#foConsole .fo8-page-meta{width:100%;min-width:0}',
+  '#foConsole .fo8-top-tools{width:100%;max-width:100%;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-start}',
+  '#foConsole .fo8-action{max-width:100%;white-space:normal}',
+  '#foConsole .fo8-status{max-width:100%;min-width:0;overflow:hidden}',
+  '}'
+ ].join('\\n');
+ document.head.appendChild(style);
+})();
+</script>
