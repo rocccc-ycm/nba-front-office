@@ -2271,4 +2271,184 @@ body{background:radial-gradient(ellipse at 82% -18%,#75432355 0,transparent 37%)
 @media(max-width:800px){#onboard .arena-main{grid-template-columns:1fr;min-height:0;padding:26px 22px}#onboard .arena-scene{min-height:250px}#onboard .arena-court{top:12%}#onboard .arena-ball{width:125px;right:16%;top:20%}#onboard .arena-footer{flex-wrap:wrap}}
 `;
 document.head.appendChild(fo6Style);
+
+/* FRONT OFFICE 7.0 — GAME NIGHT: dedicated match room, live controls and half-court board */
+const fo7BaseRenderDashboard=renderDashboard;
+renderDashboard=function(){
+ fo7BaseRenderDashboard();
+ const hero=D('section-dashboard')?.querySelector('.hero');
+ const play=hero?.querySelector('button.primary');
+ if(play&&state?.phase==='regular'){
+   play.textContent='PLAY NEXT GAME  →';
+   play.classList.add('fo7-play-next');
+ }
+};
+function fo7EnterGameRoom(){
+ document.body.classList.add('in-game');
+ document.querySelectorAll('#mobileNav button[data-section="gamecenter"]').forEach(x=>x.remove());
+ document.querySelectorAll('.nav-btn[data-section="gamecenter"]').forEach(x=>x.remove());
+}
+function fo7ExitGameRoom(){
+ clearTimeout(liveTimer);liveRunning=false;livePaused=false;
+ document.body.classList.remove('in-game');
+ activeSection='dashboard';navTo('dashboard');
+ renderAll();
+}
+let livePaused=false,fo7Timeouts=7,fo7TimeoutLog=[];
+const fo7BaseShowResult=showResult;
+showResult=function(game){
+ fo7EnterGameRoom();
+ state.currentGameId=game.id;saveState();
+ activeSection='gamecenter';
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='section-gamecenter'));
+ renderGameCenter(game,true);
+};
+const fo7BaseGameCenterShell=gameCenterShell;
+gameCenterShell=function(game){
+ const home=teamBy(game.home),away=teamBy(game.away),t=me();
+ const players=(team)=>team.players.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,5);
+ const h=players(home),a=players(away);
+ return `
+ <div class="fo7-room">
+  <header class="fo7-top">
+   <button class="fo7-exit" onclick="fo7ExitGameRoom()">← FRONT OFFICE</button>
+   <div class="fo7-matchup"><span>${home.id}</span><b>NBA GAME NIGHT</b><span>${away.id}</span></div>
+   <div class="fo7-date">${dateLabel(game.date,{month:'long',day:'numeric',year:'numeric'})} · ${state.seasonLabel}</div>
+  </header>
+  <div class="fo7-scorebar">
+   <div class="fo7-score-team">${badge(home)}<div><small>${home.name}</small><strong id="liveHomeScore">0</strong></div></div>
+   <div class="fo7-clock"><b id="liveClock">12:00 · Q1</b><span id="liveScoreState">LIVE</span><em id="liveQuarterTag">Q1</em></div>
+   <div class="fo7-score-team away"><div><small>${away.name}</small><strong id="liveAwayScore">0</strong></div>${badge(away)}</div>
+  </div>
+  <div class="fo7-controls">
+   <div class="fo7-transport">
+    <button class="fo7-control" id="fo7PauseBtn" onclick="fo7TogglePause()">Ⅱ PAUSE</button>
+    <button class="fo7-control timeout" id="fo7TimeoutBtn" onclick="fo7CallTimeout()">◷ CALL TIMEOUT · <span id="fo7TimeoutCount">7</span></button>
+   </div>
+   <div class="speed-controls"><span class="speed-label">GAME SPEED</span>
+    ${['Slow','Normal','Fast','Very Fast','Turbo'].map(x=>`<button class="speed-btn ${x===liveSpeed?'active':''}" onclick="setLiveSpeed('${x}')">${x}</button>`).join('')}
+   </div>
+   <div class="live-status" id="liveStatus">Tip-off approaching</div>
+  </div>
+  <main class="fo7-game-grid">
+   <section class="fo7-board-panel">
+    <div class="fo7-section-heading"><div><small>LIVE TACTICAL BOARD</small><h2>On-court action</h2></div><span class="fo7-live-dot">LIVE</span></div>
+    <div class="fo7-court-wrap">
+     <svg class="fo7-court" viewBox="0 0 520 390" role="img" aria-label="Animated half-court tactical board">
+      <defs><pattern id="fo7wood" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 9H36M0 27H36" stroke="#a77c4e" opacity=".17"/></pattern></defs>
+      <rect x="7" y="7" width="506" height="376" rx="8" fill="#d9b887"/><rect x="7" y="7" width="506" height="376" rx="8" fill="url(#fo7wood)"/>
+      <path d="M7 7H513V383H7Z M7 92H172V298H7 M172 92V298 M172 195H7 M172 195a103 103 0 0 0 0-206 M172 195a103 103 0 0 1 0 206" fill="none" stroke="#805d3c" stroke-width="2.4"/>
+      <path d="M172 92a103 103 0 0 1 0 206" fill="none" stroke="#805d3c" stroke-width="2.4"/>
+      <path d="M28 195H7 M28 195a21 21 0 1 0 0 0" fill="none" stroke="#805d3c" stroke-width="2"/>
+      <rect x="7" y="7" width="506" height="376" rx="8" fill="none" stroke="#725438" stroke-width="4"/>
+      <path d="M27 180V210 M27 180H43V210H27" stroke="#725438" fill="none" stroke-width="3"/><circle cx="49" cy="195" r="8" fill="none" stroke="#9c4f27" stroke-width="3"/>
+      <g id="homeMarkers" fill="#2467a8" stroke="#fff" stroke-width="2">${h.map((p,i)=>`<g transform="translate(${i===0?240:i===1?305:i===2?365:i===3?270:420} ${i===0?190:i===1?105:i===2?280:i===3?55:195})"><circle r="17"/><text y="4" text-anchor="middle" fill="#fff" stroke="none" font-size="10" font-weight="800">${i+1}</text></g>`).join('')}</g>
+      <g id="awayMarkers" fill="#b4434b" stroke="#fff" stroke-width="2">${a.map((p,i)=>`<g transform="translate(${i===0?115:i===1?170:i===2?205:i===3?95:145} ${i===0?190:i===1?110:i===2?280:i===3?55:325})"><circle r="17"/><text y="4" text-anchor="middle" fill="#fff" stroke="none" font-size="10" font-weight="800">${i+1}</text></g>`).join('')}</g>
+      <g id="ballMarker"><circle r="10" fill="#ef812c" stroke="#fff" stroke-width="2"/><path d="M-7 -7L7 7M7 -7L-7 7" stroke="#7b3e1a" stroke-width="1.5"/></g>
+     </svg>
+    </div>
+    <div class="fo7-lineup-key"><span><i class="blue"></i>${home.id} · OFFENSE</span><span><i class="red"></i>${away.id} · DEFENSE</span></div>
+    <div class="fo7-current-play" id="liveCourtAction"><small>POSSESSION</small><strong>Opening tip</strong><p>Waiting for the first possession.</p></div>
+    <div class="fo7-court-roster"><b>ON COURT</b><div>${h.map((p,i)=>`<span><i class="blue"></i>${i+1}. ${p.name}</span>`).join('')}${a.map((p,i)=>`<span><i class="red"></i>${i+1}. ${p.name}</span>`).join('')}</div></div>
+   </section>
+   <section class="fo7-feed-panel">
+    <div class="fo7-section-heading"><div><small>POSSESSION BY POSSESSION</small><h2>Play-by-play</h2></div><span class="tag">LIVE FEED</span></div>
+    <div class="live-feed" id="liveFeed"></div>
+   </section>
+   <section class="fo7-stats-panel">
+    <div class="fo7-section-heading"><div><small>BOX SCORE · LIVE UPDATE</small><h2>${t.name} player statistics</h2></div><span class="tag" id="liveRosterCount">${t.players.length} PLAYERS</span></div>
+    <div class="table-wrap" id="livePlayerStats"></div>
+   </section>
+  </main>
+  <footer class="fo7-bottom"><span>NBA FRONT OFFICE · GAME SIMULATION</span><span>TIMEOUTS REMAINING: <b id="fo7TimeoutFooter">7</b></span></footer>
+ </div>`;
+};
+const fo7BaseUpdateFrame=updateLiveFrame;
+updateLiveFrame=function(index){
+ fo7BaseUpdateFrame(index);
+ const e=liveEvents[index];if(!e)return;
+ const homeAttacks=e.attack===liveGame.home;
+ const phase=(index%12)/12;
+ const x=homeAttacks?215+phase*95:300-phase*95;
+ const y=145+Math.sin(index*1.17)*70;
+ const ball=D('ballMarker');if(ball)ball.setAttribute('transform',`translate(${x} ${y})`);
+ const hm=D('homeMarkers'),am=D('awayMarkers');
+ if(hm)hm.setAttribute('transform',homeAttacks?`translate(${Math.sin(index*.7)*22} ${Math.cos(index*.5)*12})`:`translate(${Math.sin(index*.7)*-10} ${Math.cos(index*.5)*8})`);
+ if(am)am.setAttribute('transform',homeAttacks?`translate(${Math.sin(index*.8)*-10} ${Math.cos(index*.6)*8})`:`translate(${Math.sin(index*.8)*22} ${Math.cos(index*.6)*12})`);
+ const action=D('liveCourtAction');
+ if(action)action.innerHTML=`<small>Q${e.quarter} · ${e.clock} · ${homeAttacks?teamBy(liveGame.home).id:teamBy(liveGame.away).id} POSSESSION</small><strong>${e.homePoints+e.awayPoints?'Scoring sequence':'Half-court set'}</strong><p>${e.text}</p>`;
+};
+function fo7TogglePause(){
+ if(!liveGame||liveIndex>=liveEvents.length-1)return;
+ livePaused=!livePaused;
+ liveRunning=!livePaused;
+ clearTimeout(liveTimer);
+ const b=D('fo7PauseBtn');
+ if(b)b.innerHTML=livePaused?'▶ RESUME':'Ⅱ PAUSE';
+ D('liveStatus').textContent=livePaused?'Game paused':'Live simulation running';
+ if(!livePaused)scheduleLiveTick();
+}
+function fo7CallTimeout(){
+ if(!liveGame||liveIndex>=liveEvents.length-1)return;
+ if(fo7Timeouts<=0){toast('No timeouts remaining.');return;}
+ fo7Timeouts--;livePaused=true;liveRunning=false;clearTimeout(liveTimer);
+ const b=D('fo7PauseBtn');if(b)b.innerHTML='▶ RESUME';
+ D('fo7TimeoutCount').textContent=fo7Timeouts;D('fo7TimeoutFooter').textContent=fo7Timeouts;
+ D('liveStatus').textContent='TIMEOUT · Coach huddle';
+ const feed=document.createElement('div');feed.className='live-feed-item fo7-timeout-event';
+ feed.innerHTML='<div class="live-feed-time">TIME<br>OUT</div><p><b>Timeout called by '+me().name+'</b><span class="feed-sub">'+fo7Timeouts+' timeouts remaining · Coaching staff adjusts the game plan</span></p>';
+ D('liveFeed').appendChild(feed);D('liveFeed').scrollTop=D('liveFeed').scrollHeight;
+ D('liveCourtAction').innerHTML='<small>COACHING HUDDLE</small><strong>Timeout · '+me().name+'</strong><p>Players regroup while the coaching staff discusses the next possession.</p>';
+}
+const fo7BaseFinish=finishLiveSimulation;
+finishLiveSimulation=function(){
+ fo7BaseFinish();livePaused=false;
+ const b=D('fo7PauseBtn');if(b)b.innerHTML='✓ FINAL';
+ if(D('fo7TimeoutBtn'))D('fo7TimeoutBtn').disabled=true;
+ D('liveStatus').textContent='FINAL · Return to the front office when ready';
+ const feed=D('liveFeed');
+ if(feed&&!feed.querySelector('.fo7-final-exit'))feed.insertAdjacentHTML('beforeend','<div class="fo7-final-exit"><b>FINAL BUZZER</b><p>Your game is complete. Review the box score, then return to the Dashboard.</p><button class="primary" onclick="fo7ExitGameRoom()">BACK TO DASHBOARD →</button></div>');
+};
+const fo7BaseRenderGame=renderGameCenter;
+renderGameCenter=function(game,animate=false){
+ fo7Timeouts=7;fo7TimeoutLog=[];livePaused=false;
+ const r=fo7BaseRenderGame(game,animate);
+ if(D('fo7TimeoutCount'))D('fo7TimeoutCount').textContent=fo7Timeouts;
+ if(D('fo7TimeoutFooter'))D('fo7TimeoutFooter').textContent=fo7Timeouts;
+ return r;
+};
+const fo7Style=document.createElement('style');
+fo7Style.textContent=`
+body.in-game{overflow:hidden!important;background:#080b0e!important}
+body.in-game #mobileNav,body.in-game .topbar,body.in-game .sidebar,body.in-game .page-heading,body.in-game #toastRoot{display:none!important}
+body.in-game .main{display:none!important}
+body.in-game #section-gamecenter{display:block!important;position:fixed!important;inset:0!important;z-index:9999!important;overflow-y:auto!important;margin:0!important;padding:0!important;background:radial-gradient(ellipse at 50% -20%,#2d3b3d 0,transparent 55%),#080b0e!important}
+.fo7-room{max-width:1800px;margin:0 auto;padding:16px clamp(12px,2.4vw,36px) 20px;color:#f5f3ed;min-height:100vh}
+.fo7-top{height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #293438;padding-bottom:12px}
+.fo7-exit{background:transparent;border:1px solid #3b494b;border-radius:4px;padding:9px 13px;color:#b8c5c0;font-size:9px;font-weight:800;letter-spacing:1px}
+.fo7-matchup{display:flex;align-items:center;gap:15px;font-size:13px;font-weight:900;letter-spacing:2px}.fo7-matchup b{color:#d58b56;font-size:9px}
+.fo7-date{font-size:9px;color:#85928d;letter-spacing:1px}
+.fo7-scorebar{display:grid;grid-template-columns:1fr 180px 1fr;align-items:center;gap:12px;max-width:960px;margin:15px auto 13px;padding:13px 22px;background:linear-gradient(110deg,#172124,#101719);border:1px solid #354244;border-radius:7px;box-shadow:0 12px 40px #0005}
+.fo7-score-team{display:flex;align-items:center;gap:12px}.fo7-score-team.away{justify-content:flex-end;text-align:right}.fo7-score-team .team-badge{width:48px;height:48px;background:#f6f2e9!important;border-radius:50%}.fo7-score-team small{display:block;color:#aab7b0;font-size:10px}.fo7-score-team strong{display:block;font:800 35px 'Space Grotesk';line-height:1.2}
+.fo7-clock{text-align:center;border-left:1px solid #334144;border-right:1px solid #334144}.fo7-clock b,.fo7-clock span,.fo7-clock em{display:block}.fo7-clock b{font:800 19px 'Space Grotesk'}.fo7-clock span{font-size:8px;letter-spacing:2px;color:#e5a36d;margin:4px}.fo7-clock em{font-style:normal;font-size:9px;color:#a7b3ae}
+.fo7-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;background:#111719;border:1px solid #303a3d;border-radius:6px;margin-bottom:14px}
+.fo7-transport{display:flex;gap:7px}.fo7-control{background:#263336;border:1px solid #455356;border-radius:4px;color:#f0f0e9;padding:9px 13px;font-size:9px;font-weight:800;letter-spacing:.5px}.fo7-control.timeout{background:#503321;border-color:#94613c;color:#ffd2a5}.fo7-control:disabled{opacity:.4}
+.fo7-controls .speed-btn{border-radius:4px;background:#20292c;border-color:#394648}.fo7-controls .speed-btn.active{background:#9e542d;border-color:#e09a65;color:white}
+.fo7-game-grid{display:grid;grid-template-columns:minmax(420px,1.05fr) minmax(350px,.95fr);gap:14px;align-items:start}
+.fo7-board-panel,.fo7-feed-panel,.fo7-stats-panel{background:linear-gradient(145deg,#171e20,#101517);border:1px solid #303a3d;border-radius:7px;overflow:hidden}
+.fo7-section-heading{display:flex;justify-content:space-between;align-items:center;padding:15px 17px 11px}.fo7-section-heading small{font-size:8px;letter-spacing:1.7px;color:#d99460;font-weight:800}.fo7-section-heading h2{font-size:17px;margin:4px 0 0;letter-spacing:-.3px}.fo7-live-dot{font-size:8px;color:#8ee0ae;letter-spacing:1px}.fo7-live-dot:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#61d58d;margin-right:6px;box-shadow:0 0 10px #61d58d}
+.fo7-court-wrap{margin:0 14px;background:#d9b887;border:5px solid #8a6746;border-radius:5px;overflow:hidden;box-shadow:0 10px 24px #0004}.fo7-court{width:100%;display:block}.fo7-court text{font-family:Arial,sans-serif}
+.fo7-lineup-key{display:flex;justify-content:center;gap:22px;padding:10px;font-size:8px;letter-spacing:1px;color:#aeb9b3}.fo7-lineup-key i,.fo7-court-roster i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.fo7-lineup-key i.blue,.fo7-court-roster i.blue{background:#428ed0}.fo7-lineup-key i.red,.fo7-court-roster i.red{background:#c95b60}
+.fo7-current-play{margin:0 14px 12px;padding:12px 14px;background:#222b2c;border-left:3px solid #d88a55;border-radius:3px}.fo7-current-play small{display:block;font-size:8px;color:#df9b6c;letter-spacing:1.5px}.fo7-current-play strong{display:block;font-size:13px;margin:5px 0}.fo7-current-play p{font-size:10px;line-height:1.55;color:#b5c0ba;margin:0}
+.fo7-court-roster{padding:0 15px 15px}.fo7-court-roster>b{font-size:8px;letter-spacing:1px;color:#82918b}.fo7-court-roster>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}.fo7-court-roster span{font-size:8px;color:#b6c0ba;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo7-feed-panel .live-feed{height:540px;padding:0 16px 16px}.fo7-feed-panel .live-feed-item{grid-template-columns:50px 1fr;border-color:#283234;padding:12px 0}.fo7-feed-panel .live-feed-time{color:#e29b68}.fo7-feed-panel .live-feed-item p{font-size:10px;color:#d1d8d2}.fo7-feed-panel .feed-sub{color:#8e9b94}
+.fo7-stats-panel{grid-column:1/-1}.fo7-stats-panel .table-wrap{max-height:300px;overflow:auto}.fo7-stats-panel table{width:100%}.fo7-stats-panel th{background:#202a2c;color:#b5c0ba;position:sticky;top:0}.fo7-stats-panel td{font-size:10px}.fo7-bottom{display:flex;justify-content:space-between;padding:13px 3px;color:#66746e;font-size:8px;letter-spacing:1.4px}.fo7-bottom b{color:#e6a16c}
+.fo7-timeout-event{background:#35271d;border:1px solid #704b2c;border-radius:4px;padding:10px!important;margin:7px 0}.fo7-final-exit{text-align:center;padding:22px 10px;margin:12px 0;background:#1a2924;border:1px solid #3b6d50;border-radius:6px}.fo7-final-exit>b{font:800 20px 'Space Grotesk';color:#9ee3b5;letter-spacing:2px}.fo7-final-exit p{color:#b4c6b9;font-size:10px}.fo7-final-exit button{margin-top:8px}
+@media(max-width:900px){.fo7-top{height:auto;flex-wrap:wrap}.fo7-date{display:none}.fo7-controls{align-items:flex-start;flex-direction:column}.fo7-game-grid{grid-template-columns:1fr}.fo7-stats-panel{grid-column:auto}.fo7-scorebar{grid-template-columns:1fr 105px 1fr;padding:10px}.fo7-score-team .team-badge{width:34px;height:34px}.fo7-score-team strong{font-size:27px}.fo7-score-team small{font-size:8px}.fo7-matchup{font-size:10px}.fo7-feed-panel .live-feed{height:350px}}
+@media(max-width:520px){.fo7-room{padding:10px}.fo7-matchup{gap:5px}.fo7-matchup b{font-size:7px}.fo7-transport{width:100%}.fo7-control{flex:1;padding:10px 5px}.fo7-controls .speed-controls{flex-wrap:wrap}.fo7-scorebar{gap:4px}.fo7-score-team{gap:5px}.fo7-score-team strong{font-size:24px}.fo7-clock b{font-size:15px}.fo7-court-roster>div{grid-template-columns:1fr 1fr}}
+`;
+document.head.appendChild(fo7Style);
+/* Remove the obsolete Game Center destination from both navigation bars. */
+document.querySelectorAll('#mobileNav button[data-section="gamecenter"],.nav-btn[data-section="gamecenter"]').forEach(x=>x.remove());
+
 </script>
