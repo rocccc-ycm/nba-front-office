@@ -14,7 +14,19 @@ const { chromium } = require('playwright');
 
     await page.locator('#welcomeNewBtn').click();
     await page.locator('#teamStep:not(.hidden)').waitFor();
-    await page.locator('#fo8TeamSearch').waitFor();
+    await page.waitForTimeout(500);
+    const teamScreenDebug = await page.evaluate(() => ({
+      hasSearch: !!document.querySelector('#fo8TeamSearch'),
+      teamStageClass: document.querySelector('#teamStep')?.className,
+      teamStageText: document.querySelector('#teamStep')?.innerText.slice(0, 900),
+      shellParent: document.querySelector('#foConsole')?.parentElement?.id || document.querySelector('#foConsole')?.parentElement?.tagName,
+      onboardingClass: document.querySelector('#onboard')?.className,
+      errorBox: document.querySelector('#fo8Error')?.textContent || ''
+    }));
+    if (!teamScreenDebug.hasSearch) {
+      throw new Error('New team picker did not render. Diagnostics: ' + JSON.stringify(teamScreenDebug) +
+        ' | Page errors: ' + errors.join(' | ') + ' | Console: ' + consoleErrors.join(' | '));
+    }
     const teams = await page.locator('#teamPicker .pick-team').count();
     if (teams !== 30) throw new Error('Expected 30 team cards, found ' + teams);
 
