@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nba-front-office-2026-27-v11-franchise-art';
+const CACHE_NAME = 'nba-front-office-2026-27-v12-franchise-art';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './nba_schedule_2026_27.js'];
 
 self.addEventListener('install', event => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', event => {
   // an old cached index.html from hiding a newly deployed franchise update.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).then(response => {
+      fetch(request,{cache:'no-store'}).then(response => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy)).catch(() => {});
