@@ -1,0 +1,36 @@
+name: Browser smoke tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test runner
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Wait for GitHub Pages deployment
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          for i in $(seq 1 24); do
+            if curl -fsS "https://rocccc-ycm.github.io/nba-front-office/?smoke=${SHA}" | grep -q "FRONT OFFICE 7.0"; then
+              echo "Published HTML contains the current redesign."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Timed out waiting for the published redesign." >&2
+          exit 1
+      - name: Run end-to-end onboarding and navigation checks
+        run: node tests/smoke.cjs
