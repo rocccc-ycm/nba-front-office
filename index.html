@@ -987,6 +987,7 @@ body{background:#080b10!important;color:#f5f7fa!important}
 @media(max-width:1100px){#foConsole{grid-template-columns:220px minmax(0,1fr)}.neo-top-actions{flex-wrap:wrap;justify-content:flex-end}.team-picker{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:820px){#foConsole{display:block}.neo-rail{min-height:auto;padding:12px;border-right:0;border-bottom:1px solid #30414c}.neo-brand{padding:4px 6px 12px}.neo-season{margin:10px 4px}.neo-nav-label,.neo-rail-bottom{display:none}.neo-nav{display:flex;overflow-x:auto;margin:8px 0 0;padding-bottom:3px}.neo-nav button{min-width:140px;grid-template-columns:20px 1fr;padding:9px}.neo-nav button em{display:none}.neo-main{padding:18px 13px 40px}.neo-topbar{align-items:flex-start;flex-direction:column}.neo-top-actions{width:100%;justify-content:flex-start}.neo-content-status{display:none}}
 @media(max-width:560px){.neo-heading h1{font-size:36px}.neo-team-chip{flex:1}.neo-top-actions button{flex:1;padding:0 7px;font-size:7px}.franchise-selection-layout{grid-template-columns:1fr!important}.franchise-selection-side{position:static!important}.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))!important}.onboard-body{padding:14px!important}}
+.app{display:block!important;grid-template-columns:unset!important;min-height:100vh!important;width:100%!important}#foConsole{display:grid!important;width:100%!important;grid-template-columns:258px minmax(0,1fr)!important;min-height:100vh!important}.app>.sidebar,.app>.main{display:none!important}@media(max-width:820px){#foConsole{display:block!important;grid-template-columns:1fr!important}}
 </style></head>
 <body>
 <div class="onboard" id="onboard">
@@ -3493,6 +3494,14 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
   if(typeof renderAll==='function')renderAll();
   syncFrontOffice();
  });
+ const previousShowWizard=showWizardStep;
+ showWizardStep=function(step){
+  previousShowWizard(step);
+  if(step==='team'){
+   const p=$('teamPicker');if(p)p.onclick=null;
+   selectFranchise(selectedStart||'BOS');
+  }
+ };
  /* Rebuild the app chrome. Existing section renderers and simulation data remain intact. */
  function mountFrontOffice(){
   const app=$('app');if(!app||$('foConsole'))return;
