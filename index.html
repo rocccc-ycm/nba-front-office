@@ -3970,11 +3970,13 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
   if(sidebar&&main&&!root.querySelector('.fo-global-header')){
    var brand=sidebar.querySelector('.fo8-brand');
    var season=sidebar.querySelector('.fo8-season');
+   var franchise=sidebar.querySelector('.fo8-sidebar-foot');
    var navs=Array.prototype.slice.call(sidebar.querySelectorAll('.fo8-nav'));
    var header=document.createElement('header');
    header.className='fo-global-header';
-   header.innerHTML='<div class="fo-global-brand-row"><div class="fo-global-brand-slot"></div><div class="fo-global-season-slot"></div><div class="fo-global-tag">FRANCHISE CONTROL <i></i> 2026 / 27</div></div><div class="fo-global-nav-wrap"><nav class="fo-top-nav" aria-label="Franchise sections"></nav></div>';
+   header.innerHTML='<div class="fo-global-brand-row"><div class="fo-global-brand-slot"></div><div class="fo-global-franchise-slot"></div><div class="fo-global-season-slot"></div><div class="fo-global-tag">FRANCHISE CONTROL <i></i> 2026 / 27</div></div><div class="fo-global-nav-wrap"><nav class="fo-top-nav" aria-label="Franchise sections"></nav></div>';
    if(brand)header.querySelector('.fo-global-brand-slot').appendChild(brand);
+   if(franchise)header.querySelector('.fo-global-franchise-slot').appendChild(franchise);
    if(season)header.querySelector('.fo-global-season-slot').appendChild(season);
    var nav=header.querySelector('.fo-top-nav');
    navs.forEach(function(group){Array.prototype.slice.call(group.querySelectorAll('button[data-fo-nav]')).forEach(function(button){nav.appendChild(button);});});
@@ -3989,6 +3991,13 @@ window.__FO_REDESIGN__={renderTeamCards,updatePreview,applyVisual,renderTeamCard
  '#foConsole .fo-global-header{position:sticky;top:0;z-index:80;background:linear-gradient(180deg,#0d1722 0%,#0a111a 100%);border-bottom:1px solid #344655;box-shadow:0 12px 32px #0008;padding:0 clamp(16px,3vw,42px)}',
  '#foConsole .fo-global-brand-row{min-height:66px;display:flex;align-items:center;gap:22px;border-bottom:1px solid #ffffff12}',
  '#foConsole .fo-global-brand-slot{display:flex;align-items:center}',
+ '#foConsole .fo-global-franchise-slot{display:flex;align-items:center;margin-left:auto}',
+ '#foConsole .fo8-sidebar-foot{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:0 10px!important;border:0!important;background:transparent!important;min-width:0}',
+ '#foConsole .fo8-sidebar-foot label{display:none!important}',
+ '#foConsole .fo8-sidebar-foot b{color:#f3f6f1;font-size:9px;white-space:nowrap}',
+ '#foConsole .fo8-sidebar-foot button{padding:7px 9px;border:1px solid #d9ff4f55;background:#d9ff4f12;color:#e8ff8a;font-size:7px;font-weight:950;letter-spacing:.8px;white-space:nowrap}',
+ '#foConsole .fo8-season{margin:0 0 0 12px!important}',
+
  '#foConsole .fo-global-franchise-slot{display:flex;align-items:center;margin-left:auto}',
  '#foConsole .fo-rail-bottom{display:flex!important;align-items:center;gap:9px;margin:0!important;padding:0 10px!important;border:0!important;background:transparent!important;min-width:0}',
  '#foConsole .fo-rail-bottom span{color:#80939e;font-size:7px;font-weight:900;letter-spacing:1px;white-space:nowrap}',
