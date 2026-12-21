@@ -494,6 +494,118 @@ body.in-game{overflow:hidden}
 @media(max-width:480px){.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-topline{gap:7px}.arena-brand strong{font-size:17px}.arena-mark{width:43px;height:43px}.arena-copy h1{font-size:57px}.arena-scene{min-height:200px}.next-game-card{padding:14px}.rotation-player-row{grid-template-columns:1fr 98px}.rotation-player-row .r-bar{grid-column:1/-1}.rotation-player-row .r-role{display:none}}
 
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="nba-franchise-redesign-v2">
+:root{
+ --bg:#e9e6de!important;--panel:#faf9f5!important;--panel2:#f1eee6!important;--panel3:#e6e2d9!important;
+ --line:#d4d0c7!important;--muted:#68747b!important;--text:#17232a!important;
+ --blue:var(--team-accent,#315f9c)!important;--cyan:#267c80!important;--green:#287952!important;
+ --red:#b64b4b!important;--gold:#a66b2b!important;--shadow:0 12px 35px rgba(20,29,34,.08)!important;
+ --team-accent:#315f9c;--team-accent-soft:#213f61;
+}
+html,body{background:#e9e6de!important;color:#17232a!important;font-family:'Manrope',Arial,sans-serif!important}
+body{min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.95),transparent 36%),linear-gradient(135deg,#e9e6de,#f4f1e9)!important}
+h1,h2,h3,.page-heading h1,.brand strong,.panel-head h2,.panel-head h3,.hero h2,.stat-value{font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:.025em!important}
+.app{grid-template-columns:258px minmax(0,1fr)!important;background:#e9e6de!important}
+.sidebar{background:#111a20!important;color:#f2f1e9!important;border-right:1px solid #29343a!important;box-shadow:12px 0 35px rgba(20,29,34,.10)!important}
+.brand{padding:9px 8px 27px!important;border-bottom:1px solid #ffffff15!important;margin-bottom:16px!important}
+.brandmark{width:43px!important;height:43px!important;border-radius:4px!important;background:var(--team-accent,#315f9c)!important;color:#fff!important;box-shadow:0 8px 25px color-mix(in srgb,var(--team-accent,#315f9c) 32%,transparent)!important}
+.app-brand-logo{width:88%!important;height:88%!important;object-fit:contain!important}
+.brand strong{font-size:21px!important;letter-spacing:.05em!important;color:#fff!important}
+.brand small{color:#aab4b8!important;letter-spacing:1.55px!important}
+.season-pill{background:#1b282f!important;border:1px solid #35444b!important;border-radius:4px!important;color:#e8ece8!important}
+.season-pill span:last-child{color:var(--team-accent,#85b9e8)!important}
+.nav-label{color:#89999f!important;letter-spacing:2px!important}
+.nav-btn{border-radius:3px!important;color:#b5c0c2!important;padding:12px!important;font-weight:700!important}
+.nav-btn:hover{background:#ffffff0d!important;color:#fff!important}
+.nav-btn.active{background:linear-gradient(90deg,color-mix(in srgb,var(--team-accent,#315f9c) 35%,#19252b),#1a272d)!important;color:#fff!important;box-shadow:inset 3px 0 var(--team-accent,#315f9c)!important}
+.nav-btn.active .ico{color:var(--team-accent,#85b9e8)!important}
+.side-bottom{border-top:1px solid #ffffff18!important;color:#91a0a4!important}
+.main{background:transparent!important;padding-top:30px!important}
+.topbar{padding:0 0 18px!important;border-bottom:1px solid #d5d1c8!important;margin-bottom:26px!important}
+.page-heading h1{font-size:clamp(34px,3.8vw,48px)!important;text-transform:uppercase!important;color:#17232a!important;line-height:.98!important}
+.page-heading p{color:#68747b!important;font-size:12px!important}
+.top-chip{background:#faf9f5!important;border:1px solid #d4d0c7!important;border-radius:4px!important;color:#334148!important}
+.top-chip b{color:#17232a!important}
+.primary{background:var(--team-accent,#315f9c)!important;color:#fff!important;border-radius:3px!important;box-shadow:0 7px 20px color-mix(in srgb,var(--team-accent,#315f9c) 22%,transparent)!important;font-weight:900!important;letter-spacing:.045em!important}
+.secondary{background:#e2e8e7!important;border:1px solid #c5d0ce!important;color:#1c3037!important;border-radius:3px!important}
+.ghost{background:transparent!important;border:1px solid #c8c9c4!important;color:#44535a!important;border-radius:3px!important}
+.danger{border-radius:3px!important}
+.panel,.card,.stat-card{background:#faf9f5!important;border:1px solid #d6d2c9!important;border-radius:5px!important;box-shadow:0 9px 27px rgba(20,29,34,.055)!important;color:#17232a!important}
+.panel.pad{padding:20px!important}
+.panel-head{border-bottom:1px solid #e6e2d9!important;padding-bottom:12px!important}
+.panel-head h2,.panel-head h3{font-size:18px!important;color:#1b292f!important}
+.panel-head p,.muted,.stat-foot{color:#68747b!important}
+.stat-card{border-top:3px solid var(--team-accent,#315f9c)!important;padding:18px!important}
+.stat-top{color:#68747b!important;letter-spacing:1.2px!important}
+.stat-value{color:#17232a!important;font-size:36px!important}
+.table-wrap{background:#faf9f5!important;border:1px solid #d6d2c9!important;border-radius:5px!important}
+table th{background:#e9e6de!important;color:#46545a!important}
+table td{border-color:#e8e4dc!important;color:#233139!important}
+.tag,.top-chip,.season-pill{border-radius:3px!important}
+.hero{background:linear-gradient(112deg,color-mix(in srgb,var(--team-accent,#315f9c) 27%,#fff),#f8f6ef 73%)!important;border:1px solid color-mix(in srgb,var(--team-accent,#315f9c) 38%,#d1cdc3)!important;border-left:5px solid var(--team-accent,#315f9c)!important;border-radius:5px!important;padding:26px!important;box-shadow:0 13px 30px rgba(20,29,34,.07)!important}
+.hero:after{content:attr(data-franchise-mark)!important;right:4%!important;top:auto!important;bottom:-.32em!important;font:900 clamp(115px,18vw,230px)/.8 'Barlow Condensed'!important;letter-spacing:-.04em!important;color:var(--team-accent,#315f9c)!important;opacity:.075!important}
+.hero:before{content:"";position:absolute;right:7%;top:12%;width:205px;height:135px;opacity:.13;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 25px,var(--team-accent,#315f9c) 26px 27px),repeating-linear-gradient(90deg,transparent 0 25px,var(--team-accent,#315f9c) 26px 27px);mask-image:radial-gradient(ellipse,#000 20%,transparent 73%)}
+.hero h2{font-size:clamp(34px,4vw,51px)!important;line-height:.96!important;text-transform:uppercase!important;color:#17232a!important;max-width:680px}
+.hero p{color:#526168!important;font-size:12px!important}
+.hero .eyebrow{color:var(--team-accent,#315f9c)!important;font-weight:900!important}
+.hero-score{z-index:2!important}
+.hero-score .score strong{color:#17232a!important}
+.hero-score .score span,.hero-team small{color:#647178!important}
+.hero-team b{color:#17232a!important}
+.team-badge{border-radius:4px!important;background:#fff!important;border:1px solid #d4d0c7!important;box-shadow:0 5px 14px rgba(20,29,34,.08)!important}
+.mini-result{border-color:#e6e2d9!important}
+.coach-tip{border-color:#e3dfd6!important}
+.onboard{background:radial-gradient(circle at 80% 10%,color-mix(in srgb,var(--team-accent,#315f9c) 20%,transparent),transparent 35%),#121a20!important;padding:22px!important}
+.onboard-shell{background:#f4f1e9!important;border:1px solid #d2cec4!important;border-radius:5px!important;box-shadow:0 30px 90px #0007!important;max-width:1240px!important}
+.welcome-stage{background:radial-gradient(ellipse at 82% 30%,color-mix(in srgb,var(--team-accent,#315f9c) 45%,transparent),transparent 38%),linear-gradient(135deg,#202c32,#10191f 70%)!important;border-radius:0!important;min-height:680px!important}
+.welcome-stage:after{font:900 clamp(130px,24vw,310px)/.8 'Barlow Condensed'!important;color:#fff!important;opacity:.045!important}
+.arena-brand strong{font:800 24px 'Barlow Condensed'!important;letter-spacing:.08em!important}
+.arena-mark{border-radius:3px!important;background:var(--team-accent,#315f9c)!important}
+.arena-season,.arena-footer{color:#b7c1c2!important}
+.arena-main h1{font:900 clamp(76px,11vw,145px)/.78 'Barlow Condensed'!important;letter-spacing:-.025em!important}
+.arena-main h1 span{color:var(--team-accent,#85b9e8)!important}
+.arena-copy p{color:#c1cbca!important;font-size:14px!important}
+.arena-scoreboard{background:#0b141a!important;border:1px solid color-mix(in srgb,var(--team-accent,#315f9c) 55%,#26363e)!important;border-radius:3px!important}
+.arena-scoreboard b{font:900 48px 'Barlow Condensed'!important;color:var(--team-accent,#85b9e8)!important}
+.arena-ball{filter:drop-shadow(0 22px 33px #0009)!important}
+.wizard-stage{background:#f4f1e9!important}
+.wizard-header{border-color:#d7d2c8!important}
+.onboard-top{border-color:#d7d2c8!important}
+.onboard-top h1{font:900 clamp(38px,5vw,62px)/.9 'Barlow Condensed'!important;text-transform:uppercase!important;color:#17232a!important}
+.onboard-top p{color:#68747b!important}
+.onboard-body{background:#faf9f5!important;border:1px solid #d8d3c9!important;padding:23px!important}
+.panel-head p{color:#68747b!important}
+.team-picker{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:9px!important}
+.pick-team{position:relative!important;overflow:hidden!important;background:#f3f0e9!important;border:1px solid #d8d3c9!important;border-radius:4px!important;color:#17232a!important;padding:12px 8px!important;min-height:76px!important}
+.pick-team:before{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:4px!important;background:var(--card-accent,var(--team-accent))!important;opacity:.85!important}
+.pick-team:hover{background:#fff!important;border-color:var(--card-accent,var(--team-accent))!important;transform:translateY(-2px)!important}
+.pick-team.selected{background:#fff!important;border-color:var(--card-accent,var(--team-accent))!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--card-accent,var(--team-accent)) 30%,transparent)!important}
+.pick-team b{font:800 13px 'Barlow Condensed'!important;font-size:14px!important;text-transform:uppercase!important;color:#17232a!important;position:relative!important}
+.pick-team .team-badge{background:#fff!important}
+.onboard-controls{border-top:1px solid #e2ded5!important;padding-top:16px!important}
+.difficulty button{background:#eeebe3!important;border:1px solid #d2cec4!important;border-radius:3px!important;color:#46545a!important}
+.difficulty button.active{background:#17232a!important;color:#fff!important;border-color:#17232a!important}
+.setup-option label{color:#26343a!important}
+.setup-option small{color:#6b777d!important}
+.setup-option,.career-custom-grid{background:#fff!important;border-color:#ddd8ce!important;border-radius:4px!important}
+.franchise-identity{background:linear-gradient(110deg,color-mix(in srgb,var(--team-accent) 12%,#fff),#fff 72%)!important;border:1px solid color-mix(in srgb,var(--team-accent) 42%,#d4d0c7)!important;border-left:5px solid var(--team-accent)!important;border-radius:4px!important}
+.franchise-identity strong{font:900 29px 'Barlow Condensed'!important;color:#17232a!important}
+.franchise-identity small,.franchise-identity p{color:#526168!important}
+.franchise-identity .identity-tag{background:var(--team-accent)!important;color:#fff!important;border-radius:2px!important}
+body[data-franchise-type="legacy"]{--team-glow:rgba(181,137,64,.18)}
+body[data-franchise-type="big-city"]{--team-glow:rgba(63,132,195,.18)}
+body[data-franchise-type="young-core"]{--team-glow:rgba(49,151,117,.18)}
+body[data-franchise-type="contender"]{--team-glow:rgba(181,144,61,.18)}
+body[data-franchise-type="grit"]{--team-glow:rgba(186,79,61,.18)}
+body[data-franchise-type="rebuild"]{--team-glow:rgba(105,123,141,.18)}
+@media(max-width:900px){.app{grid-template-columns:1fr!important}.sidebar{height:auto!important;position:relative!important}.main{padding:20px 14px 45px!important}.team-picker{grid-template-columns:repeat(3,minmax(0,1fr))!important}.hero{align-items:flex-start!important;flex-direction:column!important}}
+@media(max-width:540px){.team-picker{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hero{padding:18px!important}.hero-score{gap:10px!important}.hero-score .score strong{font-size:23px!important}}
+</style>
 </head>
 <body>
 <div class="onboard" id="onboard">
