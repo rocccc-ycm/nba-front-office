@@ -40,21 +40,40 @@ function assert(condition, message, details) {
       const css = document.querySelector('#fo-design-system-2027');
       const script = document.querySelector('#fo-audit-fixes-2027');
       const reg = await navigator.serviceWorker.getRegistration();
-      let cachedCss = false, cachedAudit = false, cacheName = null;
-      if (reg) {
-        await Promise.race([navigator.serviceWorker.ready, new Promise(resolve => setTimeout(resolve, 8000))]);
-        const keys = await caches.keys();
-        cacheName = keys.find(k => k.includes('v17-audit-courtside')) || null;
-        if (cacheName) {
-          const cache = await caches.open(cacheName);
-          cachedCss = !!(await cache.match(new URL('courtside-2027.css?v=3', location.href).href));
-          cachedAudit = !!(await cache.match(new URL('audit-fixes-2027.js?v=3', location.href).href));
+      const workerInfo = () => ({
+        installing: reg?.installing ? {state:reg.installing.state,url:reg.installing.scriptURL} : null,
+        waiting: reg?.waiting ? {state:reg.waiting.state,url:reg.waiting.scriptURL} : null,
+        active: reg?.active ? {state:reg.active.state,url:reg.active.scriptURL} : null,
+        controller: navigator.serviceWorker.controller?.scriptURL || null
+      });
+      const assetPaths = ['./sw.js','./manifest.webmanifest','./icons/icon.svg','./nba_schedule_2026_27.js','./courtside-2027.css?v=3','./audit-fixes-2027.js?v=3'];
+      const responses = await Promise.all(assetPaths.map(async path => {
+        try {
+          const response = await fetch(path,{cache:'no-store'});
+          return {path,status:response.status,ok:response.ok,type:response.headers.get('content-type')};
+        } catch(error) { return {path,error:String(error)}; }
+      }));
+      let cachedCss=false,cachedAudit=false,cacheName=null;
+      let cacheKeys=await caches.keys();
+      if(reg){
+        await Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,15000))]);
+        for(let attempt=0;attempt<20;attempt++){
+          cacheKeys=await caches.keys();
+          cacheName=cacheKeys.find(k=>k.includes('v17-audit-courtside'))||null;
+          if(cacheName)break;
+          await new Promise(resolve=>setTimeout(resolve,400));
+        }
+        if(cacheName){
+          const cache=await caches.open(cacheName);
+          cachedCss=!!(await cache.match(new URL('courtside-2027.css?v=3',location.href).href));
+          cachedAudit=!!(await cache.match(new URL('audit-fixes-2027.js?v=3',location.href).href));
         }
       }
       return {
-        cssInHead: !!css && css.parentElement === document.head && !!css.sheet,
-        auditLoaded: !!script && script.src.includes('audit-fixes-2027.js'),
-        registered: !!reg, cacheName, cachedCss, cachedAudit
+        cssInHead:!!css&&css.parentElement===document.head&&!!css.sheet,
+        auditLoaded:!!script&&script.src.includes('audit-fixes-2027.js'),
+        registered:!!reg,cacheName,cacheKeys, cachedCss,cachedAudit,
+        worker:workerInfo(),responses
       };
     });
     assert(assetCheck.cssInHead && assetCheck.auditLoaded, 'The final design/audit assets are not loaded correctly.', assetCheck);
