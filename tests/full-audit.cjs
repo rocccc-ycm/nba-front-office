@@ -27,11 +27,11 @@ function assert(condition, message, details) {
       if (reg) {
         await Promise.race([navigator.serviceWorker.ready, new Promise(resolve => setTimeout(resolve, 8000))]);
         const keys = await caches.keys();
-        cacheName = keys.find(k => k.includes('v14-audit-courtside')) || null;
+        cacheName = keys.find(k => k.includes('v15-audit-courtside')) || null;
         if (cacheName) {
           const cache = await caches.open(cacheName);
-          cachedCss = !!(await cache.match(new URL('courtside-2027.css?v=2', location.href).href));
-          cachedAudit = !!(await cache.match(new URL('audit-fixes-2027.js?v=1', location.href).href));
+          cachedCss = !!(await cache.match(new URL('courtside-2027.css?v=3', location.href).href));
+          cachedAudit = !!(await cache.match(new URL('audit-fixes-2027.js?v=2', location.href).href));
         }
       }
       return {
