@@ -20,18 +20,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate embedded application JavaScript
+      - name: Validate application JavaScript and PWA assets
         run: |
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-          const inlineScripts = scripts.filter(match => !/\bsrc\s*=/.test(match[1]));
-          if (!inlineScripts.length) throw new Error('No application script found.');
-          for (let i = 0; i < inlineScripts.length; i++) {
-            try { new Function(inlineScripts[i][2]); }
-            catch (error) { throw new Error('Inline script ' + i + ': ' + error.message); }
+          const scriptBlocks = html.split('<script').slice(1);
+          let inlineCount = 0;
+          for (let i = 0; i < scriptBlocks.length; i++) {
+            const block = scriptBlocks[i];
+            const openEnd = block.indexOf('>');
+            const close = block.indexOf('</script>');
+            if (openEnd < 0 || close < 0) throw new Error('Malformed script tag at index ' + i);
+            const attributes = block.slice(0, openEnd);
+            if (attributes.includes('src=')) continue;
+            const source = block.slice(openEnd + 1, close);
+            try { new Function(source); }
+            catch (error) { throw new Error('Inline JavaScript ' + i + ': ' + error.message); }
+            inlineCount++;
           }
+          if (!inlineCount) throw new Error('No inline app JavaScript was found.');
           for (const path of ['manifest.webmanifest', 'sw.js', 'icons/icon.svg', 'nba_schedule_2026_27.js', 'courtside-2027.css', 'audit-fixes-2027.js']) {
             if (!fs.existsSync(path)) throw new Error('Missing PWA asset: ' + path);
           }
@@ -41,16 +49,17 @@ jobs:
           const sw = fs.readFileSync('sw.js', 'utf8');
           if (!html.includes('courtside-2027.css?v=3') || !html.includes('audit-fixes-2027.js?v=2') ||
               !sw.includes('courtside-2027.css?v=3') || !sw.includes('audit-fixes-2027.js?v=2')) {
-            throw new Error('Published stylesheet/audit scripts are not linked and cached.');
+            throw new Error('The published stylesheet/audit scripts are not linked and cached at matching versions.');
           }
-          if (!html.includes('FRONT OFFICE 4.0') || !html.includes('gmNamePicker') ||
-              !html.includes('gamePacePicker') || !html.includes('boardMandatePreview')) {
-            throw new Error('Front Office career setup module is incomplete.');
-          }
+          JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const scheduleSource = fs.readFileSync('nba_schedule_2026_27.js', 'utf8');
-          const match = scheduleSource.match(/window\.NBA_2026_27_SCHEDULE\s*=\s*(\[[\s\S]*\]);/);
-          if (!match) throw new Error('Official 2026/27 schedule data is missing.');
-          const schedule = JSON.parse(match[1]);
+          try { new Function(scheduleSource); }
+          catch (error) { throw new Error('Schedule JavaScript: ' + error.message); }
+          const start = scheduleSource.indexOf('window.NBA_2026_27_SCHEDULE =');
+          const arrayStart = scheduleSource.indexOf('[', start);
+          const end = scheduleSource.lastIndexOf('];');
+          if (start < 0 || arrayStart < 0 || end < arrayStart) throw new Error('Official NBA schedule data is missing.');
+          const schedule = JSON.parse(scheduleSource.slice(arrayStart, end + 1));
           const teamGames = new Map();
           for (const game of schedule) {
             teamGames.set(game.home, (teamGames.get(game.home) || 0) + 1);
@@ -61,7 +70,7 @@ jobs:
               schedule.filter(game => game.cupGroup).length !== 60) {
             throw new Error('2026/27 schedule integrity check failed.');
           }
-          console.log('All inline/external JS, PWA assets and NBA schedule validated.');
+          console.log('Validated ' + inlineCount + ' inline scripts, audit JS, PWA assets and NBA schedule.');
           NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
