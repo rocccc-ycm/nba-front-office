@@ -13,10 +13,17 @@ function assert(condition, message, details) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     page.addInitScript(() => {
       window.__foAuditWindowErrors = [];
+      window.__foAuditLastClick = null;
+      document.addEventListener('click', event => {
+        const node = event.target?.closest?.('button,a,[onclick]') || event.target;
+        window.__foAuditLastClick = node ? { tag: node.tagName, id: node.id, className: String(node.className || ''), text: (node.innerText || '').slice(0,100), onclick: node.getAttribute?.('onclick') } : null;
+      }, true);
       window.addEventListener('error', event => window.__foAuditWindowErrors.push({
         message: event.message, filename: event.filename, line: event.lineno, column: event.colno,
         target: event.target?.tagName, targetId: event.target?.id,
         targetClass: typeof event.target?.className === 'string' ? event.target.className : '',
+        activeElement: document.activeElement ? document.activeElement.outerHTML.slice(0,700) : '',
+        lastClick: window.__foAuditLastClick,
         stack: event.error?.stack || ''
       }));
     });
@@ -320,6 +327,19 @@ function assert(condition, message, details) {
     // Reload and resume verifies that the repaired state survives an actual browser restart.
     await page.reload({ waitUntil: 'networkidle', timeout: 90000 });
     await page.waitForFunction(() => !!document.querySelector('#welcomeContinueBtn'), null, {timeout:15000});
+
+    const handlersAfterReload = await page.evaluate(() => {
+      const bad = [];
+      document.querySelectorAll('[onclick],[onchange],[oninput],[onerror]').forEach((node,index) => {
+        for (const attr of ['onclick','onchange','oninput','onerror']) {
+          const source=node.getAttribute(attr); if(!source)continue;
+          try { new Function('event',source); }
+          catch(error){bad.push({index,attr,id:node.id,className:String(node.className||''),text:(node.innerText||'').slice(0,80),source:source.slice(0,600),error:error.message});}
+        }
+      });
+      return {bad,lastClick:window.__foAuditLastClick,windowErrors:window.__foAuditWindowErrors||[]};
+    });
+
     await page.locator('#welcomeContinueBtn').click();
     await page.locator('#foConsole:not(.fo8-hidden)').waitFor({timeout:15000});
     const restored = await page.evaluate(() => ({
@@ -339,20 +359,19 @@ function assert(condition, message, details) {
 
     const runtimeDiagnostics = await page.evaluate(() => {
       const badHandlers = [];
-      document.querySelectorAll('[onclick]').forEach((node, index) => {
-        const source = node.getAttribute('onclick') || '';
-        try { new Function('event', source); }
-        catch (error) {
-          badHandlers.push({ index, tag: node.tagName, id: node.id, className: String(node.className || ''),
-            text: (node.innerText || '').slice(0,90), source: source.slice(0,500), error: error.message });
+      document.querySelectorAll('[onclick],[onchange],[oninput],[onerror]').forEach((node, index) => {
+        for (const attr of ['onclick','onchange','oninput','onerror']) {
+          const source = node.getAttribute(attr); if (!source) continue;
+          try { new Function('event', source); }
+          catch (error) { badHandlers.push({ index, attr, tag: node.tagName, id: node.id, className: String(node.className || ''), text: (node.innerText || '').slice(0,90), source: source.slice(0,500), error: error.message }); }
         }
       });
-      return { windowErrors: window.__foAuditWindowErrors || [], badHandlers };
+      return { windowErrors: window.__foAuditWindowErrors || [], badHandlers, lastClick: window.__foAuditLastClick } ;
     });
     if (errors.length || runtimeDiagnostics.windowErrors.length || runtimeDiagnostics.badHandlers.length)
       throw new Error('Browser runtime diagnostics at ' + auditStage + ': ' +
         JSON.stringify({ errors: errors.slice(0,30), windowErrors: runtimeDiagnostics.windowErrors.slice(0,30),
-          badHandlers: runtimeDiagnostics.badHandlers.slice(0,30) }));
+          badHandlers: runtimeDiagnostics.badHandlers.slice(0,30), lastClick: runtimeDiagnostics.lastClick }));
 
     if (consoleErrors.some(x => !/favicon|net::ERR_ABORTED/i.test(x)))
       throw new Error('Browser console errors: ' + consoleErrors.join(' | '));
