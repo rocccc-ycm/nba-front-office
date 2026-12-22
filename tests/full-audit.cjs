@@ -8,9 +8,19 @@ function assert(condition, message, details) {
   const browser = await chromium.launch({ headless: true });
   const errors = [];
   const consoleErrors = [];
+  let auditStage = 'initial load';
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-    page.on('pageerror', error => errors.push({ message: error.message, stack: error.stack, url: page.url() }));
+    page.addInitScript(() => {
+      window.__foAuditWindowErrors = [];
+      window.addEventListener('error', event => window.__foAuditWindowErrors.push({
+        message: event.message, filename: event.filename, line: event.lineno, column: event.colno,
+        target: event.target?.tagName, targetId: event.target?.id,
+        targetClass: typeof event.target?.className === 'string' ? event.target.className : '',
+        stack: event.error?.stack || ''
+      }));
+    });
+    page.on('pageerror', error => errors.push({ message: error.message, stack: error.stack, stage: auditStage, url: page.url() }));
     page.on('console', message => {
       if (message.type() === 'error') consoleErrors.push(message.text());
     });
@@ -44,6 +54,7 @@ function assert(condition, message, details) {
     assert(assetCheck.registered && assetCheck.cacheName && assetCheck.cachedCss && assetCheck.cachedAudit,
       'The installed app cache is missing the new CSS or audit JavaScript.', assetCheck);
 
+    auditStage = 'onboarding';
     // Normal onboarding.
     await page.locator('#welcomeNewBtn').click();
     await page.locator('#teamStep:not(.hidden)').waitFor();
@@ -55,6 +66,7 @@ function assert(condition, message, details) {
     await page.locator('#foConsole:not(.fo8-hidden)').waitFor({ timeout: 10000 });
     await page.waitForFunction(() => document.querySelector('#foRailTeam')?.textContent.trim() === 'BOSTON CELTICS');
 
+    auditStage = 'section navigation';
     // Every primary section must render, not merely respond to a click.
     const sections = ['dashboard','roster','coaching','schedule','standings','trades','freeagency','draft','picks','statistics','awards'];
     for (const section of sections) {
@@ -64,6 +76,7 @@ function assert(condition, message, details) {
       assert(text.trim().length > 15, 'Section rendered empty: ' + section);
     }
 
+    auditStage = 'rotation save';
     // Rotation: a stale player key must not poison the visible 240-minute total.
     await page.locator('.fo-top-nav [data-fo-nav="roster"]').click();
     await page.locator('.roster-subnav button').nth(1).click();
@@ -83,6 +96,7 @@ function assert(condition, message, details) {
     assert(rotation.total === 240 && rotation.active >= 5 && rotation.stale.length === 0 && rotation.maximum <= 48,
       'Rotation save left orphaned minutes or violated 240:00.', rotation);
 
+    auditStage = 'release and re-sign';
     // Release and re-sign a player; lineup and minutes must stay roster-safe.
     const rosterMutation = await page.evaluate(() => {
       const team = me();
@@ -108,6 +122,7 @@ function assert(condition, message, details) {
       rosterMutation.rotationTotal === 240 && rosterMutation.rotationStale.length === 0,
       'Release/sign broke roster or rotation integrity.', rosterMutation);
 
+    auditStage = 'trade offer generation';
     // Stress the trade generator with a roster that has no eligible user asset.
     const tradeGuard = await page.evaluate(() => {
       const players = me().players, originals = players.map(p => [p.id, p.ovr]);
@@ -120,6 +135,7 @@ function assert(condition, message, details) {
     });
     assert(!tradeGuard.thrown, 'Trade offer generation crashed on an empty eligible-player pool.', tradeGuard);
 
+    auditStage = 'game room';
     // Simulate a user game and exercise pause, timeout, resume and final-box-score controls.
     await page.locator('.fo-top-nav [data-fo-nav="dashboard"]').click();
     await page.locator('#foAdvance').click();
@@ -150,6 +166,7 @@ function assert(condition, message, details) {
     await page.locator('.fo7-exit').click();
     await page.locator('#section-dashboard.active').waitFor();
 
+    auditStage = 'full regular season';
     // Complete the official 2026/27 fixture list, including dynamically-added Cup rounds.
     const seasonAudit = await page.evaluate(() => {
       fo5ProcessUntilDate('2027-05-01');
@@ -180,6 +197,7 @@ function assert(condition, message, details) {
     assert(seasonAudit.savedChars > 0 && seasonAudit.savedChars < 2500000,
       'Career save is missing or still too large after compaction.', seasonAudit);
 
+    auditStage = 'play-in and playoffs';
     // Play-In: verify three one-game fixtures per conference and correct participants.
     const playoffAudit = await page.evaluate(() => {
       runPlayoffs();
@@ -204,6 +222,7 @@ function assert(condition, message, details) {
       playoffAudit.conferences.West.correctEighth,
       'Play-In bracket is not the correct three-game format.', playoffAudit);
 
+    auditStage = 'draft pick trade';
     // Transfer a 2027 second-round pick in a real trade and ensure the draft order follows it.
     const pickTrade = await page.evaluate(() => {
       state.difficulty = 'Easy';
@@ -236,6 +255,7 @@ function assert(condition, message, details) {
     assert(pickTrade.completed && pickTrade.actualOwner === pickTrade.expectedOwner,
       'A traded draft pick did not change its draft owner.', pickTrade);
 
+    auditStage = '60-pick draft';
     // Run all 60 picks. Each pick asset must be consumed exactly once.
     const draftAudit = await page.evaluate(() => {
       state.draftMode = 'normal';
@@ -265,6 +285,7 @@ function assert(condition, message, details) {
       draftAudit.remaining === 0 && draftAudit.userRoster >= 10 && draftAudit.userRoster <= 15,
       'Draft did not consume the 60 traded/owned pick assets correctly.', draftAudit);
 
+    auditStage = 'season rollover';
     // Start the following season; its calendar must use 2027/28 dates, 82 games per club,
     // a valid rotation and no retired/departed player IDs.
     const nextSeasonAudit = await page.evaluate(() => {
@@ -295,6 +316,7 @@ function assert(condition, message, details) {
     const saveLength = await page.evaluate(() => localStorage.getItem('nbaFrontOfficeSaveV1')?.length || 0);
     assert(saveLength > 0 && saveLength < 2500000, 'Save did not persist within storage limits.', {saveLength});
 
+    auditStage = 'reload and resume saved career';
     // Reload and resume verifies that the repaired state survives an actual browser restart.
     await page.reload({ waitUntil: 'networkidle', timeout: 90000 });
     await page.waitForFunction(() => !!document.querySelector('#welcomeContinueBtn'), null, {timeout:15000});
@@ -315,7 +337,23 @@ function assert(condition, message, details) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);
     assert(!overflow, 'Mobile layout overflows horizontally after the full career flow.');
 
-    if (errors.length) throw new Error('Browser runtime errors: ' + JSON.stringify(errors.slice(0,30)));
+    const runtimeDiagnostics = await page.evaluate(() => {
+      const badHandlers = [];
+      document.querySelectorAll('[onclick]').forEach((node, index) => {
+        const source = node.getAttribute('onclick') || '';
+        try { new Function('event', source); }
+        catch (error) {
+          badHandlers.push({ index, tag: node.tagName, id: node.id, className: String(node.className || ''),
+            text: (node.innerText || '').slice(0,90), source: source.slice(0,500), error: error.message });
+        }
+      });
+      return { windowErrors: window.__foAuditWindowErrors || [], badHandlers };
+    });
+    if (errors.length || runtimeDiagnostics.windowErrors.length || runtimeDiagnostics.badHandlers.length)
+      throw new Error('Browser runtime diagnostics at ' + auditStage + ': ' +
+        JSON.stringify({ errors: errors.slice(0,30), windowErrors: runtimeDiagnostics.windowErrors.slice(0,30),
+          badHandlers: runtimeDiagnostics.badHandlers.slice(0,30) }));
+
     if (consoleErrors.some(x => !/favicon|net::ERR_ABORTED/i.test(x)))
       throw new Error('Browser console errors: ' + consoleErrors.join(' | '));
     console.log('PASS: PWA cache; all sections; 240-minute rotation; release/sign; trade guard; game controls/box score; 82-game season; Cup; Play-In; traded draft picks; 2027/28 schedule; save/reload; mobile layout.');
