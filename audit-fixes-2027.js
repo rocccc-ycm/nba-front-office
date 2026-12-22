@@ -69,21 +69,54 @@ function foAuditEnsurePickMetadata(){
  }));
 }
 function foAuditEnsurePickAssets(year){
- foAuditEnsurePickMetadata();
  const teams=state.teams;
+ teams.forEach(holder=>(holder.picks||[]).forEach(p=>{p.owner=holder.id;}));
  teams.forEach(origin=>{
   [1,2].forEach(round=>{
-   const matches=teams.flatMap(holder=>(holder.picks||[]).map((pick,index)=>({holder,pick,index})))
-    .filter(x=>Number(x.pick.year)===Number(year)&&Number(x.pick.round)===round&&
-      (x.pick.originalOwner||x.pick.owner||x.holder.id)===origin.id);
-   if(!matches.length){
+   const tagged=teams.flatMap(holder=>(holder.picks||[]).map(pick=>({holder,pick})))
+    .filter(x=>Number(x.pick.year)===Number(year)&&Number(x.pick.round)===round&&x.pick.originalOwner===origin.id);
+   if(tagged.length){
+    tagged.slice(1).forEach(x=>x.holder.picks.splice(x.holder.picks.indexOf(x.pick),1));
+    teams.forEach(holder=>(holder.picks||[]).slice().forEach(p=>{
+     if(Number(p.year)===Number(year)&&Number(p.round)===round&&!p.originalOwner&&holder.id===origin.id){
+      holder.picks.splice(holder.picks.indexOf(p),1);
+     }
+    }));
+    return;
+   }
+   const untagged=teams.flatMap(holder=>(holder.picks||[]).map(pick=>({holder,pick})))
+    .filter(x=>Number(x.pick.year)===Number(year)&&Number(x.pick.round)===round&&!x.pick.originalOwner&&x.holder.id===origin.id);
+   if(untagged.length){
+    untagged[0].pick.originalOwner=origin.id;
+    untagged.slice(1).forEach(x=>x.holder.picks.splice(x.holder.picks.indexOf(x.pick),1));
+   }else{
     origin.picks.push({year:Number(year),round,owner:origin.id,originalOwner:origin.id});
-   }else if(matches.length>1){
-    matches.slice(1).forEach(x=>x.holder.picks.splice(x.holder.picks.indexOf(x.pick),1));
    }
   });
  });
 }
+function foAuditNormalizeScheduleDates(){
+ if(!state||Number(state.season)<=2026||!Array.isArray(state.games)||!state.games.length)return;
+ const oldBase=Date.parse('2026-10-20T00:00:00Z');
+ const newBase=`${state.season}-10-20`;
+ if(!state.games.some(g=>String(g.date||'').startsWith('2026-')))return;
+ state.games.forEach(g=>{
+  const oldDate=Date.parse(String(g.date)+'T00:00:00Z');
+  if(!Number.isFinite(oldDate))return;
+  const offset=Math.round((oldDate-oldBase)/86400000);
+  g.date=addDays(newBase,offset);
+ });
+ state.games.sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
+ state.scheduleVersion='season-'+state.season+'-date-migrated-v1';
+}
+const foAuditOriginalGenerateCalendar=generateCalendar;
+generateCalendar=function(){
+ foAuditOriginalGenerateCalendar();
+ if(Number(state?.season)!==2026){
+  foAuditNormalizeScheduleDates();
+  if(state)state.scheduleVersion='season-'+state.season+'-generated-v1';
+ }
+};
 function foAuditDraftPickAssets(year){
  foAuditEnsurePickAssets(year);
  const worstToBest=standings().slice().reverse();
@@ -234,6 +267,8 @@ startNextSeason=function(){
  const previousSeason=state?.season;
  foAuditOriginalStartNextSeason();
  if(state&&state.season!==previousSeason){
+  foAuditNormalizeScheduleDates();
+  foAuditNormalizeScheduleDates();
   foAuditEnsurePickAssets(state.season+1);
   foAuditNormalizeUserControls();
   saveState();renderAll();
@@ -258,7 +293,7 @@ function foAuditCompactCareer(){
 }
 const foAuditOriginalSaveState=saveState;
 saveState=function(){
- if(state){foAuditEnsurePickMetadata();foAuditCompactCareer();}
+ if(state){foAuditCompactCareer();}
  foAuditOriginalSaveState();
 };
 const foAuditOriginalLoadState=loadState;
