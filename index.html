@@ -2260,7 +2260,7 @@ badge=function(t,size){
  const nba='https://cdn.nba.com/logos/nba/'+t.logo+'/primary/L/logo.svg';
  const src='https://a.espncdn.com/i/teamlogos/nba/500/'+code+'.png';
  const alt=String(t.name||t.id).replace(/"/g,'');
- return '<div class="team-badge '+(size||'')+'" title="'+alt+'" style="background:#fff"><img loading="lazy" referrerpolicy="no-referrer" src="'+src+'" alt="'+alt+' logo" onerror="if(this.dataset.fallback===undefined){this.dataset.fallback=1;this.src=\''+nba+'\'}else{this.remove();this.parentElement.textContent=\''+t.id+'\'}}"></div>';
+ return '<div class="team-badge '+(size||'')+'" title="'+alt+'" style="background:#fff"><img loading="lazy" referrerpolicy="no-referrer" src="'+src+'" alt="'+alt+' logo" onerror="if(this.dataset.fallback===undefined){this.dataset.fallback=1;this.src=\''+nba+'\'}else{this.remove();this.parentElement.textContent=\''+t.id+'\'}"></div>';
 };
 function fo5SetLogo(el,t){
  if(!el||!t)return;
