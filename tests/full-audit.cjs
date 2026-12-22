@@ -44,7 +44,7 @@ function assert(condition, message, details) {
       if (reg) {
         await Promise.race([navigator.serviceWorker.ready, new Promise(resolve => setTimeout(resolve, 8000))]);
         const keys = await caches.keys();
-        cacheName = keys.find(k => k.includes('v16-audit-courtside')) || null;
+        cacheName = keys.find(k => k.includes('v17-audit-courtside')) || null;
         if (cacheName) {
           const cache = await caches.open(cacheName);
           cachedCss = !!(await cache.match(new URL('courtside-2027.css?v=3', location.href).href));
