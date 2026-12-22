@@ -333,6 +333,34 @@ if(state){
  saveState();
 }
 
+/* Restore the saved-career resume action removed when the new v3 cover replaced its HTML. */
+(function foAuditRestoreContinueButton(){
+ const stage=document.getElementById('welcomeStep');
+ const start=document.getElementById('welcomeNewBtn');
+ if(!stage||!start||document.getElementById('welcomeContinueBtn'))return;
+ const button=document.createElement('button');
+ button.type='button';
+ button.id='welcomeContinueBtn';
+ button.className='fo-v3-continue';
+ button.textContent='CONTINUE SAVED CAREER →';
+ button.hidden=!state;
+ button.addEventListener('click',function(){
+  if(!state)return;
+  if(typeof resumeCareer==='function')resumeCareer();
+ });
+ start.insertAdjacentElement('afterend',button);
+ const style=document.createElement('style');
+ style.id='fo-audit-continue-style';
+ style.textContent=[
+  '#onboard .fo-v3-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}',
+  '#onboard .fo-v3-continue{min-height:52px;padding:0 17px;background:transparent;border:1px solid #7d867b;color:#3e4941;font-size:9px;font-weight:950;letter-spacing:1.2px;cursor:pointer}',
+  '#onboard .fo-v3-continue:hover{background:#e8e1d3;border-color:#26342b}',
+  '#onboard .fo-v3-continue[hidden]{display:none!important}',
+  '@media(max-width:700px){#onboard .fo-v3-actions{align-items:stretch;flex-direction:column}#onboard .fo-v3-continue{width:100%}}'
+ ].join('');
+ document.head.appendChild(style);
+})();
+
 window.FO_AUDIT_2027={
  simPlayInGame,
  buildDraftPickAssets:year=>foAuditDraftPickAssets(year||state.season+1),
