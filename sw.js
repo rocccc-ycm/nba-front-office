@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nba-front-office-2026-27-v16-audit-courtside';
+const CACHE_NAME = 'nba-front-office-2026-27-v17-audit-courtside';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './nba_schedule_2026_27.js', './courtside-2027.css?v=3', './audit-fixes-2027.js?v=3'];
 
 self.addEventListener('install', event => {
