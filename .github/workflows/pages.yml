@@ -39,7 +39,7 @@ jobs:
           try { new Function(auditJs); }
           catch (error) { throw new Error('Audit fixes JavaScript: ' + error.message); }
           const sw = fs.readFileSync('sw.js', 'utf8');
-          if (!html.includes('courtside-2027.css?v=2') || !html.includes('audit-fixes-2027.js?v=1') ||
+          if (!html.includes('courtside-2027.css?v=3') || !html.includes('audit-fixes-2027.js?v=2') ||
               !sw.includes('courtside-2027.css?v=2') || !sw.includes('audit-fixes-2027.js?v=1')) {
             throw new Error('Published stylesheet/audit scripts are not linked and cached.');
           }
