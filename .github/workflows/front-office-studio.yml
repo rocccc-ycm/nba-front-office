@@ -1,0 +1,44 @@
+name: Front Office Studio browser checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  studio-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate standalone application
+        run: |
+          node --check front-office-studio/studio.js
+          node -e "JSON.parse(require('fs').readFileSync('front-office-studio/manifest.webmanifest','utf8'))"
+          test -f front-office-studio/index.html
+          test -f front-office-studio/studio.css
+          test -f tests/front-office-studio-smoke.cjs
+      - name: Install browser test runner
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Wait for Front Office Studio deployment
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          for i in $(seq 1 36); do
+            if curl -fsS "https://rocccc-ycm.github.io/nba-front-office/front-office-studio/?e2e=${SHA}" | grep -q "Front Office Studio"; then
+              echo "Front Office Studio route is published."
+              curl -fsS "https://rocccc-ycm.github.io/nba-front-office/front-office-studio/studio.js?v=1" | grep -q "front-office-studio-save-v1"
+              curl -fsS "https://rocccc-ycm.github.io/nba-front-office/front-office-studio/studio.css?v=1" | grep -q -- "--paper"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Timed out waiting for Front Office Studio deployment." >&2
+          exit 1
+      - name: Exercise Front Office Studio in Chromium
+        run: node tests/front-office-studio-smoke.cjs
