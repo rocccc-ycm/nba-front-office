@@ -25,14 +25,23 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const start = html.indexOf('<script>');
-          const end = html.indexOf('</script>', start);
-          if (start < 0 || end <= start) throw new Error('No application script found.');
-          const source = html.slice(start + '<script>'.length, end);
-          try { new Function(source); }
-          catch (error) { throw new Error('Application JavaScript: ' + error.message); }
-          for (const path of ['manifest.webmanifest', 'sw.js', 'icons/icon.svg', 'nba_schedule_2026_27.js']) {
+          const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+          const inlineScripts = scripts.filter(match => !/\\bsrc\\s*=/.test(match[1]));
+          if (!inlineScripts.length) throw new Error('No application script found.');
+          for (let i = 0; i < inlineScripts.length; i++) {
+            try { new Function(inlineScripts[i][2]); }
+            catch (error) { throw new Error('Inline script ' + i + ': ' + error.message); }
+          }
+          for (const path of ['manifest.webmanifest', 'sw.js', 'icons/icon.svg', 'nba_schedule_2026_27.js', 'courtside-2027.css', 'audit-fixes-2027.js']) {
             if (!fs.existsSync(path)) throw new Error('Missing PWA asset: ' + path);
+          }
+          const auditJs = fs.readFileSync('audit-fixes-2027.js', 'utf8');
+          try { new Function(auditJs); }
+          catch (error) { throw new Error('Audit fixes JavaScript: ' + error.message); }
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          if (!html.includes('courtside-2027.css?v=2') || !html.includes('audit-fixes-2027.js?v=1') ||
+              !sw.includes('courtside-2027.css?v=2') || !sw.includes('audit-fixes-2027.js?v=1')) {
+            throw new Error('Published stylesheet/audit scripts are not linked and cached.');
           }
           if (!html.includes('FRONT OFFICE 4.0') || !html.includes('gmNamePicker') ||
               !html.includes('gamePacePicker') || !html.includes('boardMandatePreview')) {
@@ -52,7 +61,7 @@ jobs:
               schedule.filter(game => game.cupGroup).length !== 60) {
             throw new Error('2026/27 schedule integrity check failed.');
           }
-          console.log('Application JS, PWA assets and NBA schedule validated.');
+          console.log('All inline/external JS, PWA assets and NBA schedule validated.');
           NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
