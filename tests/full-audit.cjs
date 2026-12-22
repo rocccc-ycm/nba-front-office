@@ -121,7 +121,7 @@ function assert(condition, message, details) {
     assert(!tradeGuard.thrown, 'Trade offer generation crashed on an empty eligible-player pool.', tradeGuard);
 
     // Simulate a user game and exercise pause, timeout, resume and final-box-score controls.
-    await page.locator('#fo-top-nav [data-fo-nav="dashboard"]').click();
+    await page.locator('.fo-top-nav [data-fo-nav="dashboard"]').click();
     await page.locator('#foAdvance').click();
     await page.locator('.fo7-room').waitFor({ timeout: 15000 });
     const boxScore = await page.evaluate(() => {
