@@ -10,7 +10,7 @@ function assert(condition, message, details) {
   const consoleErrors = [];
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => errors.push({ message: error.message, stack: error.stack, url: page.url() }));
     page.on('console', message => {
       if (message.type() === 'error') consoleErrors.push(message.text());
     });
@@ -315,7 +315,7 @@ function assert(condition, message, details) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);
     assert(!overflow, 'Mobile layout overflows horizontally after the full career flow.');
 
-    if (errors.length) throw new Error('Browser runtime errors: ' + errors.join(' | '));
+    if (errors.length) throw new Error('Browser runtime errors: ' + JSON.stringify(errors.slice(0,30)));
     if (consoleErrors.some(x => !/favicon|net::ERR_ABORTED/i.test(x)))
       throw new Error('Browser console errors: ' + consoleErrors.join(' | '));
     console.log('PASS: PWA cache; all sections; 240-minute rotation; release/sign; trade guard; game controls/box score; 82-game season; Cup; Play-In; traded draft picks; 2027/28 schedule; save/reload; mobile layout.');
