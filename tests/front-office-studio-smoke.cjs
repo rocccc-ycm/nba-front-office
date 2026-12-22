@@ -29,7 +29,9 @@ const { chromium } = require('playwright');
 
     await page.locator('[data-page="draft"]').click();
     await page.locator('[data-action="draft"]').first().click();
-    assert.equal(await page.locator('.draft-grid').count(), 0, 'Draft action should return to dashboard');
+    assert.equal(await page.locator('.prospect-card').count(), 9, 'Draft board should remain available after selecting a prospect');
+    await page.locator('[data-page="roster"]').click();
+    assert.equal(await page.locator('.roster-table tr').count(), 15, 'Draft should preserve a 15-player roster');
     await page.locator('[data-page="schedule"]').click();
     await page.locator('[data-page="overview"]').click();
     await page.locator('[data-action="simulate"]').click();
