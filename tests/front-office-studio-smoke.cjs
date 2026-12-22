@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
     await page.waitForSelector('.hero-team-name');
     assert.match(await page.locator('.hero-team-name').innerText(), /Boston/);
 
-    await page.locator('[data-page="roster"]').click();
+    await page.locator('.nav-button[data-page="roster"]').click();
     assert.equal(await page.locator('.roster-table tr').count(), 15, 'Roster should contain 15 players');
 
     await page.locator('[data-page="standings"]').click();
@@ -30,7 +30,7 @@ const { chromium } = require('playwright');
     await page.locator('[data-page="draft"]').click();
     await page.locator('[data-action="draft"]').first().click();
     assert.equal(await page.locator('.prospect-card').count(), 9, 'Draft board should remain available after selecting a prospect');
-    await page.locator('[data-page="roster"]').click();
+    await page.locator('.nav-button[data-page="roster"]').click();
     assert.equal(await page.locator('.roster-table tr').count(), 15, 'Draft should preserve a 15-player roster');
     await page.locator('[data-page="schedule"]').click();
     await page.locator('[data-page="overview"]').click();
