@@ -36,3 +36,4 @@ jobs:
         run: |
           node tests/smoke.cjs
           node tests/full-audit.cjs
+          node tests/front-office-studio-smoke.cjs
