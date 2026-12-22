@@ -70,7 +70,17 @@ jobs:
               schedule.filter(game => game.cupGroup).length !== 60) {
             throw new Error('2026/27 schedule integrity check failed.');
           }
-          console.log('Validated ' + inlineCount + ' inline scripts, audit JS, PWA assets and NBA schedule.');
+          for (const path of ['front-office-studio/index.html', 'front-office-studio/studio.css', 'front-office-studio/studio.js', 'front-office-studio/manifest.webmanifest', 'front-office-studio/mark.svg']) {
+            if (!fs.existsSync(path)) throw new Error('Missing Front Office Studio asset: ' + path);
+          }
+          const studioHtml = fs.readFileSync('front-office-studio/index.html', 'utf8');
+          const studioJs = fs.readFileSync('front-office-studio/studio.js', 'utf8');
+          try { new Function(studioJs); } catch (error) { throw new Error('Front Office Studio JavaScript: ' + error.message); }
+          JSON.parse(fs.readFileSync('front-office-studio/manifest.webmanifest', 'utf8'));
+          if (!studioHtml.includes('studio.css?v=1') || !studioHtml.includes('studio.js?v=1')) {
+            throw new Error('Front Office Studio is not linking its standalone assets.');
+          }
+          console.log('Validated ' + inlineCount + ' inline scripts, both apps, PWA assets and NBA schedule.');
           NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
