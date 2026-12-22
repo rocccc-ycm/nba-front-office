@@ -268,7 +268,6 @@ startNextSeason=function(){
  foAuditOriginalStartNextSeason();
  if(state&&state.season!==previousSeason){
   foAuditNormalizeScheduleDates();
-  foAuditNormalizeScheduleDates();
   foAuditEnsurePickAssets(state.season+1);
   foAuditNormalizeUserControls();
   saveState();renderAll();
@@ -301,6 +300,7 @@ loadState=function(){
  const loaded=foAuditOriginalLoadState();
  if(loaded){
   foAuditEnsurePickMetadata();
+  foAuditNormalizeScheduleDates();
   foAuditEnsurePickAssets(state.season+1);
   foAuditNormalizeUserControls();
   foAuditCompactCareer();
@@ -322,6 +322,16 @@ generateTradeOffers=function(){
   saveState();return;
  }
 };
+
+/* Migrate an already-open saved career when this patch is first installed. */
+if(state){
+ foAuditEnsurePickMetadata();
+ foAuditNormalizeScheduleDates();
+ foAuditEnsurePickAssets(state.season+1);
+ foAuditNormalizeUserControls();
+ foAuditCompactCareer();
+ saveState();
+}
 
 window.FO_AUDIT_2027={
  simPlayInGame,
