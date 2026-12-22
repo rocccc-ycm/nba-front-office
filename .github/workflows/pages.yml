@@ -47,8 +47,8 @@ jobs:
           try { new Function(auditJs); }
           catch (error) { throw new Error('Audit fixes JavaScript: ' + error.message); }
           const sw = fs.readFileSync('sw.js', 'utf8');
-          if (!html.includes('courtside-2027.css?v=3') || !html.includes('audit-fixes-2027.js?v=2') ||
-              !sw.includes('courtside-2027.css?v=3') || !sw.includes('audit-fixes-2027.js?v=2')) {
+          if (!html.includes('courtside-2027.css?v=3') || !html.includes('audit-fixes-2027.js?v=3') ||
+              !sw.includes('courtside-2027.css?v=3') || !sw.includes('audit-fixes-2027.js?v=3')) {
             throw new Error('The published stylesheet/audit scripts are not linked and cached at matching versions.');
           }
           JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
