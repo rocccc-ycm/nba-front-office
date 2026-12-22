@@ -9,7 +9,7 @@ permissions:
 jobs:
   browser-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,13 +24,15 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           for i in $(seq 1 24); do
-            if curl -fsS "https://rocccc-ycm.github.io/nba-front-office/?smoke=${SHA}" | grep -q "fo-design-system-2027"; then
-              echo "Published HTML contains the Courtside 2027 design system."
+            if curl -fsS "https://rocccc-ycm.github.io/nba-front-office/?smoke=${SHA}" | grep -q "fo-audit-fixes-2027"; then
+              echo "Published HTML contains the complete 2027 audit build."
               exit 0
             fi
             sleep 5
           done
-          echo "Timed out waiting for the published redesign." >&2
+          echo "Timed out waiting for the audited build." >&2
           exit 1
       - name: Run end-to-end onboarding and navigation checks
-        run: node tests/smoke.cjs
+        run: |
+          node tests/smoke.cjs
+          node tests/full-audit.cjs
